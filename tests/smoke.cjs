@@ -6,12 +6,15 @@ function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected r
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','variants.js','analytics-config.js','analytics-client.js','analytics-model.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-client.js','analytics-model.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
 assert(el('app').innerHTML.includes('Узнайте свой уровень'));
 assert.equal(run('EXPLANATIONS.length'),80);
+assert(run('L.every((_,l)=>bank(l,0).every((q,j)=>{const x=learningFor(l,j);return x.rule.length===4&&x.rule.every(Boolean)&&x.examples.length&&x.examples.every(Boolean)&&TOPIC_FAMILIES[x.family]?.length===4}))'));
+assert(run('L.every((_,l)=>learningFor(l,0).examples.length>0&&LEARNING_RULES[l].length===12&&SOURCE_LEARNING[l].length===8)'));
+assert(el('app').innerHTML.includes('Так выглядит ваш разбор'));
 assert(run('EXPLANATIONS.every(x=>x.length===4&&x.every(Boolean))'));
 assert(run('Object.values(WORDS).every(a=>a.length===4)'));
 assert.equal(run('Q.flat().length'),80);
@@ -31,6 +34,11 @@ level(10);assert.equal(run('view'),'retry');assert(!el('app').innerHTML.includes
 assert.equal(run('state.history.length'),5);
 for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes('class="error-body"'));assert(el('app').innerHTML.includes(run('tr("recommendations")')));assert(el('app').innerHTML.includes(run('EXPLANATIONS[15][LANGS.indexOf(lang)]')))}
 assert(run('shareText().includes("A2")'));
+assert(el('app').innerHTML.includes('data-error-skill="3"'));
+assert(el('app').innerHTML.includes('error-item-meta'));
+assert(el('app').innerHTML.includes('practice-example'));
+assert(el('app').innerHTML.includes('priority-list'));
+assert(run('topicBreakdown(resultData().latest).every(x=>x.errors<=x.total&&x.total>0)'));
 run('start()');level(9);assert.equal(run('resultData().best'),-1);assert(run('resultData().assessed'));
 run('start()');for(let i=0;i<4;i++)level(20);assert.equal(run('resultData().label'),'B2');
 run('start();choose(0,1);finishTest("stopped")');assert.equal(run('state.history[0].complete'),false);assert.equal(run('resultData().sums[0].total'),1);assert(!run('resultData().assessed'));
@@ -77,6 +85,10 @@ async function checkAnalytics(){
  const partial={...p,attempts:[{...p.attempts[0],complete:false,marks:[1,2,...Array(18).fill(null)]}],end_reason:'stopped'};
  const mm=JSON.parse(JSON.stringify(r('NLAnalyticsModel.aggregate('+JSON.stringify([partial])+')')));
  assert.equal(mm.total,2);assert.equal(mm.correct,1);assert.equal(mm.distribution[5],1);assert.equal(mm.average,null);
- console.log('PASS: opt-in, voluntary manual submission, retry/reload ID semantics, no direct learner identifiers, correctness marks, duplicate prevention, aggregation and partial results.');
+ const issue={report_id:'11111111-2222-4333-8444-555555555555',level:2,variant:1,question_index:4,reason:1,language:'ru'};
+ await r('NLAnalytics.submitFeedback('+JSON.stringify(issue)+')');
+ assert.equal(requests.length,3);assert(requests[2].url.endsWith('/rest/v1/nl_question_feedback'));
+ assert.deepEqual(JSON.parse(requests[2].options.body),issue);
+ console.log('PASS: opt-in, voluntary manual submission, retry/reload ID semantics, no direct learner identifiers, correctness marks, duplicate prevention, aggregation, partial results, and anonymous feedback endpoint.');
 }
 checkAnalytics().catch(e=>{console.error(e);process.exitCode=1});

@@ -15,9 +15,9 @@ const NLAnalytics = (() => {
     }));
     return {run_id:state.analytics.id,elapsed_seconds:Math.max(0,Math.min(3600,Math.round((3600000-state.remaining)/1000))),end_reason:state.reason,attempts};
   }
-  async function submit(data) {
+  async function submitTo(table,data) {
     if(!available()||!data)throw Error('Analytics unavailable');
-    const r=await fetch(NL_ANALYTICS_CONFIG.url+'/rest/v1/nl_test_results',{method:'POST',
+    const r=await fetch(NL_ANALYTICS_CONFIG.url+'/rest/v1/'+table,{method:'POST',
       headers:{apikey:NL_ANALYTICS_CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
       body:JSON.stringify(data),keepalive:true,referrerPolicy:'no-referrer'});
     if(r.ok)return;
@@ -25,5 +25,7 @@ const NLAnalytics = (() => {
     if(r.status===409&&body.code==='23505')return; // exact run already recorded
     throw Error('Analytics submission failed ('+r.status+')');
   }
-  return {available,newRun,payload,submit};
+  const submit=data=>submitTo('nl_test_results',data);
+  const submitFeedback=data=>submitTo('nl_question_feedback',data);
+  return {available,newRun,payload,submit,submitFeedback};
 })();

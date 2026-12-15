@@ -5,7 +5,7 @@ const app=document.getElementById('app'), clock=document.getElementById('clock')
 const newAnswers=()=>Array(20).fill(null);
 let lang='ru', storageOK=true, restoreFailed=false, state=null, rotation=[-1,-1,-1,-1], view='home', tickAt=null, toastTimer;
 let analyticsPreference=false;
-const analyticsBusy=new Set(),analyticsErrors=new Set();
+const analyticsBusy=new Set(),analyticsErrors=new Set(),feedbackBusy=new Set();
 const tr=(key)=>WORDS[key]?.[LANGS.indexOf(lang)]??key;
 const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=(a)=>a.filter(x=>x!==null).length;
@@ -106,15 +106,18 @@ function finishTest(reason){if(!state||view==='result')return;if(reason==='stopp
 function button(label,action,cls='',extra=''){return '<button type="button" class="'+cls+'" data-action="'+action+'" '+extra+'>'+esc(label)+'</button>'}
 function bar(n,d,label){return '<div class="bar" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+(d||1)+'" aria-valuenow="'+n+'"><span style="width:'+pct(n,d)+'%"></span></div>'}
 function storageNotice(){return '<p id="save-status" class="notice '+(!storageOK?'warn':'')+'">'+esc(tr(storageOK?'saved':'storageError'))+'</p>'}
+function demoFeedback(){
+  return `<div class="hero-visual demo-report"><div class="demo-header"><span class="demo-mark" aria-hidden="true">✓</span><div><span class="demo-caption">${esc(tr('sampleLabel'))}</span><h2>${esc(tr('sampleReport'))}</h2></div></div><div class="demo-question"><span class="tag">${esc(tr('sampleTopic'))}</span><p lang="nl" class="demo-sentence">Ik wacht … de bus.</p><div class="demo-pair"><div><small>${esc(tr('your'))}</small><b class="incorrect" lang="nl">× naar</b></div><div><small>${esc(tr('correct'))}</small><b class="correct" lang="nl">✓ op</b></div></div><p class="demo-rule">${esc(tr('sampleRule'))}</p><div class="demo-example"><small>${esc(tr('sampleExample'))}</small><p lang="nl">We wachten op de trein.</p></div></div><p class="demo-footer">${esc(tr('sampleCaption'))}</p></div>`;
+}
 function home(){
   const resumeLabel=state?.screen==='result'?'view':'resume';
   return `<div class="stack">
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
-  <div class="actions">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','ghost'):button(tr('start'),'start','primary')}</div>
+  <ul class="hero-facts"><li>${esc(tr('upTo'))}</li><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="actions">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','ghost'):button(tr('start'),'start','primary')}</div>
   ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
-  <div class="hero-visual">${L.map((l,i)=>'<div class="level-tile"><strong>'+l+'</strong><span>'+esc(tr('levelNames')[i])+'</span></div>').join('')}</div></section>
+  ${demoFeedback()}</section>
   <div class="meta-grid"><div class="metric"><strong>240</strong><small>${esc(tr('questions'))}</small></div><div class="metric"><strong>60</strong><small>${esc(tr('minutes'))}</small></div><div class="metric"><strong>4</strong><small>${esc(tr('levels'))}</small></div></div>
   <section class="panel stack"><h2>${esc(tr('competencies'))}</h2><div class="skills-grid">${tr('skills').map((s,i)=>'<article class="skill-card"><span class="skill-icon" aria-hidden="true">'+['Aa','“ ”','▤','♪'][i]+'</span><b>'+esc(s)+'</b><small>'+esc(tr('skillDesc')[i])+'</small></article>').join('')}</div></section>
   <section class="panel stack"><h2>${esc(tr('rulesTitle'))}</h2><ol class="rules">${tr('rules').map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
@@ -167,12 +170,82 @@ async function sendAnalytics(manual=true){
   catch{analyticsErrors.add(a.id)}
   finally{analyticsBusy.delete(a.id);if(state?.analytics?.id===a.id)updateAnalyticsResult()}
 }
+const langIndex=()=>LANGS.indexOf(lang);
+const familyName=key=>TOPIC_FAMILIES[key][langIndex()];
+function topicBreakdown(latest){
+  const groups=new Map();
+  for(const [level,h] of latest)bank(level,h.variant).forEach((q,j)=>{
+    const a=h.answers[j];if(a===null)return;
+    const skill=group(j),family=learningFor(level,j).family,key=skill+':'+family;
+    if(!groups.has(key))groups.set(key,{skill,family,total:0,errors:0,unknown:0});
+    const t=groups.get(key);t.total++;if(a!==q.k)t.errors++;if(a===4)t.unknown++;
+  });
+  return [...groups.values()].filter(t=>t.errors).sort((a,b)=>(b.total>=2)-(a.total>=2)||b.errors/b.total-a.errors/a.total||b.errors-a.errors);
+}
+function priorityTopics(latest){
+  const rows=topicBreakdown(latest);
+  if(!rows.length)return '';
+  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2><a href="#error-review">'+esc(tr('reviewAll'))+' ↓</a></div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,4).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+t.errors+' '+esc(tr('errorsOf'))+' '+t.total+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
+}
+const reportKey=(level,variant,j)=>level+'-'+variant+'-'+j;
+function feedbackMarkup(h,j){
+  if(!NLAnalytics.available())return '';
+  const key=reportKey(h.level,h.variant,j),record=state?.feedback?.[key],unique='feedback-'+key+'-'+h.attempt;
+  if(record?.sent)return '<p class="feedback-done no-print">'+esc(tr('reportSent'))+'</p>';
+  return '<details class="feedback-box no-print" id="'+unique+'"><summary>'+esc(tr('reportIssue'))+'</summary><div class="feedback-fields"><label>'+esc(tr('reportChoose'))+'<select data-feedback-choice><option value="" selected disabled>—</option>'+tr('reportOptions').map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join('')+'</select></label><p class="hint">'+esc(tr('reportPrivate'))+'</p><button type="button" class="ghost" data-feedback="'+key+'" data-feedback-attempt="'+h.attempt+'">'+esc(tr('reportSend'))+'</button><p class="feedback-status" role="status" hidden></p></div></details>';
+}
+async function sendFeedback(b){
+  if(view!=='result'||!NLAnalytics.available())return;
+  const key=b.dataset.feedback,parts=key?.split('-').map(Number);
+  if(!parts||parts.length!==3)return;
+  const [level,variant,j]=parts;
+  const h=state.history.find(x=>x.level===level&&x.variant===variant&&x.attempt===Number(b.dataset.feedbackAttempt));
+  if(!h||!Number.isInteger(j)||j<0||j>=20||h.answers[j]===null||h.answers[j]===bank(level,variant)[j].k)return;
+  const wrap=b.closest('.feedback-box'),choice=wrap.querySelector('[data-feedback-choice]'),status=wrap.querySelector('.feedback-status');
+  const val=choice.value;if(val===''||!Number.isInteger(Number(val))||Number(val)<0||Number(val)>6){status.hidden=false;status.textContent=tr('reportChoose');choice.focus();return;}
+  if(!state.feedback||typeof state.feedback!=='object'||Array.isArray(state.feedback))state.feedback={};
+  if(state.feedback[key]?.sent||feedbackBusy.has(key))return;
+  const runState=state,old=state.feedback[key];
+  const id=old?.id??crypto.randomUUID();state.feedback[key]={id,sent:false};save();
+  feedbackBusy.add(key);b.disabled=true;choice.disabled=true;status.hidden=false;status.textContent=tr('reportSending');
+  try{await NLAnalytics.submitFeedback({report_id:id,level,variant,question_index:j,reason:Number(val),language:lang});if(state===runState){state.feedback[key].sent=true;save();}status.textContent=tr('reportSent');}
+  catch{status.textContent=tr('reportError');b.disabled=false;choice.disabled=false;}
+  finally{feedbackBusy.delete(key);}
+}
+function errorReview(hist){
+  const grouped=tr('skills').map(()=>new Map());let n=0;
+  for(const h of hist)bank(h.level,h.variant).forEach((q,j)=>{
+    const a=h.answers[j];if(a===null||a===q.k)return;n++;
+    const skill=group(j),info=learningFor(h.level,j),key=info.family;
+    if(!grouped[skill].has(key))grouped[skill].set(key,[]);
+    grouped[skill].get(key).push({h,q,j,a,info});
+  });
+  let out='<section class="panel stack error-review" id="error-review"><div class="section-head"><h2>'+esc(tr('analysis'))+' · '+n+'</h2>'+(n?'<label class="review-filter no-print">'+esc(tr('filterErrors'))+' <select id="error-filter"><option value="all">'+esc(tr('allSkills'))+'</option>'+tr('skills').map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join('')+'</select></label>':'')+'</div>';
+  if(!n)return out+'<p>'+esc(hist.length?tr('noErrors'):tr('noData'))+'</p></section>';
+  grouped.forEach((familyMap,skill)=>{
+    if(!familyMap.size)return;
+    const count=[...familyMap.values()].reduce((s,x)=>s+x.length,0);
+    out+='<section class="error-skill stack" data-error-skill="'+skill+'"><h3 class="error-skill-title">'+esc(tr('skills')[skill])+' <span>'+count+'</span></h3>';
+    for(const [family,items] of [...familyMap].sort((a,b)=>b[1].length-a[1].length)){
+      out+='<div class="error-topic"><div class="error-topic-heading"><h4>'+esc(familyName(family))+'</h4><span class="tag">'+items.length+'</span></div><div class="error-list">';
+      for(const {h,q,j,a,info} of items){
+        const reason=explanationFor(h.level,j,h.variant)[langIndex()];
+        let extraSource='';
+        if(j>=12&&j<16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceText'))+'</summary><div class="passage" lang="nl">'+esc(TEXT[h.level][Math.floor((j-12)/2)])+'</div></details>';
+        if(j>=16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceAudio'))+'</summary><audio controls preload="none" src="'+esc(AUDIO[h.level*2+Math.floor((j-16)/2)])+'"></audio></details>';
+        out+='<details class="error-item"><summary><span class="error-item-meta">'+L[h.level]+' · '+esc(tr('formLabel'))+' '+(h.variant+1)+' · '+esc(tr('attempt'))+' '+h.attempt+' · '+(j+1)+'/20</span><span lang="nl">'+esc(q.t)+'</span></summary><div class="error-body"><p class="error-question" lang="nl">'+esc(q.q)+'</p><div class="answer-comparison"><div class="answer-wrong"><small>'+esc(tr('your'))+'</small><b class="incorrect" lang="nl">× '+esc(q.o[a]??'Ik weet het niet')+'</b></div><div class="answer-right"><small>'+esc(tr('correct'))+'</small><b class="correct" lang="nl">✓ '+esc(q.o[q.k])+'</b></div></div><div class="explain"><b>'+esc(tr('explanation'))+'</b><p>'+esc(reason)+'</p><b>'+esc(tr('ruleLabel'))+'</b><p>'+esc(info.rule[langIndex()])+'</p><b>'+esc(tr('exampleLabel'))+'</b>'+info.examples.map(x=>'<p class="practice-example" lang="nl">'+esc(x)+'</p>').join('')+'</div>'+extraSource+feedbackMarkup(h,j)+'</div></details>';
+      }
+      out+='</div></div>';
+    }out+='</section>';
+  });
+  return out+'</section>';
+}
 function resultPage(){
   const {hist,latest,best,assessed,label,sums}=resultData();
   const retryUsed=hist.some(h=>h.attempt===2);
   let out=`<div class="stack"><section class="result-hero"><div class="result-badge">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
-  <section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
+  ${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
   for(let i=0;i<4;i++){const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
     for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+bar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
     out+='</div>';
@@ -180,19 +253,7 @@ function resultPage(){
   out+=`</section><section class="panel stack"><h2>${esc(tr('competencies'))}</h2><p class="hint">${esc(tr('chartNote'))}</p><div class="chart-grid">${sums.map((s,i)=>'<article class="chart-card"><span>'+esc(tr('skills')[i])+'</span><strong>'+(s.total?pct(s.correct,s.total)+'%':'—')+'</strong>'+bar(s.correct,s.total,tr('skills')[i])+'<small>'+ (s.total?s.correct+'/'+s.total+' '+esc(tr('trueScore')):esc(tr('noData')))+'</small></article>').join('')}</div>`;
   // Show each assessed level's four competency scores with fixed denominators for complete attempts.
   for(const [i,h] of latest){let z=stats(i,h.answers,h.complete,h.variant);out+='<div class="level-report"><h3>'+L[i]+'</h3>'+z.sections.map((s,j)=>'<div class="score-line"><span>'+esc(tr('skills')[j])+'</span>'+bar(s.correct,s.total,tr('skills')[j])+'<span>'+(s.total?s.correct+'/'+s.total:'—')+'</span></div>').join('')+'</div>'}
-  out+='</section><section class="panel stack"><h2>'+esc(tr('analysis'))+'</h2>';
-  let errorCount=0;
-  for(const h of hist){
-    const wrong=bank(h.level,h.variant).map((q,j)=>({q,j,a:h.answers[j]})).filter(x=>x.a!==null&&x.a!==x.q.k);
-    if(!wrong.length)continue;errorCount+=wrong.length;
-    out+='<h3>'+L[h.level]+' · '+esc(tr('attempt'))+' '+h.attempt+' ('+wrong.length+')</h3><div class="error-list">';
-    for(const {q,j,a} of wrong){
-      const reason=explanationFor(h.level,j,h.variant)[LANGS.indexOf(lang)];
-      out+='<details><summary>'+ (j+1)+'. '+esc(q.t)+'</summary><div class="error-body"><p lang="nl">'+esc(q.q)+'</p><p class="incorrect"><b>'+esc(tr('your'))+':</b> <span lang="nl">'+esc(q.o[a]??'Ik weet het niet')+'</span></p><p class="correct"><b>'+esc(tr('correct'))+':</b> <span lang="nl">'+esc(q.o[q.k])+'</span></p><p class="explain"><b>'+esc(tr('explanation'))+':</b> '+esc(reason)+'</p></div></details>';
-    }out+='</div>';
-  }
-  if(!errorCount)out+='<p>'+esc(hist.length?tr('noErrors'):tr('noData'))+'</p>';
-  out+='</section><section class="panel stack"><h2>'+esc(tr('recommendations'))+'</h2><p>'+esc(tr('practiceLevel'))+': <b>'+L[Math.min(best+1,3)]+'</b></p><div class="recommend">';
+  out+='</section>'+errorReview(hist)+'<section class="panel stack"><h2>'+esc(tr('recommendations'))+'</h2><p>'+esc(tr('practiceLevel'))+': <b>'+L[Math.min(best+1,3)]+'</b></p><div class="recommend">';
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
   else if(hist.length)out+='<p>'+esc(tr('strong'))+'</p>';
@@ -228,8 +289,8 @@ const actions={sendAnalytics,start,resume,pause,previous,next,retry,end:()=>fini
   replay:()=>{const a=document.querySelector('audio');if(a){try{a.currentTime=0;a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}catch{document.getElementById('audio-error').hidden=false}}},
   reloadAudio:()=>{const a=document.querySelector('audio');if(a){document.getElementById('audio-error').hidden=true;a.load();a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}}
 };
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.goto!==undefined)goto(+b.dataset.goto);else if(actions[b.dataset.action])actions[b.dataset.action]()});
-app.addEventListener('change',e=>{const a=e.target;if(a.matches('input[data-analytics-consent]'))analyticsPreference=a.checked;else if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.feedback!==undefined)sendFeedback(b);else if(b.dataset.goto!==undefined)goto(+b.dataset.goto);else if(actions[b.dataset.action])actions[b.dataset.action]()});
+app.addEventListener('change',e=>{const a=e.target;if(a.id==='error-filter'){document.querySelectorAll('[data-error-skill]').forEach(x=>x.hidden=a.value!=='all'&&x.dataset.errorSkill!==a.value)}else if(a.matches('input[data-analytics-consent]'))analyticsPreference=a.checked;else if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
 langEl.addEventListener('change',()=>setLanguage(langEl.value));
 document.getElementById('home-link').addEventListener('click',e=>{e.preventDefault();pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){accountTime();tickAt=null;save()}else if(view==='test'){tickAt=Date.now()}});
