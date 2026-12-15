@@ -1,2 +1,15 @@
-# nederlandse-les
-Nederlandse Les – NT2 Niveautest A1–B2
+# Nederlandse Les — NT2 Niveautest
+
+Static multilingual (NL/RU/UA/EN) adaptive placement test, A1–B2, hosted on GitHub Pages.
+
+## Version 3.0
+- Original 80 questions, eight reading texts and eight original MP3 recordings preserved. Audio is loaded only as needed (`preload="none"`).
+- Each level has 20 questions: 15–20 correct advances automatically (or finishes B2), 10–14 correct allows one retry using the same items, 0–9 ends the test. A retry must reach 15/20 to advance. No correct answers are revealed until the test finishes.
+- Estimated level is the highest completed passing level; incomplete attempts contribute only answered questions to the competency breakdown, not a passed level. The overall competency chart uses each level's last attempt. Both attempts remain in the detailed error analysis.
+- 60-minute active time budget; hidden/closed pages and paused tests do not consume time. Test state is stored in this browser (localStorage); no account or external data collection.
+- Report includes per-level scores, skill breakdowns, explanations and targeted practice recommendations. The PDF button opens the browser's print/save-as-PDF dialog; sharing sends the summary (not the full answer history).
+- Speaking and writing are not assessed; the result is not an official certificate.
+
+Serve the repository with any static HTTP server, e.g. `python3 -m http.server 8000`. No build step or external runtime dependencies.
+
+Run dependency-free logic and rendering smoke tests with `node tests/smoke.cjs`.
