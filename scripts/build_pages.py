@@ -61,7 +61,7 @@ def header(lang,about):
     if about:
         controls='<nav class="static-languages" aria-label="'+e(x['language'])+'">'+''.join(f'<a href="{link(l,True)}" lang="{l}" hreflang="{l}"'+(' aria-current="page"' if l==lang else '')+'>'+e(d['name'])+'</a>' for l,d in D.items())+'</nav>'
     else:
-        controls=f'<a class="header-about" id="about-link" href="{link(lang,True)}">{e(x["about"])}</a><span class="clock" id="clock" hidden></span><label class="sr-only" for="lang">{e(x["language"])}</label><div class="language-switcher"><span aria-hidden="true">◎</span><select id="lang" aria-label="{e(x["language"])}">'+''.join(f'<option value="{l}"'+(' selected' if l==lang else '')+'>'+e(D[l]['name'])+'</option>' for l in ['nl','ru','uk','en'])+'</select></div>'
+        controls=f'<a class="header-about" id="about-link" href="{link(lang,True)}">{e(x["about"])}</a><span class="clock" id="clock" hidden></span><label class="sr-only" id="lang-label" for="lang">{e(x["language"])}</label><div class="language-switcher"><span aria-hidden="true">◎</span><select id="lang" aria-label="{e(x["language"])}">'+''.join(f'<option value="{l}"'+(' selected' if l==lang else '')+'>'+e(D[l]['name'])+'</option>' for l in ['nl','ru','uk','en'])+'</select></div>'
     return '<header class="header"><div class="topbar">'+brand+'<div class="header-controls">'+controls+'</div></div></header>'
 def footer(lang,about):
     x=D[lang];return f'<footer class="footer">Nederlandse Les <span>·</span> <a id="footer-about" href="{entry(lang) if about else link(lang,True)}">{e(x["start"] if about else x["about"])}</a></footer>'
@@ -75,7 +75,7 @@ for lang,x in D.items():
             for t,p in x['sections'][1:]:s+=f'<article class="panel method-card"><h2>{e(t)}</h2><p>{e(p)}</p></article>'
             s+='</div></div></main>'+footer(lang,True)
         else:
-            for src in ['data.js','translations.js?v=7','explanations.js?v=6','variants.js?v=4','learning.js?v=1','analytics-config.js?v=5','analytics-client.js?v=6','demo.js?v=1','app.js?v=7']:s+=f'\n<script defer src="{src}"></script>'
+            for src in ['data.js','translations.js?v=7','explanations.js?v=6','variants.js?v=4','learning.js?v=1','analytics-config.js?v=5','analytics-client.js?v=6','demo.js?v=2','app.js?v=8']:s+=f'\n<script defer src="{src}"></script>'
             s+='\n</head><body'+(f' data-route-lang="{lang}"' if lang!='ru' else '')+'>'+header(lang,False)
             s+=f'<main id="app" tabindex="-1"><section class="panel stack static-entry"><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>{e(x["title"])}</h1><p>{e(x["desc"])}</p><ul class="rules">'+''.join('<li>'+e(y)+'</li>' for y in x['facts'])+f'</ul><p><a href="{link(lang,True)}">{e(x["about"])}</a></p><p id="loading" role="status">{e(x["loading"])}</p><noscript><p>{e(x["js"])}</p></noscript></section></main>'+footer(lang,False)
             s+='<div id="toast" role="status" aria-live="polite" hidden></div><script>window.addEventListener("load",function(){setTimeout(function(){var el=document.getElementById("loading");if(el)el.textContent='+json.dumps(x['error'],ensure_ascii=False)+'},1200)});</script>'

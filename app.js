@@ -195,7 +195,7 @@ function topicBreakdown(latest){
 function priorityTopics(latest){
   const rows=topicBreakdown(latest);
   if(!rows.length)return '';
-  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2>'+button(tr('reviewAll')+' ↓','reviewAll','ghost')+'</div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,4).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+t.errors+' '+esc(tr('errorsOf'))+' '+t.total+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
+  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2>'+button(tr('reviewAll')+' ↓','reviewAll','ghost')+'</div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,4).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+esc(errorCounter(t.errors,t.total))+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
 }
 const reportKey=(level,variant,j)=>level+'-'+variant+'-'+j;
 function feedbackMarkup(h,j){
@@ -295,7 +295,7 @@ function bindAudio(){
   a.addEventListener('canplay',()=>{document.getElementById('audio-error').hidden=true});
 }
 function render(scroll){
-  document.documentElement.lang=lang;document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
+  document.documentElement.lang=lang;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const about=document.getElementById('about-link'), footerAbout=document.getElementById('footer-about');
   for(const a of [about,footerAbout]){if(a){a.textContent=tr('aboutNav');a.setAttribute('href',localizedPath(lang,true))}}
   if(about)about.hidden=view==='test'||view==='retry';
