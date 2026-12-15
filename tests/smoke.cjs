@@ -6,7 +6,7 @@ function makeContext(initial=storage){
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','app.js'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','app.js'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
@@ -15,13 +15,19 @@ assert.equal(run('EXPLANATIONS.length'),80);
 assert(run('EXPLANATIONS.every(x=>x.length===4&&x.every(Boolean))'));
 assert(run('Object.values(WORDS).every(a=>a.length===4)'));
 assert.equal(run('Q.flat().length'),80);
+assert.equal(run('VARIANT_BANKS.flat(2).length'),160);
+assert(run('[0,1,2].every(v=>L.every((_,i)=>bank(i,v).length===20&&bank(i,v).every((q,j)=>q.o.length===4&&q.k>=0&&q.k<4&&q.t===Q[i][j].t&&explanationFor(i,j,v).length===4)))'));
+assert(run('[1,2].every(v=>L.every((_,i)=>bank(i,v).every((q,j)=>JSON.stringify(q)!==JSON.stringify(Q[i][j]))))'));
+assert(run('L.every((_,i)=>bank(i,1).every((q,j)=>JSON.stringify(q)!==JSON.stringify(bank(i,2)[j])))'));
+for(let v=0;v<3;v++)for(let i=0;i<4;i++)assert.equal(run('stats('+i+',bank('+i+','+v+').map(q=>q.k),true,'+v+').correct'),20);
+assert.equal(run('explanationFor(0,12,1)[1]'),'В субботу магазин открыт с 09:00 до 18:00, то есть закрывается в шесть вечера.');
 assert.equal(run('AUDIO.length'),8);
 for(const [n,a,l,expect] of [[0,1,0,'result'],[9,1,0,'result'],[10,1,0,'retry'],[14,1,0,'retry'],[15,1,0,'advance'],[20,1,0,'advance'],[14,2,0,'result'],[15,2,0,'advance'],[15,1,3,'result']])assert.equal(run('decision('+[n,a,l].join(',')+')'),expect);
 run('start();choose(0,1);next()');assert.equal(run('state.pos'),1);
 let reloaded=makeContext();run=reloaded.run;el=reloaded.el;assert.equal(run('view'),'home');run('resume()');assert.equal(run('state.pos'),1);assert.equal(run('state.answers[0]'),1);
-const level=n=>run('state.answers=Q[state.level].map((q,i)=>i<'+n+'?q.k:4);submitLevel()');
+const level=n=>run('state.answers=bank(state.level,state.variant).map((q,i)=>i<'+n+'?q.k:4);submitLevel()');
 level(15);assert.equal(run('state.level'),1);
-level(10);assert.equal(run('view'),'retry');assert(!el('app').innerHTML.includes('Правильный ответ'));run('retry()');assert(run('state.answers.every(x=>x===null)'));level(15);assert.equal(run('state.level'),2);level(14);run('retry()');level(14);assert.equal(run('view'),'result');assert.equal(run('resultData().label'),'A2');
+level(10);assert.equal(run('view'),'retry');assert(!el('app').innerHTML.includes('Правильный ответ'));const firstVariant=run('state.variant');run('retry()');assert.notEqual(run('state.variant'),firstVariant);assert(run('state.answers.every(x=>x===null)'));level(15);assert.equal(run('state.level'),2);level(14);run('retry()');level(14);assert.equal(run('view'),'result');assert.equal(run('resultData().label'),'A2');
 assert.equal(run('state.history.length'),5);
 for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes('class="error-body"'));assert(el('app').innerHTML.includes(run('tr("recommendations")')));assert(el('app').innerHTML.includes(run('EXPLANATIONS[15][LANGS.indexOf(lang)]')))}
 assert(run('shareText().includes("A2")'));
@@ -32,4 +38,14 @@ run('start();state.remaining=50;tickAt=Date.now()-100;tick()');assert.equal(run(
 run('start();goto(16)');assert(el('app').innerHTML.includes('preload="none"'));assert(el('app').innerHTML.includes('audio/a1-1.mp3'));run('goto(12)');assert(!el('app').innerHTML.includes('<audio'));
 run('start();goto(18);choose(18,4);choose(19,4);next()');assert.equal(run('state.pos'),0);
 let corrupt=makeContext(new Map([['nederlandse-les-v3','{bad']]));assert(corrupt.run('restoreFailed'));assert.equal(corrupt.run('state'),null);
-console.log('PASS: all threshold branches, retry, B2, storage/reload, incomplete and expired results, unanswered validation, localized explanations, result and sharing, audio markup, corrupt state recovery.');
+// Three forms rotate even when a test is restarted between attempts.
+let forms=makeContext(new Map());let r=forms.run;
+r('start()');assert.equal(r('state.variant'),0);let q0=r('bank(0,state.variant)[0].q');
+r('start()');assert.equal(r('state.variant'),1);assert.notEqual(r('bank(0,state.variant)[0].q'),q0);
+r('choose(0,bank(0,state.variant)[0].k);next()');
+const variantStore=new Map([['nederlandse-les-v3',JSON.stringify(r('state'))],['nederlandse-les-forms',JSON.stringify(r('rotation'))]]);
+forms=makeContext(variantStore);r=forms.run;r('resume()');assert.equal(r('state.variant'),1);assert.equal(r('state.pos'),1);assert.equal(r('state.answers[0]'),r('bank(0,1)[0].k'));
+r('start()');assert.equal(r('state.variant'),2);r('start()');assert.equal(r('state.variant'),0);
+let original={version:3,level:0,pos:1,attempt:1,answers:[1,...Array(19).fill(null)],history:[],remaining:3000000,screen:'test',reason:null};
+let legacy=makeContext(new Map([['nederlandse-les-v3',JSON.stringify(original)]]));assert.equal(legacy.run('state.version'),4);assert.equal(legacy.run('state.variant'),0);assert.equal(legacy.run('state.pos'),1);legacy.run('resume()');assert.equal(legacy.run('state.answers[0]'),1);legacy.run('start()');assert.equal(legacy.run('state.variant'),1);
+console.log('PASS: 240 questions, variant keys/explanations, rotation, v3 migration,  all threshold branches, retry, B2, storage/reload, incomplete and expired results, unanswered validation, localized explanations, result and sharing, audio markup, corrupt state recovery.');

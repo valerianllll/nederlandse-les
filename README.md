@@ -13,3 +13,11 @@ Static multilingual (NL/RU/UA/EN) adaptive placement test, A1–B2, hosted on Gi
 Serve the repository with any static HTTP server, e.g. `python3 -m http.server 8000`. No build step or external runtime dependencies.
 
 Run dependency-free logic and rendering smoke tests with `node tests/smoke.cjs`.
+
+## Parallel forms (4.0 question bank)
+- The bank contains 240 items: the original 80 plus two parallel versions of each item.
+- Each attempt presents 20 items at a level. The forms rotate independently for each level (1 → 2 → 3 → 1) on new starts and retries, on the same browser.
+- A saved or re-opened attempt retains its selected form, answers and timer; version 3 saved states migrate as original-form attempts.
+- Grammar and vocabulary test the same concepts; reading uses the same texts with rephrased or source-supported alternative questions; listening uses the same recordings with paraphrased questions.
+- Correct answer keys are stored per form. The report uses the actual administered question and its explanation in NL/RU/UA/EN.
+- The parallel forms are content-matched, not statistically calibrated. Centralized analytics are not connected yet.
