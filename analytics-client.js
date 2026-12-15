@@ -1,0 +1,29 @@
+'use strict';
+// Collect only per-test, anonymous marks. Never transmit names, user IDs,
+// free text, machine identifiers, or the selected incorrect answer.
+const NLAnalytics = (() => {
+  const available=()=>NL_ANALYTICS_CONFIG.url.startsWith('https://')&&NL_ANALYTICS_CONFIG.key.startsWith('sb_publishable_');
+  function newRun(consent){
+    if(!available()||typeof crypto==='undefined'||typeof crypto.randomUUID!=='function')return null;
+    return {id:crypto.randomUUID(),consent:consent===true,sent:false};
+  }
+  function payload(state) {
+    if(!state?.analytics?.id||!state.history.length||!['finished','stopped','time'].includes(state.reason))return null;
+    const attempts=state.history.map(h=>({
+      level:h.level,variant:h.variant,attempt:h.attempt,complete:h.complete,
+      marks:bank(h.level,h.variant).map((q,j)=>h.answers[j]===null?null:h.answers[j]===q.k?1:h.answers[j]===4?2:0)
+    }));
+    return {run_id:state.analytics.id,elapsed_seconds:Math.max(0,Math.min(3600,Math.round((3600000-state.remaining)/1000))),end_reason:state.reason,attempts};
+  }
+  async function submit(data) {
+    if(!available()||!data)throw Error('Analytics unavailable');
+    const r=await fetch(NL_ANALYTICS_CONFIG.url+'/rest/v1/nl_test_results',{method:'POST',
+      headers:{apikey:NL_ANALYTICS_CONFIG.key,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify(data),keepalive:true,referrerPolicy:'no-referrer'});
+    if(r.ok)return;
+    const body=await r.json().catch(()=>({}));
+    if(r.status===409&&body.code==='23505')return; // exact run already recorded
+    throw Error('Analytics submission failed ('+r.status+')');
+  }
+  return {available,newRun,payload,submit};
+})();

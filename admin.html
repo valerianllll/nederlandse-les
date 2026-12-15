@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>Аналитика — Nederlandse Les</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="analytics-admin.css">
+  <script defer src="data.js"></script>
+  <script defer src="explanations.js"></script>
+  <script defer src="variants.js?v=4"></script>
+  <script defer src="analytics-config.js?v=1"></script>
+  <script defer src="analytics-model.js?v=1"></script>
+  <script defer src="analytics-admin.js?v=1"></script>
+</head>
+<body class="admin-body">
+<header class="header"><div class="topbar">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">NL<span>.</span></span><span>Nederlandse Les<small>Панель аналитики</small></span></a>
+  <button type="button" class="ghost" id="logout" hidden>Выйти</button>
+</div></header>
+<main id="admin-app" class="admin-app" tabindex="-1">
+  <section id="login-panel" class="panel login-panel stack">
+    <span class="tag">Доступ администратора</span>
+    <h1>Аналитика тестирования</h1>
+    <p>Войди, чтобы посмотреть обезличенные результаты учеников.</p>
+    <form id="login-form" class="stack">
+      <label for="login-email">Электронная почта</label>
+      <input type="email" id="login-email" autocomplete="username" required placeholder="email@example.com">
+      <label for="login-password">Пароль</label>
+      <input type="password" id="login-password" autocomplete="current-password" required minlength="10" placeholder="Твой пароль">
+      <button type="submit" class="primary" id="login-submit">Войти</button>
+      <button type="button" id="signup" class="ghost">Первый вход — создать пароль</button>
+    </form>
+    <p id="login-status" class="notice" role="status" hidden></p>
+    <p class="hint">Ученикам учётная запись не нужна. Доступ к данным проверяется на сервере.</p>
+  </section>
+  <section id="dashboard" hidden class="stack">
+    <div class="admin-heading"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>Аналитика</h1><p class="hint" id="updated-at">Загрузка данных…</p></div>
+      <div class="actions"><button type="button" id="refresh">Обновить</button><button type="button" class="primary" id="export" disabled>Скачать CSV</button></div>
+    </div>
+    <section class="panel filters" aria-label="Фильтр периода">
+      <label for="range">Период<select id="range"><option value="all">Всё время</option><option value="7">Последние 7 дней</option><option value="30">Последние 30 дней</option><option value="90">Последние 90 дней</option><option value="custom" hidden>Выбранные даты</option></select></label>
+      <div class="date-fields"><label for="date-from">С даты<input type="date" id="date-from"></label><label for="date-to">По дату<input type="date" id="date-to"></label><button type="button" id="apply-dates">Применить</button></div>
+    </section>
+    <div id="data-status" class="notice" role="status" hidden></div>
+    <div id="overview"></div>
+    <section class="panel stack">
+      <div class="section-head"><div><h2>Ошибки и варианты</h2><p class="hint">Учитываются отвеченные задания, в том числе повторные попытки.</p></div></div>
+      <div class="filters detail-filters">
+        <label for="filter-level">Уровень<select id="filter-level"><option value="all">Все уровни</option><option value="0">A1</option><option value="1">A2</option><option value="2">B1</option><option value="3">B2</option></select></label>
+        <label for="filter-variant">Вариант<select id="filter-variant"><option value="all">Все варианты</option><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label>
+        <label for="filter-attempt">Попытки<select id="filter-attempt"><option value="all">Все попытки</option><option value="1">Первые</option><option value="2">Повторные</option></select></label>
+      </div>
+      <div id="details-data" class="stack"></div>
+    </section>
+  </section>
+</main>
+<footer class="footer">Nederlandse Les · Analytics</footer>
+</body>
+</html>
