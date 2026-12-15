@@ -42,6 +42,15 @@ function load(){
     if(savedForms){try{const forms=JSON.parse(savedForms);if(Array.isArray(forms)&&forms.length===4&&forms.every(v=>v===-1||validVariant(v)))rotation=forms}catch{}}
     const raw=localStorage.getItem(KEY);if(raw){const parsed=migrate(JSON.parse(raw));if(valid(parsed)){state=parsed;if(!state.analytics||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(state.analytics.id))||typeof state.analytics.consent!=='boolean'||typeof state.analytics.sent!=='boolean')delete state.analytics;for(const h of state.history)rotation[h.level]=h.variant;rotation[state.level]=state.variant}else restoreFailed=true}
   }catch(e){if(e instanceof SyntaxError)restoreFailed=true;else storageOK=false}
+  const explicit=typeof location.search==='string'?new URLSearchParams(location.search).get('lang'):null;
+  const route=explicit||document.body?.dataset.routeLang;if(LANGS.includes(route))lang=route;
+}
+function localizedPath(l,about=false){return (l==='ru'?'':l+'/')+(about?'about/':'')||'./'}
+function siteURL(l){return 'https://valerianllll.github.io/nederlandse-les/'+(l==='ru'?'':l+'/')}
+function syncLocaleUrl(){
+  if(location.origin!=='https://valerianllll.github.io'||typeof history==='undefined')return;
+  const base=document.getElementById('site-base');if(base&&document.baseURI)base.href=document.baseURI;
+  const url=siteURL(lang);try{history.replaceState(null,'',url+(view==='demo'?'?demo=1':''));}catch{}
 }
 function save(){
   try{localStorage.setItem(LANG_KEY,lang);localStorage.setItem(FORM_KEY,JSON.stringify(rotation));if(state)localStorage.setItem(KEY,JSON.stringify(state));else localStorage.removeItem(KEY);storageOK=true}
@@ -49,7 +58,7 @@ function save(){
   const el=document.getElementById('save-status');if(el){el.textContent=tr(storageOK?'saved':'storageError');el.classList.toggle('warn',!storageOK)}
 }
 function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},3500)}
-function changeView(v){view=v;tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
+function changeView(v){view=v;if(v!=='demo'&&typeof location.search==='string'&&location.search.includes('demo=1'))syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
 function accountTime(){
   if(view==='test'&&state&&tickAt!==null){const now=Date.now();state.remaining=Math.max(0,state.remaining-Math.max(0,now-tickAt));tickAt=now}
 }
@@ -62,11 +71,12 @@ function tick(){
 function updateClock(){clock.hidden=!(view==='test'||view==='retry');clock.textContent=state?timeString(state.remaining):'';clock.title=tr('timeLeft');clock.setAttribute('aria-label',tr('timeLeft')+' '+clock.textContent)}
 function start(){if(state&&!confirm(tr('restartConfirm')))return;state=fresh();analyticsPreference=false;restoreFailed=false;changeView('test')}
 function resume(){if(!state)return;changeView(state.screen);if(state.screen==='test'&&state.remaining<=0)finishTest('time')}
+function showDemo(){accountTime();changeView('demo');syncLocaleUrl()}
 function pause(){accountTime();tickAt=null;save();changeView('home')}
 function setLanguage(l){
   if(!LANGS.includes(l))return;
   const audio=document.querySelector('audio');const old=audio?{time:audio.currentTime,paused:audio.paused,src:audio.getAttribute('src')}:null;
-  lang=l;save();render(false);
+  lang=l;syncLocaleUrl();save();render(false);
   const a=document.querySelector('audio');
   if(old&&a&&a.getAttribute('src')===old.src&&old.time>0){const restore=()=>{try{a.currentTime=old.time;if(!old.paused)a.play().catch(()=>{})}catch{}};if(a.readyState>=1)restore();else{a.addEventListener('loadedmetadata',restore,{once:true});a.load()}}
 }
@@ -114,7 +124,7 @@ function home(){
   return `<div class="stack">
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
-  <ul class="hero-facts"><li>${esc(tr('upTo'))}</li><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="actions">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','ghost'):button(tr('start'),'start','primary')}</div>
+  <ul class="hero-facts"><li>${esc(tr('upTo'))}</li><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="actions">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','ghost'):button(tr('start'),'start','primary')}${button(tr('demoOpen'),'demo','ghost')}</div><p class="hero-about"><a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></p>
   ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
   ${demoFeedback()}</section>
@@ -185,7 +195,7 @@ function topicBreakdown(latest){
 function priorityTopics(latest){
   const rows=topicBreakdown(latest);
   if(!rows.length)return '';
-  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2><a href="#error-review">'+esc(tr('reviewAll'))+' ↓</a></div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,4).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+t.errors+' '+esc(tr('errorsOf'))+' '+t.total+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
+  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2>'+button(tr('reviewAll')+' ↓','reviewAll','ghost')+'</div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,4).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+t.errors+' '+esc(tr('errorsOf'))+' '+t.total+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
 }
 const reportKey=(level,variant,j)=>level+'-'+variant+'-'+j;
 function feedbackMarkup(h,j){
@@ -243,7 +253,7 @@ function errorReview(hist){
 function resultPage(){
   const {hist,latest,best,assessed,label,sums}=resultData();
   const retryUsed=hist.some(h=>h.attempt===2);
-  let out=`<div class="stack"><section class="result-hero"><div class="result-badge">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
+  let out=`<div class="stack">${printHeading()}<section class="result-hero"><div class="result-badge">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
   ${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
   for(let i=0;i<4;i++){const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
@@ -257,35 +267,44 @@ function resultPage(){
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
   else if(hist.length)out+='<p>'+esc(tr('strong'))+'</p>';
-  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section><section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section><div class="analytics-result no-print" id="analytics-result">'+analyticsResult()+'</div></div>';
+  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section><section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('copyResult'),'copyResult')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section><div class="analytics-result no-print" id="analytics-result">'+analyticsResult()+'</div></div>';
   return out;
 }
 function shareText(){
   const {label,sums}=resultData();
-  return tr('reportTitle')+'\n'+tr('estimated')+': '+label+'\n'+sums.filter(s=>s.total).map(s=>{const i=sums.indexOf(s);return tr('skills')[i]+': '+pct(s.correct,s.total)+'% ('+s.correct+'/'+s.total+')'}).join('\n')+'\n'+tr('disclaimer')+'\nhttps://valerianllll.github.io/nederlandse-les/';
+  return tr('reportTitle')+'\n'+tr('estimated')+': '+label+'\n'+sums.filter(s=>s.total).map(s=>{const i=sums.indexOf(s);return tr('skills')[i]+': '+pct(s.correct,s.total)+'% ('+s.correct+'/'+s.total+')'}).join('\n')+'\n'+tr('disclaimer')+'\n'+siteURL(lang);
 }
 async function share(){
   const text=shareText();
   try{if(navigator.share){await navigator.share({title:tr('reportTitle'),text});return}}catch(e){if(e.name==='AbortError')return}
+  await copyResult();
+}
+async function copyResult(){
+  const text=shareText();
   try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);notify(tr('copied'));return}}catch{}
   prompt(tr('shareFallback'),text);
 }
 let printedDetails=[];
-function openPrint(){printedDetails=[...document.querySelectorAll('details:not([open])')];printedDetails.forEach(d=>d.open=true)}
+function openPrint(){printedDetails=[...document.querySelectorAll('details.error-item:not([open])')];printedDetails.forEach(d=>d.open=true)}
 function closePrint(){printedDetails.forEach(d=>d.open=false);printedDetails=[]}
 function pdf(){openPrint();window.print()}
 function bindAudio(){
+  if(view!=='test')return;
   const a=document.querySelector('audio');if(!a)return;
   a.addEventListener('error',()=>{document.getElementById('audio-error').hidden=false});
   a.addEventListener('canplay',()=>{document.getElementById('audio-error').hidden=true});
 }
 function render(scroll){
-  document.documentElement.lang=lang;langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
-  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():resultPage();bindAudio();updateClock();
+  document.documentElement.lang=lang;document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
+  const about=document.getElementById('about-link'), footerAbout=document.getElementById('footer-about');
+  for(const a of [about,footerAbout]){if(a){a.textContent=tr('aboutNav');a.setAttribute('href',localizedPath(lang,true))}}
+  if(about)about.hidden=view==='test'||view==='retry';
+  if(footerAbout)footerAbout.hidden=view==='test'||view==='retry';
+  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():resultPage();bindAudio();updateClock();
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }
-const actions={sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
+const actions={demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
   replay:()=>{const a=document.querySelector('audio');if(a){try{a.currentTime=0;a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}catch{document.getElementById('audio-error').hidden=false}}},
   reloadAudio:()=>{const a=document.querySelector('audio');if(a){document.getElementById('audio-error').hidden=true;a.load();a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}}
 };
@@ -299,4 +318,4 @@ window.addEventListener('pageshow',()=>{if(view==='test'&&!document.hidden)tickA
 window.addEventListener('beforeprint',()=>{if(!printedDetails.length)openPrint()});
 window.addEventListener('afterprint',closePrint);
 window.addEventListener('error',e=>{if(e.error){console.error(e.error);notify(tr('technical'));save()}});
-load();render(false);setInterval(tick,1000);
+load();if(typeof location.search==='string'&&new URLSearchParams(location.search).get('demo')==='1')view='demo';render(false);setInterval(tick,1000);

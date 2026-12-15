@@ -6,12 +6,16 @@ function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected r
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-client.js','analytics-model.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-client.js','analytics-model.js','demo.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
 assert(el('app').innerHTML.includes('Узнайте свой уровень'));
 assert.equal(run('EXPLANATIONS.length'),80);
+assert(el('app').innerHTML.includes('Посмотреть пример отчёта'));
+const originalDemoState=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('view'),'demo');assert.equal(run('JSON.stringify(state)'),originalDemoState);assert(el('app').innerHTML.includes('вымышленные результаты'));assert(!el('app').innerHTML.includes('data-feedback='));
+for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes(run('tr("demoNotice")')));assert(el('app').innerHTML.includes('data-error-skill="3"'));assert.equal(run('JSON.stringify(state)'),originalDemoState)}
+run('setLanguage("ru");pause()');assert.equal(run('view'),'home');
 assert(run('L.every((_,l)=>bank(l,0).every((q,j)=>{const x=learningFor(l,j);return x.rule.length===4&&x.rule.every(Boolean)&&x.examples.length&&x.examples.every(Boolean)&&TOPIC_FAMILIES[x.family]?.length===4}))'));
 assert(run('L.every((_,l)=>learningFor(l,0).examples.length>0&&LEARNING_RULES[l].length===12&&SOURCE_LEARNING[l].length===8)'));
 assert(el('app').innerHTML.includes('Так выглядит ваш разбор'));
@@ -32,6 +36,7 @@ const level=n=>run('state.answers=bank(state.level,state.variant).map((q,i)=>i<'
 level(15);assert.equal(run('state.level'),1);
 level(10);assert.equal(run('view'),'retry');assert(!el('app').innerHTML.includes('Правильный ответ'));const firstVariant=run('state.variant');run('retry()');assert.notEqual(run('state.variant'),firstVariant);assert(run('state.answers.every(x=>x===null)'));level(15);assert.equal(run('state.level'),2);level(14);run('retry()');level(14);assert.equal(run('view'),'result');assert.equal(run('resultData().label'),'A2');
 assert.equal(run('state.history.length'),5);
+const beforeDemo=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('JSON.stringify(state)'),beforeDemo);run('pause();resume()');assert.equal(run('view'),'result');assert.equal(run('JSON.stringify(state)'),beforeDemo);
 for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes('class="error-body"'));assert(el('app').innerHTML.includes(run('tr("recommendations")')));assert(el('app').innerHTML.includes(run('EXPLANATIONS[15][LANGS.indexOf(lang)]')))}
 assert(run('shareText().includes("A2")'));
 assert(el('app').innerHTML.includes('data-error-skill="3"'));
