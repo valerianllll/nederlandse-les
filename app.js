@@ -4,6 +4,8 @@ const LIMITS=[6,6,4,4], PAGES=[0,1,2,3,4,5,6,7,8,9,10,11,12,14,16,18];
 const app=document.getElementById('app'), clock=document.getElementById('clock'), langEl=document.getElementById('lang');
 const newAnswers=()=>Array(20).fill(null);
 let lang='ru', storageOK=true, restoreFailed=false, state=null, rotation=[-1,-1,-1,-1], view='home', tickAt=null, toastTimer;
+let analyticsPreference=false;
+const analyticsBusy=new Set(),analyticsErrors=new Set();
 const tr=(key)=>WORDS[key]?.[LANGS.indexOf(lang)]??key;
 const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=(a)=>a.filter(x=>x!==null).length;
@@ -22,7 +24,7 @@ function decision(correct,attempt,level){
   return 'result';
 }
 function nextVariant(level){const v=(rotation[level]+1)%3;rotation[level]=v;return v}
-function fresh(){return {version:4,variant:nextVariant(0),level:0,pos:0,attempt:1,answers:newAnswers(),history:[],remaining:MAX_TIME,screen:'test',reason:null}}
+function fresh(){return {version:4,variant:nextVariant(0),level:0,pos:0,attempt:1,answers:newAnswers(),history:[],remaining:MAX_TIME,screen:'test',reason:null,analytics:NLAnalytics.newRun(analyticsPreference)}}
 const validVariant=v=>Number.isInteger(v)&&v>=0&&v<3;
 function migrate(s){
   if(s?.version===3&&Array.isArray(s.history))return {...s,version:4,variant:0,history:s.history.map(h=>({...h,variant:0}))};
@@ -38,7 +40,7 @@ function load(){
   try{const l=localStorage.getItem(LANG_KEY);if(LANGS.includes(l))lang=l;
     const savedForms=localStorage.getItem(FORM_KEY);
     if(savedForms){try{const forms=JSON.parse(savedForms);if(Array.isArray(forms)&&forms.length===4&&forms.every(v=>v===-1||validVariant(v)))rotation=forms}catch{}}
-    const raw=localStorage.getItem(KEY);if(raw){const parsed=migrate(JSON.parse(raw));if(valid(parsed)){state=parsed;for(const h of state.history)rotation[h.level]=h.variant;rotation[state.level]=state.variant}else restoreFailed=true}
+    const raw=localStorage.getItem(KEY);if(raw){const parsed=migrate(JSON.parse(raw));if(valid(parsed)){state=parsed;if(!state.analytics||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(state.analytics.id))||typeof state.analytics.consent!=='boolean'||typeof state.analytics.sent!=='boolean')delete state.analytics;for(const h of state.history)rotation[h.level]=h.variant;rotation[state.level]=state.variant}else restoreFailed=true}
   }catch(e){if(e instanceof SyntaxError)restoreFailed=true;else storageOK=false}
 }
 function save(){
@@ -47,7 +49,7 @@ function save(){
   const el=document.getElementById('save-status');if(el){el.textContent=tr(storageOK?'saved':'storageError');el.classList.toggle('warn',!storageOK)}
 }
 function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},3500)}
-function changeView(v){view=v;tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save()}
+function changeView(v){view=v;tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
 function accountTime(){
   if(view==='test'&&state&&tickAt!==null){const now=Date.now();state.remaining=Math.max(0,state.remaining-Math.max(0,now-tickAt));tickAt=now}
 }
@@ -58,7 +60,7 @@ function tick(){
   save();
 }
 function updateClock(){clock.hidden=!(view==='test'||view==='retry');clock.textContent=state?timeString(state.remaining):'';clock.title=tr('timeLeft');clock.setAttribute('aria-label',tr('timeLeft')+' '+clock.textContent)}
-function start(){if(state&&!confirm(tr('restartConfirm')))return;state=fresh();restoreFailed=false;changeView('test')}
+function start(){if(state&&!confirm(tr('restartConfirm')))return;state=fresh();analyticsPreference=false;restoreFailed=false;changeView('test')}
 function resume(){if(!state)return;changeView(state.screen);if(state.screen==='test'&&state.remaining<=0)finishTest('time')}
 function pause(){accountTime();tickAt=null;save();changeView('home')}
 function setLanguage(l){
@@ -110,6 +112,7 @@ function home(){
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
   <div class="actions">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','ghost'):button(tr('start'),'start','primary')}</div>
+  ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
   <div class="hero-visual">${L.map((l,i)=>'<div class="level-tile"><strong>'+l+'</strong><span>'+esc(tr('levelNames')[i])+'</span></div>').join('')}</div></section>
   <div class="meta-grid"><div class="metric"><strong>240</strong><small>${esc(tr('questions'))}</small></div><div class="metric"><strong>60</strong><small>${esc(tr('minutes'))}</small></div><div class="metric"><strong>4</strong><small>${esc(tr('levels'))}</small></div></div>
@@ -148,6 +151,22 @@ function resultData(){
   const sums=LIMITS.map(()=>({correct:0,total:0}));latest.forEach(h=>stats(h.level,h.answers,h.complete,h.variant).sections.forEach((s,i)=>{sums[i].correct+=s.correct;sums[i].total+=s.total}));
   return {hist,latest,best,assessed,label,sums};
 }
+function analyticsResult(){
+  const a=state?.analytics;if(!a||!NLAnalytics.available()||!state.history.length)return '';
+  if(a.sent)return '<p role="status" class="notice">'+esc(tr('analyticsSent'))+'</p>';
+  if(analyticsBusy.has(a.id))return '<p role="status" class="notice">'+esc(tr('analyticsSending'))+'</p>';
+  const err=analyticsErrors.has(a.id);
+  return '<p class="hint">'+esc(tr(err?'analyticsError':'analyticsPrivacy'))+'</p>'+button(tr('analyticsSend'),'sendAnalytics');
+}
+function updateAnalyticsResult(){if(view!=='result')return;const el=document.getElementById('analytics-result');if(el)el.innerHTML=analyticsResult()}
+async function sendAnalytics(manual=true){
+  const a=state?.analytics;if(!a||!NLAnalytics.available()||a.sent||analyticsBusy.has(a.id)||(!manual&&!a.consent))return;
+  const data=NLAnalytics.payload(state);if(!data)return;
+  a.consent=true;save();analyticsBusy.add(a.id);analyticsErrors.delete(a.id);updateAnalyticsResult();
+  try{await NLAnalytics.submit(data);if(state?.analytics?.id===a.id){state.analytics.sent=true;save()}}
+  catch{analyticsErrors.add(a.id)}
+  finally{analyticsBusy.delete(a.id);if(state?.analytics?.id===a.id)updateAnalyticsResult()}
+}
 function resultPage(){
   const {hist,latest,best,assessed,label,sums}=resultData();
   const retryUsed=hist.some(h=>h.attempt===2);
@@ -177,7 +196,7 @@ function resultPage(){
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
   else if(hist.length)out+='<p>'+esc(tr('strong'))+'</p>';
-  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section><section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section></div>';
+  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section><section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section><div class="analytics-result no-print" id="analytics-result">'+analyticsResult()+'</div></div>';
   return out;
 }
 function shareText(){
@@ -205,12 +224,12 @@ function render(scroll){
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }
-const actions={start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
+const actions={sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
   replay:()=>{const a=document.querySelector('audio');if(a){try{a.currentTime=0;a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}catch{document.getElementById('audio-error').hidden=false}}},
   reloadAudio:()=>{const a=document.querySelector('audio');if(a){document.getElementById('audio-error').hidden=true;a.load();a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.goto!==undefined)goto(+b.dataset.goto);else if(actions[b.dataset.action])actions[b.dataset.action]()});
-app.addEventListener('change',e=>{const a=e.target;if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
+app.addEventListener('change',e=>{const a=e.target;if(a.matches('input[data-analytics-consent]'))analyticsPreference=a.checked;else if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
 langEl.addEventListener('change',()=>setLanguage(langEl.value));
 document.getElementById('home-link').addEventListener('click',e=>{e.preventDefault();pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){accountTime();tickAt=null;save()}else if(view==='test'){tickAt=Date.now()}});

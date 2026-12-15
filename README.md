@@ -4,9 +4,9 @@ Static multilingual (NL/RU/UA/EN) adaptive placement test, A1–B2, hosted on Gi
 
 ## Version 3.0
 - Original 80 questions, eight reading texts and eight original MP3 recordings preserved. Audio is loaded only as needed (`preload="none"`).
-- Each level has 20 questions: 15–20 correct advances automatically (or finishes B2), 10–14 correct allows one retry using the same items, 0–9 ends the test. A retry must reach 15/20 to advance. No correct answers are revealed until the test finishes.
+- Each level has 20 questions: 15–20 correct advances automatically (or finishes B2), 10–14 correct allows one retry (now using a different parallel form), 0–9 ends the test. A retry must reach 15/20 to advance. No correct answers are revealed until the test finishes.
 - Estimated level is the highest completed passing level; incomplete attempts contribute only answered questions to the competency breakdown, not a passed level. The overall competency chart uses each level's last attempt. Both attempts remain in the detailed error analysis.
-- 60-minute active time budget; hidden/closed pages and paused tests do not consume time. Test state is stored in this browser (localStorage); no account or external data collection.
+- 60-minute active time budget; hidden/closed pages and paused tests do not consume time. Test state is stored in this browser (localStorage); no learner account; statistics in v4.1 are optional.
 - Report includes per-level scores, skill breakdowns, explanations and targeted practice recommendations. The PDF button opens the browser's print/save-as-PDF dialog; sharing sends the summary (not the full answer history).
 - Speaking and writing are not assessed; the result is not an official certificate.
 
@@ -20,4 +20,12 @@ Run dependency-free logic and rendering smoke tests with `node tests/smoke.cjs`.
 - A saved or re-opened attempt retains its selected form, answers and timer; version 3 saved states migrate as original-form attempts.
 - Grammar and vocabulary test the same concepts; reading uses the same texts with rephrased or source-supported alternative questions; listening uses the same recordings with paraphrased questions.
 - Correct answer keys are stored per form. The report uses the actual administered question and its explanation in NL/RU/UA/EN.
-- The parallel forms are content-matched, not statistically calibrated. Centralized analytics are not connected yet.
+- The parallel forms are content-matched, not statistically calibrated. Centralized analytics are provided by the optional v4.1 module.
+
+
+## Private analytics (4.1)
+- The learner does not sign in. The new-test consent checkbox defaults to off; students may opt in before starting or explicitly send their result afterward. Only finalized runs with at least one answer are recorded; legacy saved runs have no analytics identifier.
+- The minimal submission contains a per-run random UUID (for duplicate prevention), active seconds, completion reason and per-question correctness/unknown marks for each attempt, tied to the level and parallel form. No learner name, email, selected incorrect answer, free text, fingerprint or reusable device identifier is collected by the application. Infrastructure may retain network logs independently.
+- Dashboard: `admin.html`. It displays aggregate submitted runs (not distinct persons), estimated level distribution, ordinal average and median, competencies, topics, per-item error counts and rates, and variant comparison, with period filters and CSV export.
+- Apply `analytics/schema.sql` as a migration in a dedicated Supabase project. Configure the administrator's confirmed email privately in `nl_analytics_private.admins`. Add only the project's public URL and publishable browser key to `analytics-config.js`; never commit the service role key or the administrator's email/password.
+- RLS and explicit grants prevent public reads or edits; only validated submissions may be inserted by anonymous visitors. The admin role is determined by the private allowlist and confirmed account identity. Voluntary and self-reported browser submissions are not representative of all visitors and are not tamper-proof.

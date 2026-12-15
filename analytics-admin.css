@@ -1,0 +1,50 @@
+.admin-body{background:#f2f6f2;color:#1b332a;margin:0;min-height:100vh;}
+.admin-app{max-width:1220px;margin:0 auto;padding:34px 22px 64px;}
+.admin-app h1{font-size:clamp(2rem,4vw,3rem);margin:0 0 8px;line-height:1.13;color:#153f33;}
+.admin-app h2{margin:0 0 8px;font-size:1.35rem}
+.admin-app h3{margin:0 0 12px;font-size:1.12rem}
+.admin-app p{margin:0}
+.admin-app .panel{border:1px solid #dce5db;background:#fff;border-radius:20px;box-shadow:0 3px 20px #153f3306}
+.login-panel{max-width:480px;margin:8vh auto;padding:32px!important}
+.login-panel .tag{align-self:flex-start}
+.login-panel h1{font-size:2rem}
+.login-panel form{gap:12px}
+.admin-app input,.admin-app select{width:100%;height:44px;border:1px solid #cedacf;background:#fff;border-radius:10px;padding:8px 11px;font-size:16px;color:#183a2d;box-sizing:border-box}
+.admin-app input:focus,.admin-app select:focus{outline:2px solid #9aca9b;outline-offset:2px}
+.admin-app label{display:flex;flex-direction:column;gap:6px;color:#425c50;font-weight:650;font-size:.86rem;}
+.admin-app button{min-height:42px}
+.admin-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.admin-heading .eyebrow{color:#4b7858}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.filters>label{flex:1;min-width:160px;max-width:260px}
+.date-fields{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.date-fields label{min-width:150px;flex:1}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px;}
+.stat-card{background:white;border:1px solid #dce5db;border-radius:17px;padding:18px;min-width:0}
+.stat-card .value{display:block;color:#194535;font-size:clamp(1.65rem,3vw,2.4rem);font-weight:750;line-height:1.18;margin:7px 0 2px;word-break:normal}
+.stat-card .label{font-weight:650;color:#537064;font-size:.88rem}
+.stat-card small{display:block;font-size:.8rem;color:#678276;line-height:1.4;margin-top:6px}
+.analytics-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
+.charts{display:grid;gap:12px;margin-top:10px}
+.chart-row{display:grid;grid-template-columns:112px 1fr 70px;gap:10px;align-items:center;font-size:.86rem}
+.chart-track{height:13px;border-radius:20px;background:#e8efe7;overflow:hidden}
+.chart-track i{height:100%;display:block;background:#39865d;border-radius:20px;transition:width .25s ease}
+.chart-track i.err{background:#d36c4b}
+.chart-value{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:#214d3b}
+.analytics-empty{color:#6b8273;padding:22px;border:1px dashed #cadacf;border-radius:14px;background:#f8faf8;text-align:center;line-height:1.5}
+.table-wrap{overflow:auto;border:1px solid #e1e9e0;border-radius:12px}
+.analytics-table{border-collapse:collapse;width:100%;min-width:590px;font-size:.88rem;}
+.analytics-table th,.analytics-table td{text-align:left;padding:11px 12px;border-bottom:1px solid #e6ede5;vertical-align:top}
+.analytics-table th{color:#587064;font-size:.79rem;letter-spacing:.01em;background:#f5f8f4;position:sticky;top:0}
+.analytics-table td.num,.analytics-table th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.analytics-table tr:last-child td{border-bottom:0}
+.analytics-table .small-detail{color:#779082;font-size:.78rem;line-height:1.45;margin-top:4px}
+.analytics-table .strong-error{font-weight:700;color:#b24c36}
+.analytics-table .muted{color:#85968c}
+.question-table{max-height:580px}
+.question-table td:first-child{min-width:220px}
+.analytics-subtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.analytics-subtitle input,.analytics-subtitle select{max-width:290px}
+.analytics-note{background:#f3f7ef;border-radius:12px;padding:13px 15px;color:#49624e;font-size:.87rem;line-height:1.55}
+@media(max-width:850px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}.admin-app{padding:24px 12px 48px}}
+@media(max-width:420px){.login-panel{padding:22px!important}.metrics-grid{gap:8px}.stat-card{padding:13px}.chart-row{grid-template-columns:88px 1fr 52px;font-size:.8rem}.date-fields{display:grid;grid-template-columns:1fr 1fr}.date-fields button{grid-column:1/-1}.date-fields label{min-width:0}.filters>label{max-width:none}.detail-filters>label{min-width:100px}}

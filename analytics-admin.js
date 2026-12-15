@@ -1,0 +1,116 @@
+'use strict';
+(()=>{
+const cfg=NL_ANALYTICS_CONFIG,by=id=>document.getElementById(id);
+const loginPanel=by('login-panel'),dashboard=by('dashboard'),loginStatus=by('login-status'),dataStatus=by('data-status');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='nl-admin-session-v1';
+let session=null,rows=[],loaded=false,requestSeq=0,currentRange='all',dateFrom='',dateTo='',loading=false,search='',order='errors';
+const fmt=n=>n===null||n===undefined||!Number.isFinite(n)?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n);
+const fmtPct=n=>n===null||n===undefined?'—':fmt(n)+'%';
+const fmtTime=n=>n===null?'—':Math.floor(n/60)+' мин '+Math.round(n%60)+' с';
+const num=n=>Number.isFinite(n)?Math.max(0,Math.min(100,n)):0;
+function status(el,msg,warn=false){el.hidden=!msg;el.textContent=msg;el.classList.toggle('warn',warn);}
+function storeSession(s){session=s;try{if(s)sessionStorage.setItem(KEY,JSON.stringify(s));else sessionStorage.removeItem(KEY)}catch{}}
+function readSession(){try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s.access_token==='string'&&typeof s.refresh_token==='string')session=s}catch{}}
+function normalizeAuth(r){return {access_token:r.access_token,refresh_token:r.refresh_token,expires_at:r.expires_at||Math.floor(Date.now()/1000)+(r.expires_in||3600)}}
+function configured(){return cfg.url.startsWith('https://')&&cfg.key.startsWith('sb_publishable_')}
+async function api(path,{method='GET',body,token}={}){
+  const headers={apikey:cfg.key,'Content-Type':'application/json'};if(token)headers.Authorization='Bearer '+token;
+  const r=await fetch(cfg.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),cache:'no-store',referrerPolicy:'no-referrer'});
+  let v;try{v=await r.json()}catch{v=null}
+  if(!r.ok){const e=Error(v?.msg||v?.message||v?.error_description||('HTTP '+r.status));e.status=r.status;throw e}
+  return v;
+}
+async function ensureToken(){if(!session)throw Error('Необходимо войти');
+  if(session.expires_at<Date.now()/1000+45){const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});storeSession(normalizeAuth(r));}
+  return session.access_token;
+}
+async function access(){const token=await ensureToken();return await api('/rest/v1/rpc/nl_analytics_access',{method:'POST',token,body:{}})===true}
+function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
+function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false;by('logout').hidden=false;by('login-password').value='';status(loginStatus,'')}
+async function openDashboard(){if(await access()){showDashboard();await load()}else{storeSession(null);showLogin('У этого аккаунта нет доступа к аналитике. Войди с разрешённым email.');}}
+async function signIn(e){e?.preventDefault();if(!configured()){status(loginStatus,'База данных ещё не подключена.',true);return}
+  const email=by('login-email').value.trim(),password=by('login-password').value;
+  if(!email||!password){status(loginStatus,'Укажи email и пароль.',true);return}
+  by('login-submit').disabled=true;by('signup').disabled=true;status(loginStatus,'Проверяем доступ…');
+  try{const r=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});storeSession(normalizeAuth(r));await openDashboard()}
+  catch(e){storeSession(null);showLogin(e.status===400||e.status===401?'Не удалось войти. Проверь email, пароль и подтверждение почты.':'Вход временно недоступен. Попробуй позже.')}
+  finally{by('login-submit').disabled=false;by('signup').disabled=false;}
+}
+async function signUp(){
+  if(!configured())return status(loginStatus,'База данных ещё не подключена.',true);
+  const email=by('login-email').value.trim(),password=by('login-password').value;
+  if(!by('login-form').reportValidity()||password.length<10)return status(loginStatus,'Укажи email и пароль не короче 10 символов.',true);
+  if(!confirm('Создать учётную запись администратора с указанным email? Пароль сохранится только в службе входа.'))return;
+  by('signup').disabled=true;by('login-submit').disabled=true;status(loginStatus,'Создаём учётную запись…');
+  try{
+    const r=await api('/auth/v1/signup',{method:'POST',body:{email,password}});
+    if(r?.access_token){storeSession(normalizeAuth(r));await openDashboard()}
+    else {by('login-password').value='';status(loginStatus,'Проверь письмо от Supabase и подтверди email. Затем вернись сюда и войди с созданным паролем.')}
+  }catch(e){status(loginStatus,'Не удалось создать аккаунт. Проверь почту или войди, если аккаунт уже создан. Если письмо не приходит, потребуется добавить пользователя в Supabase.',true)}
+  finally{by('signup').disabled=false;by('login-submit').disabled=false}
+}
+async function logout(){const s=session;try{if(s?.access_token)await api('/auth/v1/logout',{method:'POST',token:s.access_token})}catch{}finally{storeSession(null);showLogin('');}}
+function filters(){return {level:by('filter-level').value,variant:by('filter-variant').value,attempt:by('filter-attempt').value}}
+function metric(label,value,detail=''){return '<article class="stat-card"><span class="label">'+esc(label)+'</span><strong class="value">'+esc(value)+'</strong>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</article>'}
+function bar(label,v,display,error=false){return '<div class="chart-row"><span>'+esc(label)+'</span><div class="chart-track" role="img" aria-label="'+esc(label+': '+display)+'"><i '+(error?'class="err"':'')+' style="width:'+num(v)+'%"></i></div><span class="chart-value">'+esc(display)+'</span></div>'}
+function empty(text){return '<div class="analytics-empty">'+esc(text)+'</div>'}
+function allModel(){return NLAnalyticsModel.aggregate(rows)}
+function renderOverview(){
+  const m=allModel(),n=m.counts.runs;
+  let html='<div class="metrics-grid">'+metric('Получено результатов',fmt(n),'Прохождения, не уникальные люди')+metric('Средний уровень',m.averageLevel||'—',m.average===null?'Пока нет завершённых уровней':'Шкала 0–4: '+fmt(m.average))+metric('Самый частый уровень',m.modes.join(' / ')||'—',m.median?'Медианный уровень: '+m.median:'')+metric('Среднее время',fmtTime(m.averageSeconds),'Активное время теста')+'</div>';
+  if(!n) html+=empty('Пока нет присланных результатов. Они появятся после прохождения теста учащимися, которые разрешили отправить статистику.');
+  else{
+    html+='<div class="analytics-grid"><section class="panel stack"><h2>Распределение уровней</h2><p class="hint">Уровни определяются по завершённым успешным попыткам.</p><div class="charts">'+m.distribution.map((v,i)=>bar(NLAnalyticsModel.levels[i],100*v/n,v+' · '+fmtPct(100*v/n))).join('')+'</div></section><section class="panel stack"><h2>Компетенции</h2><p class="hint">Доля верных среди всех отвеченных заданий.</p><div class="charts">'+m.competencies.map(s=>bar(s.label,s.accuracy,fmtPct(s.accuracy))).join('')+'</div><div class="analytics-note">Верных ответов: '+fmt(m.correct)+' / '+fmt(m.total)+' ('+fmtPct(m.overallAccuracy)+'). Пройдено до решения системы: '+fmt(m.counts.finished)+'. Выход вручную: '+fmt(m.reasons.stopped)+'. Истекло время: '+fmt(m.reasons.time)+'. Повторных попыток: '+fmt(m.counts.retries)+' прохождений.</div></section></div>';
+  }
+  by('overview').innerHTML=html;
+}
+function sortErrors(a,b){return order==='rate'?(b.errorRate??-1)-(a.errorRate??-1)||b.total-a.total:b.errors-a.errors||b.total-a.total;}
+function questionRows(m){return m.items.filter(x=>!search||[x.question,x.topic,L[x.level],String(x.variant+1),String(x.index+1)].some(v=>String(v).toLowerCase().includes(search.toLowerCase()))).sort(sortErrors)}
+function renderDetails(){
+  const old=by('question-search');if(old)search=old.value;
+  const m=NLAnalyticsModel.aggregate(rows,filters());
+  const topicRows=m.topics.filter(x=>x.errors>0).sort(sortErrors);
+  const variantRows=m.variants.filter(v=>filters().variant==='all'||v.variant===Number(filters().variant));
+  const top=m.topics.filter(x=>x.errors>0).sort(sortErrors).slice(0,5);
+  let html='<div class="analytics-grid"><section class="stack"><h3>Темы с наибольшим числом ошибок</h3>'+(top.length?'<div class="charts">'+top.map(t=>bar(L[t.level]+' · '+t.label,t.errorRate,fmtPct(t.errorRate),true)).join('')+'</div>':empty('Недостаточно данных об ошибках.'))+'</section><section class="stack"><h3>Точность по вариантам</h3>'+variantRows.map(v=>bar('Вариант '+(v.variant+1),v.accuracy,fmtPct(v.accuracy))).join('')+'<p class="hint">Сравнение ориентировочное: учитывай объём выборки и уровни.</p></section></div>';
+  html+='<h3>Сравнение вариантов</h3><div class="table-wrap"><table class="analytics-table"><thead><tr><th>Вариант</th><th class="num">Попыток</th><th class="num">Ответов</th><th class="num">Верно</th><th class="num">Успешные уровни</th></tr></thead><tbody>'+variantRows.map(v=>'<tr><td>Вариант '+(v.variant+1)+'</td><td class="num">'+v.attempts+'</td><td class="num">'+v.total+'</td><td class="num">'+fmtPct(v.accuracy)+'</td><td class="num">'+fmtPct(v.passRate)+' <span class="small-detail">('+v.passed+'/'+v.completed+')</span></td></tr>').join('')+'</tbody></table></div>';
+  html+='<h3>Темы</h3>'+(topicRows.length?'<div class="table-wrap question-table"><table class="analytics-table"><thead><tr><th>Тема</th><th class="num">Ответов</th><th class="num">Ошибок</th><th class="num">% ошибок</th></tr></thead><tbody>'+topicRows.map(t=>'<tr><td><strong>'+esc(t.label)+'</strong><div class="small-detail">'+L[t.level]+' · '+esc(NLAnalyticsModel.skills[t.skill])+'</div></td><td class="num">'+t.total+'</td><td class="num">'+t.errors+'</td><td class="num strong-error">'+fmtPct(t.errorRate)+'</td></tr>').join('')+'</tbody></table></div>':empty('Ошибки пока не зарегистрированы.'));
+  html+='<div class="analytics-subtitle"><div><h3>Банк заданий</h3><p class="hint">Поиск по тексту, теме, уровню или номеру задания.</p></div><input id="question-search" aria-label="Поиск заданий" placeholder="Найти задание" value="'+esc(search)+'"><select id="sort-errors" aria-label="Сортировка"><option value="errors" '+(order==='errors'?'selected':'')+'>По числу ошибок</option><option value="rate" '+(order==='rate'?'selected':'')+'>По доле ошибок</option></select></div><div id="question-data"></div>';
+  by('details-data').innerHTML=html;
+  by('question-search').addEventListener('input',e=>{search=e.target.value;renderQuestions()});
+  by('sort-errors').addEventListener('change',e=>{order=e.target.value;renderQuestions()});renderQuestions();
+}
+function renderQuestions(){const m=NLAnalyticsModel.aggregate(rows,filters()),items=questionRows(m);
+  by('question-data').innerHTML='<p class="hint">'+items.length+' заданий · «не знаю» считается ошибкой, пропуски не учитываются</p><div class="table-wrap question-table"><table class="analytics-table"><thead><tr><th>Вопрос</th><th class="num">Ответов</th><th class="num">Верно</th><th class="num">Ошибок</th><th class="num">% ошибок</th></tr></thead><tbody>'+items.map(x=>'<tr><td><strong>'+esc(x.question)+'</strong><div class="small-detail">'+L[x.level]+' · Вариант '+(x.variant+1)+' · №'+(x.index+1)+' · '+esc(x.topic)+'</div></td><td class="num">'+x.total+'</td><td class="num">'+x.correct+'</td><td class="num">'+x.errors+'</td><td class="num '+(!x.total?'muted':x.errors?'strong-error':'')+'">'+fmtPct(x.errorRate)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+async function load(){
+  const seq=++requestSeq;loading=true;by('refresh').disabled=true;by('export').disabled=true;status(dataStatus,'Загружаем результаты…');
+  try{
+    const token=await ensureToken(),now=new Date(),params=new URLSearchParams({select:'submitted_at,elapsed_seconds,end_reason,attempts',order:'submitted_at.desc,run_id.desc',limit:'500'});
+    let lo=null,hi=now.toISOString();
+    if(currentRange==='custom'){
+      if(dateFrom)lo=new Date(dateFrom+'T00:00:00').toISOString();
+      if(dateTo){const d=new Date(dateTo+'T00:00:00');d.setDate(d.getDate()+1);hi=d.toISOString();}
+    }else if(currentRange!=='all'){const d=new Date(now);d.setDate(d.getDate()-Number(currentRange));lo=d.toISOString()}
+    if(lo)params.append('submitted_at','gte.'+lo);
+    params.append('submitted_at','lt.'+hi);
+    let collected=[],offset=0;
+    for(;;){params.set('offset',String(offset));const page=await api('/rest/v1/nl_test_results?'+params.toString(),{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid response');collected.push(...page);if(page.length<500)break;offset+=page.length;}
+    if(seq!==requestSeq)return;
+    rows=collected;loaded=true;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
+  }catch(e){if(seq!==requestSeq)return;
+    if(e.status===401||e.status===403){storeSession(null);showLogin('Сессия истекла или доступ ограничен. Войди снова.')}
+    else {status(dataStatus,'Не удалось загрузить данные. Попробуй обновить страницу.',true);if(!loaded){rows=[];renderOverview();renderDetails()}}
+  }finally{if(seq===requestSeq){loading=false;by('refresh').disabled=false;}}
+}
+function csvCell(value){let v=String(value??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+function exportCSV(){if(!loaded||!rows.length)return;const m=NLAnalyticsModel.aggregate(rows,filters());const data=[['Уровень','Вариант','№','Тема','Задание','Ответов','Верно','Ошибок','Не знаю','% ошибок'],...questionRows(m).map(x=>[L[x.level],x.variant+1,x.index+1,x.topic,x.question,x.total,x.correct,x.errors,x.unknown,NLAnalyticsModel.round(x.errorRate)])];const text='\ufeff'+data.map(r=>r.map(csvCell).join(';')).join('\r\n'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Nederlandse_Les_analytics_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+by('login-form').addEventListener('submit',signIn);by('signup').addEventListener('click',signUp);by('logout').addEventListener('click',logout);
+by('refresh').addEventListener('click',load);by('export').addEventListener('click',exportCSV);
+by('range').addEventListener('change',e=>{currentRange=e.target.value;by('date-from').value='';by('date-to').value='';load()});
+by('apply-dates').addEventListener('click',()=>{dateFrom=by('date-from').value;dateTo=by('date-to').value;if(dateFrom&&dateTo&&dateFrom>dateTo){status(dataStatus,'Начальная дата должна быть не позже конечной.',true);return}currentRange='custom';by('range').value='custom';load()});
+for(const id of ['filter-level','filter-variant','filter-attempt'])by(id).addEventListener('change',()=>{if(loaded)renderDetails()});
+if(!configured()){showLogin('Сервис аналитики ещё не подключён.');by('login-submit').disabled=true;by('signup').disabled=true;return}
+readSession();if(session){openDashboard().catch(()=>{storeSession(null);showLogin('Войди снова, чтобы открыть статистику.')})}
+})();

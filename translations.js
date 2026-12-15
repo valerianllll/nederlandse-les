@@ -1,5 +1,12 @@
 const LANGS=['nl','ru','uk','en'];
 const WORDS={
+ analyticsConsent:['Ik wil de anonieme statistieken van mijn nieuwe test delen om de test te verbeteren (optioneel).','Я согласен(-на) отправить обезличенные данные нового теста для его улучшения (необязательно).','Я погоджуюся надіслати знеособлені дані нового тесту для його покращення (необов’язково).','I agree to share anonymous statistics from my new test to help improve it (optional).'],
+ analyticsPrivacy:['Alleen de resultaten per vraag, het testniveau en de testduur. Geen naam, contactgegevens of account.','Только результат по каждому заданию, уровень и длительность теста. Без имени, контактов и регистрации.','Лише результат за кожним завданням, рівень і тривалість тесту. Без імені, контактів і реєстрації.','Only the result for each question, level and test duration. No name, contact details or account.'],
+ analyticsSend:['Anonieme resultaten delen','Отправить обезличенный результат','Надіслати знеособлений результат','Share anonymous results'],
+ analyticsSending:['Resultaten worden verzonden…','Отправка результатов…','Надсилання результатів…','Sending results…'],
+ analyticsSent:['Bedankt! Je anonieme resultaten zijn ontvangen.','Спасибо! Обезличенные результаты получены.','Дякуємо! Знеособлені результати отримано.','Thank you! Your anonymous results have been received.'],
+ analyticsError:['Verzenden is niet gelukt. Je resultaat blijft opgeslagen in deze browser. Je kunt het opnieuw proberen.','Не удалось отправить данные. Результат сохранён в этом браузере. Можно повторить отправку.','Не вдалося надіслати дані. Результат збережено в цьому браузері. Можна повторити надсилання.','Sending failed. Your result remains saved in this browser. You can try again.'],
+
  title:['Ontdek je niveau Nederlands','Узнайте свой уровень нидерландского','Дізнайтеся свій рівень нідерландської','Discover your Dutch level'],
  subtitle:['Een adaptieve test van A1 tot B2. Ontdek wat je al kunt en waar je verder aan kunt werken.','Адаптивный тест от A1 до B2. Узнайте, что уже получается и над чем стоит поработать.','Адаптивний тест від A1 до B2. Дізнайтеся, що вже вмієте і над чим варто попрацювати.','An adaptive test from A1 to B2. Discover your strengths and what to work on next.'],
  start:['Start de test','Начать тест','Почати тест','Start the test'],

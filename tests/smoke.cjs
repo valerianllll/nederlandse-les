@@ -1,12 +1,12 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const storage=new Map();
-function makeContext(initial=storage){
+function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected request')},analytics=false){
  const elements={};const el=id=>elements[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},classList:{toggle(){}},addEventListener(){},setAttribute(){},focus(){}};
  const doc={hidden:false,getElementById:el,documentElement:{},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
- const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','variants.js','app.js'])vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','analytics-config.js','analytics-client.js','analytics-model.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
@@ -49,3 +49,34 @@ r('start()');assert.equal(r('state.variant'),2);r('start()');assert.equal(r('sta
 let original={version:3,level:0,pos:1,attempt:1,answers:[1,...Array(19).fill(null)],history:[],remaining:3000000,screen:'test',reason:null};
 let legacy=makeContext(new Map([['nederlandse-les-v3',JSON.stringify(original)]]));assert.equal(legacy.run('state.version'),4);assert.equal(legacy.run('state.variant'),0);assert.equal(legacy.run('state.pos'),1);legacy.run('resume()');assert.equal(legacy.run('state.answers[0]'),1);legacy.run('start()');assert.equal(legacy.run('state.variant'),1);
 console.log('PASS: 240 questions, variant keys/explanations, rotation, v3 migration,  all threshold branches, retry, B2, storage/reload, incomplete and expired results, unanswered validation, localized explanations, result and sharing, audio markup, corrupt state recovery.');
+
+async function checkAnalytics(){
+ const requests=[];const a=makeContext(new Map(),async(url,options)=>{requests.push({url,options});return {ok:true}},true);
+ const r=a.run;
+ assert(a.el('app').innerHTML.includes('data-analytics-consent'));
+ r('start();state.answers=bank(0,state.variant).map((q,i)=>i<9?q.k:i===9?4:(q.k+1)%4);submitLevel()');
+ assert.equal(requests.length,0);
+ assert.equal(r('state.analytics.consent'),false);
+ const p=JSON.parse(JSON.stringify(r('NLAnalytics.payload(state)')));
+ assert.deepEqual(Object.keys(p).sort(),['attempts','elapsed_seconds','end_reason','run_id']);
+ assert.deepEqual(p.attempts[0].marks,[...Array(9).fill(1),2,...Array(10).fill(0)]);
+ assert.equal(p.attempts[0].variant,0);
+ await r('sendAnalytics(true)');
+ assert.equal(requests.length,1);assert(r('state.analytics.sent'));
+ assert.equal(JSON.parse(requests[0].options.body).run_id,p.run_id);
+ await r('sendAnalytics(true)');assert.equal(requests.length,1);
+ r('start();choose(0,4);finishTest("stopped")');assert.equal(requests.length,1);
+ r('analyticsPreference=true;start();state.answers=bank(0,state.variant).map((q,i)=>i<15?q.k:4);submitLevel();state.answers=bank(1,state.variant).map((q,i)=>i<9?q.k:4);submitLevel()');
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(requests.length,2);assert(r('state.analytics.sent'));
+ const p2=JSON.parse(requests[1].options.body);
+ const rows=[p,p2];const m=JSON.parse(JSON.stringify(r('NLAnalyticsModel.aggregate('+JSON.stringify(rows)+')')));
+ assert.equal(m.counts.runs,2);assert.equal(m.counts.assessed,2);
+ assert.deepEqual(m.distribution,[1,1,0,0,0,0]);assert.equal(m.average,0.5);
+ assert.equal(m.total,60);assert.equal(m.correct,33);assert.equal(m.items.length,240);
+ assert.equal(m.variants.reduce((x,v)=>x+v.attempts,0),3);
+ const partial={...p,attempts:[{...p.attempts[0],complete:false,marks:[1,2,...Array(18).fill(null)]}],end_reason:'stopped'};
+ const mm=JSON.parse(JSON.stringify(r('NLAnalyticsModel.aggregate('+JSON.stringify([partial])+')')));
+ assert.equal(mm.total,2);assert.equal(mm.correct,1);assert.equal(mm.distribution[5],1);assert.equal(mm.average,null);
+ console.log('PASS: opt-in, voluntary manual submission, retry/reload ID semantics, no direct learner identifiers, correctness marks, duplicate prevention, aggregation and partial results.');
+}
+checkAnalytics().catch(e=>{console.error(e);process.exitCode=1});
