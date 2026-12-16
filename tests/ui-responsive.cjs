@@ -31,9 +31,13 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    assert((await page.locator('.hero-micro').innerText()).includes('Без регистрации'));
    if(screenshots&&[390,1440].includes(width))await page.screenshot({path:screenshots+'/home-'+width+'.png',fullPage:true});
    const switchLang=async l=>mobile?page.locator('#lang').selectOption(l):page.locator('button[data-lang="'+l+'"]').click();
-   await switchLang('en');assert.equal(await page.locator('html').getAttribute('lang'),'en');
-   if(!mobile)assert.equal(await page.locator('button[data-lang=en]').getAttribute('aria-pressed'),'true');
-   await switchLang('ru');
+   // Long localized headlines and the new audience section must fit every viewport.
+   for(const l of ['en','nl','uk','ru']){
+     await switchLang(l);assert.equal(await page.locator('html').getAttribute('lang'),l);
+     if(!mobile)assert.equal(await page.locator('button[data-lang='+l+']').getAttribute('aria-pressed'),'true');
+     assert.equal(await page.locator('.audience li').count(),4);
+     await noOverflow('home '+l);
+   }
    await page.locator('.hero-cta [data-action=start]').click();
    await page.locator('fieldset.qblock').waitFor();
    await noOverflow('test');
@@ -128,6 +132,14 @@ const screenshots=process.env.TEST_SCREENSHOTS;
        assert(await page.locator('#next-btn').isDisabled());
      }
      await pauseTest();
+   }
+   if([320,390,1440].includes(width)){
+     for(const l of ['ru','nl','uk','en']){
+       await page.goto(URL+(l==='ru'?'':l+'/')+'about/');
+       assert.equal(await page.locator('html').getAttribute('lang'),l);
+       assert((await page.locator('.method-grid').innerText()).includes('240'));
+       await noOverflow('methodology '+l);
+     }
    }
    assert.equal(errors.length,0,errors.join(';'));
    console.log('PASS '+engine+' '+width+'px: navigation, orientation, progress, touch targets, no overlap, languages, reading/audio, pause/resume, timer, report.');

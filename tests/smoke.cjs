@@ -13,8 +13,17 @@ let {run,el}=makeContext();
 assert(el('app').innerHTML.includes('Узнайте свой уровень'));
 assert.equal(run('EXPLANATIONS.length'),80);
 assert(el('app').innerHTML.includes('Посмотреть пример отчёта'));
-assert(el('app').innerHTML.includes('До 60 минут · Без регистрации'));
+assert(el('app').innerHTML.includes('До 60 минут · Бесплатно · Без регистрации'));
 assert.equal((el('app').innerHTML.match(/class="skill-icon"/g)||[]).length,4);
+for(const l of ['ru','uk','nl','en']){
+  run('setLanguage('+JSON.stringify(l)+')');
+  assert(el('app').innerHTML.includes(run('tr("title")')));
+  assert(el('app').innerHTML.includes(run('tr("ctaHint")')));
+  assert(el('app').innerHTML.includes(run('tr("audienceTitle")')));
+  for(const item of run('tr("audience")'))assert(el('app').innerHTML.includes(item));
+}
+run('setLanguage("ru")');
+
 for(const [n,d,tone] of [[15,20,'high'],[14,20,'mid'],[10,20,'mid'],[9,20,'low'],[0,0,'empty']])assert.equal(run('scoreTone('+n+','+d+')'),tone);
 assert(run('bar(5,20,"test")').includes('class="bar"'));
 assert(run('scoreBar(10,20,"test").includes("report-bar score-mid")'));

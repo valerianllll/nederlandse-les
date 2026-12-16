@@ -1,6 +1,8 @@
 const LANGS=['nl','ru','uk','en'];
 const WORDS={
- ctaHint:['Tot 60 minuten · Geen account nodig','До 60 минут · Без регистрации','До 60 хвилин · Без реєстрації','Up to 60 minutes · No account required'],
+ ctaHint:["Tot 60 minuten · Gratis · Geen account nodig", "До 60 минут · Бесплатно · Без регистрации", "До 60 хвилин · Безкоштовно · Без реєстрації", "Up to 60 minutes · Free · No account required"],
+ audienceTitle:["Voor wie is de test?", "Кому подходит тест", "Кому підходить тест", "Who is the test for?"],
+ audience:[["Je leert zelfstandig Nederlands.", "Je volgt Nederlandse les bij een docent.", "Je bereidt je voor op een NT2- of inburgeringsexamen.", "Je wilt je zwakke punten ontdekken en gericht verder leren."], ["Тем, кто самостоятельно изучает нидерландский.", "Тем, кто занимается с преподавателем.", "Тем, кто готовится к экзаменам NT2 или inburgering.", "Тем, кто хочет определить слабые места и выбрать, что учить дальше."], ["Тим, хто самостійно вивчає нідерландську.", "Тим, хто навчається з викладачем.", "Тим, хто готується до іспитів NT2 або inburgering.", "Тим, хто хоче визначити слабкі місця й обрати, що вчити далі."], ["Learners studying Dutch independently.", "Learners taking Dutch lessons with a teacher.", "Anyone preparing for an NT2 or civic integration (inburgering) exam.", "Anyone who wants to identify weak areas and decide what to study next."]],
  answerTip:['Kies één antwoord per vraag.','Выберите один вариант ответа.','Оберіть один варіант відповіді.','Choose one answer per question.'],
  expandAll:['Alles uitklappen','Развернуть все объяснения','Розгорнути всі пояснення','Expand all explanations'],
  collapseAll:['Alles inklappen','Свернуть все объяснения','Згорнути всі пояснення','Collapse all explanations'],
@@ -41,8 +43,8 @@ const WORDS={
  analyticsSent:['Bedankt! Je anonieme resultaten zijn ontvangen.','Спасибо! Обезличенные результаты получены.','Дякуємо! Знеособлені результати отримано.','Thank you! Your anonymous results have been received.'],
  analyticsError:['Verzenden is niet gelukt. Je resultaat blijft opgeslagen in deze browser. Je kunt het opnieuw proberen.','Не удалось отправить данные. Результат сохранён в этом браузере. Можно повторить отправку.','Не вдалося надіслати дані. Результат збережено в цьому браузері. Можна повторити надсилання.','Sending failed. Your result remains saved in this browser. You can try again.'],
 
- title:["Ontdek je niveau. Begrijp je fouten.", "Узнайте свой уровень. Поймите свои ошибки.", "Дізнайтеся свій рівень. Зрозумійте свої помилки.", "Discover your level. Understand your mistakes."],
- subtitle:["Doe de adaptieve NT2-test en ontvang een persoonlijk rapport met uitleg, voorbeelden en tips om verder te leren.", "Пройдите адаптивный тест A1–B2 и получите персональный отчёт с объяснениями ошибок, примерами и рекомендациями.", "Пройдіть адаптивний тест A1–B2 та отримайте персональний звіт із поясненнями помилок, прикладами й рекомендаціями.", "Take the adaptive A1–B2 test and receive a personal report with explanations, examples and next steps."],
+ title:["Ontdek je niveau Nederlands. Zie wat je verder kunt oefenen.", "Узнайте свой уровень нидерландского. Поймите, что учить дальше.", "Дізнайтеся свій рівень нідерландської. Зрозумійте, що вчити далі.", "Discover your Dutch level. Know what to study next."],
+ subtitle:["Adaptieve NT2-test A1–B2 met een persoonlijke foutenanalyse, uitleg van taalregels, voorbeelden en aanbevelingen.", "Адаптивный тест A1–B2 с персональным разбором ошибок, объяснениями правил, примерами и рекомендациями.", "Адаптивний тест A1–B2 із персональним розбором помилок, поясненнями правил, прикладами й рекомендаціями.", "Adaptive NT2 test A1–B2 with a personal error analysis, explanations of language rules, examples and recommendations."],
  start:['Start de test','Начать тест','Почати тест','Start the test'],
  resume:['Verdergaan','Продолжить тест','Продовжити тест','Resume test'],
  view:['Bekijk resultaat','Посмотреть результат','Переглянути результат','View result'],

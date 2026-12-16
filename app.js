@@ -147,6 +147,7 @@ function home(){
   ${demoFeedback()}</section>
   <div class="meta-grid"><div class="metric"><strong>240</strong><small>${esc(tr('questions'))}</small></div><div class="metric"><strong>60</strong><small>${esc(tr('minutes'))}</small></div><div class="metric"><strong>4</strong><small>${esc(tr('levels'))}</small></div></div>
   <section class="panel stack"><h2>${esc(tr('competencies'))}</h2><div class="skills-grid">${tr('skills').map((s,i)=>'<article class="skill-card">'+skillIcon(i)+'<b>'+esc(s)+'</b><small>'+esc(tr('skillDesc')[i])+'</small></article>').join('')}</div></section>
+  <section class="panel stack audience"><h2>${esc(tr('audienceTitle'))}</h2><ul class="rules">${tr('audience').map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></section>
   <section class="panel stack"><h2>${esc(tr('rulesTitle'))}</h2><ol class="rules">${tr('rules').map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
   <div class="thresholds"><div class="threshold"><b>≥ 75%</b><span>${esc(tr('passRule'))}</span></div><div class="threshold mid"><b>50–74%</b><span>${esc(tr('retryRule'))}</span></div><div class="threshold low"><b>&lt; 50%</b><span>${esc(tr('failRule'))}</span></div></div>
   <p class="notice">${esc(tr('disclaimer'))}</p><div class="actions">${button(tr(state?resumeLabel:'start'),state?'resume':'start','primary')}</div></section></div>`;
