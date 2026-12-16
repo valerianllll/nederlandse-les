@@ -44,3 +44,7 @@ Run dependency-free logic and rendering smoke tests with `node tests/smoke.cjs`.
 - An interactive sample report (`?demo=1`) uses invented results and example errors; it never creates or submits an actual assessment, and leaves saved attempts intact.
 - Reports have an improved A4 browser print stylesheet and a copy-summary button. Sharing includes the summary and localized public test link; no private result URL is generated.
 - Regenerate static pages with `python3 scripts/build_pages.py`; image assets are committed (optional regeneration uses Pillow and the fonts specified by `scripts/build_brand.py`). Run `node tests/site-meta.cjs` to validate routes and metadata.
+
+### Social preview refresh
+- New high-contrast, centered 1200×630 baseline JPEG cards with localized titles, descriptions and alt text. The versioned card filenames preserve the existing public test URLs and allow crawlers to fetch fresh images when they re-scrape the pages. Social apps may continue showing cached previews temporarily.
+- Open Graph specifies HTTPS image URLs, MIME type and dimensions; the Twitter large-image card uses the same localized asset. The metadata is in static HTML, independent of JavaScript. Regenerate cards with `python3 scripts/build_share.py` and pages with `python3 scripts/build_pages.py`.

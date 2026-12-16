@@ -42,6 +42,13 @@ D={
 ('Progress and statistics','Progress is stored in the browser on your device. No account is required. Sharing results for general statistics is optional; we do not ask for your name or contact details. Sample reports use fictional answers and do not send statistics.'),
 ('About Nederlandse Les','Our approach is to explain why an answer is correct, connect mistakes to specific topics and offer practical guidance for further learning.')])
 }
+# Separate concise, localized social copy. Search metadata stays unchanged.
+SOCIAL={
+'ru':('Тест на уровень нидерландского A1–B2','Бесплатный тест без регистрации: грамматика, лексика, чтение и аудирование. В конце — подробный разбор ошибок.','Зелёная обложка Nederlandse Les: тест по нидерландскому A1–B2, уровень и разбор ошибок, бесплатно и без регистрации.'),
+'nl':('Niveautest Nederlands A1–B2','Gratis test zonder account: grammatica, woordenschat, lezen en luisteren. Na afloop krijg je een uitgebreide foutenanalyse.','Groene omslag van Nederlandse Les: niveautest Nederlands A1–B2, niveau en foutenanalyse, gratis en zonder account.'),
+'uk':('Тест на рівень нідерландської A1–B2','Безкоштовний тест без реєстрації: граматика, лексика, читання й аудіювання. Наприкінці — детальний розбір помилок.','Зелена обкладинка Nederlandse Les: тест з нідерландської A1–B2, рівень і розбір помилок, безкоштовно й без реєстрації.'),
+'en':('Dutch level test A1–B2','Free test without an account: grammar, vocabulary, reading and listening. Get a detailed error analysis at the end.','Green Nederlandse Les cover: Dutch level test A1–B2, level and detailed feedback, free and without an account.')
+}
 def route(lang,about=False):
     return ('' if lang=='ru' else lang+'/')+('about/' if about else '')
 def url(lang,about=False):return SITE+route(lang,about)
@@ -49,10 +56,13 @@ def link(lang,about=False):return route(lang,about) or './'
 def head(lang,about):
     x=D[lang];title=(x['about'] if about else x['title']+' · A1–B2')+' | Nederlandse Les';desc=x['sections'][0][1] if about else x['desc']
     base='../'*((lang!='ru')+about) or './'
-    image=SITE+'assets/preview-'+lang+'.jpg'
-    metas={'description':desc,'theme-color':'#153f33','twitter:card':'summary_large_image','twitter:title':title,'twitter:description':desc,'twitter:image':image,'twitter:image:alt':x['title']}
-    og={'og:type':'website','og:site_name':'Nederlandse Les','og:title':title,'og:description':desc,'og:url':url(lang,about),'og:image':image,'og:image:width':'1200','og:image:height':'630','og:image:alt':x['title'],'og:locale':x['locale']}
-    return '\n'.join(['<!doctype html>',f'<html lang="{lang}">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',f'<base id="site-base" href="{base}">',f'<title>{e(title)}</title>']+[f'<meta name="{k}" content="{e(v)}">' for k,v in metas.items()]+[f'<meta property="{k}" content="{e(v)}">' for k,v in og.items()]+[f'<meta property="og:locale:alternate" content="{d["locale"]}">' for l,d in D.items() if l!=lang]+[f'<link rel="canonical" href="{url(lang,about)}">']+[f'<link rel="alternate" hreflang="{l}" href="{url(l,about)}">' for l in D]+[f'<link rel="alternate" hreflang="x-default" href="{url("ru",about)}">','<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">','<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">','<link rel="stylesheet" href="styles.css?v=7">'])
+    image=SITE+'assets/share-v2-'+lang+'.jpg'
+    share_title=title if about else SOCIAL[lang][0]+' | Nederlandse Les'
+    share_desc=desc if about else SOCIAL[lang][1]
+    image_alt=SOCIAL[lang][2]
+    metas={'description':desc,'theme-color':'#153f33','twitter:card':'summary_large_image','twitter:title':share_title,'twitter:description':share_desc,'twitter:image':image,'twitter:image:alt':image_alt}
+    og={'og:type':'website','og:site_name':'Nederlandse Les','og:title':share_title,'og:description':share_desc,'og:url':url(lang,about),'og:image':image,'og:image:secure_url':image,'og:image:type':'image/jpeg','og:image:width':'1200','og:image:height':'630','og:image:alt':image_alt,'og:locale':x['locale']}
+    return '\n'.join(['<!doctype html>',f'<html lang="{lang}">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',f'<base id="site-base" href="{base}">',f'<title>{e(title)}</title>']+[f'<meta name="{k}" content="{e(v)}">' for k,v in metas.items()]+[f'<meta property="{k}" content="{e(v)}">' for k,v in og.items()]+[f'<meta property="og:locale:alternate" content="{d["locale"]}">' for l,d in D.items() if l!=lang]+[f'<link rel="image_src" href="{image}">',f'<link rel="canonical" href="{url(lang,about)}">']+[f'<link rel="alternate" hreflang="{l}" href="{url(l,about)}">' for l in D]+[f'<link rel="alternate" hreflang="x-default" href="{url("ru",about)}">','<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">','<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">','<link rel="stylesheet" href="styles.css?v=7">'])
 def entry(lang,demo=False):
     return link(lang)+('?demo=1' if demo else '?lang=ru' if lang=='ru' else '')+('&lang=ru' if demo and lang=='ru' else '')
 def header(lang,about):

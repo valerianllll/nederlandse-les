@@ -2,12 +2,18 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const root=path.join(__dirname,'..'),site='https://valerianllll.github.io/nederlandse-les/';
 const route=(l,a)=>(l==='ru'?'':l+'/')+(a?'about/':'');
 for(const l of ['ru','nl','uk','en']){
-  const img=path.join(root,'assets','preview-'+l+'.jpg');assert(fs.statSync(img).size>1000);
+  const img=path.join(root,'assets','share-v2-'+l+'.jpg');assert(fs.statSync(img).size>1000);
   for(const a of [false,true]){
     const html=fs.readFileSync(path.join(root,route(l,a),'index.html'),'utf8');
     assert(html.includes('<html lang="'+l+'">'));
     assert(html.includes('rel="canonical" href="'+site+route(l,a)+'"'));
-    assert(html.includes('property="og:image" content="'+site+'assets/preview-'+l+'.jpg"'));
+    assert(html.includes('property="og:image" content="'+site+'assets/share-v2-'+l+'.jpg"'));
+    assert(html.includes('property="og:image:secure_url" content="'+site+'assets/share-v2-'+l+'.jpg"'));
+    assert(html.includes('property="og:image:type" content="image/jpeg"'));
+    assert(html.includes('property="og:image:width" content="1200"'));
+    assert(html.includes('property="og:image:height" content="630"'));
+    assert(html.includes('name="twitter:image" content="'+site+'assets/share-v2-'+l+'.jpg"'));
+    assert(html.includes('rel="image_src" href="'+site+'assets/share-v2-'+l+'.jpg"'));
     assert(html.includes('name="twitter:card" content="summary_large_image"'));
     for(const k of ['ru','nl','uk','en'])assert(html.includes('hreflang="'+k+'" href="'+site+route(k,a)+'"'));
     assert(html.includes('<h1>'));assert(html.includes('Nederlandse Les'));assert(!html.includes('@gmail.com'));
