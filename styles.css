@@ -416,3 +416,69 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
   .audio-box .audio-play{font-size:.92rem;overflow-wrap:normal}
   .audio-box .audio-replay{overflow-wrap:normal}
 }
+
+/* Learning loop — calm, local-only vocabulary, personalised plan and recall practice. */
+.study-shell{width:min(820px,100%);margin:0 auto;min-width:0}
+.study-shell h1{font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}
+.study-top-actions{display:flex;align-items:center;justify-content:flex-start}
+.study-top-actions button{min-height:44px;padding-inline:0;color:var(--green);text-align:left}
+.study-dictionary-head{border-color:#d1e2d4}
+.study-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.study-summary-grid>div{background:#f0f5ec;border:1px solid #dfe9dc;border-radius:14px;padding:17px;display:grid;gap:8px;align-content:start;min-width:0}
+.study-summary-grid>div:nth-child(2){background:#f9f7ef;border-color:#ebe4d0}
+.study-summary-grid h3{font-size:1.05rem}
+.study-summary-grid p{overflow-wrap:anywhere}
+.study-plan{scroll-margin-top:100px;border-color:#cddfcf}
+.study-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.study-plan-grid article{display:grid;gap:9px;align-content:start;background:#f4f7f1;border-radius:14px;border:1px solid #e1e9de;padding:16px;min-width:0;overflow-wrap:anywhere}
+.study-plan-grid article>b{color:var(--green)}
+.study-plan-grid article>span{font-size:.92rem;font-weight:650}
+.study-plan .notice{display:grid;gap:5px}
+.study-suggestion{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #ccdfd0;background:#f4f8f2;border-radius:12px;padding:12px 14px;min-width:0}
+.study-suggestion>div{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.study-suggestion small{font-size:.78rem;color:var(--muted)}
+.study-suggestion b{font-size:1.05rem;color:var(--deep)}
+.study-suggestion p{font-size:.92rem}
+.study-suggestion button{flex:0 1 auto;min-height:44px;max-width:48%;font-size:.85rem;padding:10px 12px;white-space:normal;overflow-wrap:anywhere}
+.study-suggestion button:disabled{opacity:1;background:#e6f0e2;border-color:#cbdccb;color:var(--green)}
+.vocab-form{min-width:0}
+.vocab-field{display:grid;gap:6px;min-width:0;font-size:.88rem;font-weight:650;color:var(--deep)}
+.vocab-field input,.vocab-field select{font:inherit;font-weight:400;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid #cbd9ce;border-radius:10px;background:white;color:var(--ink);width:100%;min-width:0}
+.vocab-form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.vocab-list{display:grid;gap:10px}
+.vocab-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:start;border:1px solid #dfe8df;border-radius:14px;padding:16px;background:#fcfdfb;min-width:0}
+.vocab-entry-main{display:grid;gap:7px;min-width:0;overflow-wrap:anywhere}
+.vocab-entry h3{font-size:1.15rem;line-height:1.35;color:var(--deep)}
+.vocab-meaning{font-size:1rem}
+.vocab-example{font-size:.95rem;background:#edf3e9;border-radius:9px;padding:9px 11px;overflow-wrap:anywhere}
+.vocab-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--muted)}
+.vocab-meta small{font-size:.76rem;overflow-wrap:anywhere}
+.vocab-entry-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.vocab-entry-actions button{min-height:44px;padding:8px 10px;font-size:.82rem}
+.vocab-entry-actions .vocab-delete{color:#8e473a}
+.study-empty{max-width:100%;justify-items:start}
+.study-empty button{max-width:100%;white-space:normal}
+.practice-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.practice-directions button{min-height:56px;white-space:normal;overflow-wrap:anywhere}
+.practice-progress{display:grid;gap:7px;color:var(--muted);font-size:.86rem}
+.practice-prompt{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:750;color:var(--deep);line-height:1.28;padding:20px;background:#f1f6ed;border:1px solid #dbe8d9;border-radius:14px;overflow-wrap:anywhere}
+.practice-reveal{display:grid;gap:8px;padding:17px;border-radius:14px;border:1px solid #cbded0;background:#f5f8f1;min-width:0;overflow-wrap:anywhere}
+.practice-reveal small{color:var(--muted);font-size:.8rem}
+.practice-reveal h2{color:var(--deep);font-size:1.38rem;overflow-wrap:anywhere}
+.practice-reveal .tag{justify-self:start}
+.study-shell .actions>*{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:680px){
+ .study-summary-grid,.study-plan-grid,.practice-directions{grid-template-columns:1fr}
+ .vocab-form-grid{grid-template-columns:1fr}
+ .study-suggestion{flex-direction:column;align-items:stretch}
+ .study-suggestion button{max-width:100%;width:100%}
+ .vocab-entry{grid-template-columns:minmax(0,1fr);gap:8px}
+ .vocab-entry-actions{border-top:1px solid #e6ede5;padding-top:5px}
+ .vocab-entry-actions button{flex:1}
+ .study-shell .actions>*{min-height:48px}
+}
+@media print{
+ .study-summary-grid{display:grid!important;grid-template-columns:1fr 1fr}
+ .study-plan-grid{display:grid!important;grid-template-columns:1fr}
+ .study-summary-grid>div,.study-plan-grid article{break-inside:avoid}
+}

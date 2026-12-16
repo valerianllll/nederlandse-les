@@ -38,6 +38,43 @@ const screenshots=process.env.TEST_SCREENSHOTS;
      assert.equal(await page.locator('.audience li').count(),4);
      await noOverflow('home '+l);
    }
+   // Empty vocabulary, manual entry with editing/search, and both recall directions.
+   await page.locator('.hero-links [data-action=studyDictionary]').click();
+   assert(await page.locator('.study-empty').isVisible());await noOverflow('empty vocabulary');
+   await page.locator('[data-action=studyPractice]').click();assert(await page.locator('.study-shell h2').isVisible());
+   await page.locator('[data-action=studyBackDictionary]').first().click();
+   await page.locator('[data-action=studyManual]').click();
+   await page.locator('input[name=term]').fill('wachten op');
+   await page.locator('input[name=meaning]').fill('ждать');
+   await page.locator('input[name=example]').fill('Ik wacht op de bus.');
+   await page.locator('input[name=topic]').fill('Vaste voorzetsels');
+   await page.locator('#study-form button[type=submit]').click();
+   assert.equal(await page.locator('.vocab-entry').count(),1);await noOverflow('vocabulary add');
+   await page.locator('[data-study-edit]').click();
+   await page.locator('input[name=meaning]').fill('ждать кого-либо');
+   await page.locator('#study-form button[type=submit]').click();
+   assert((await page.locator('.vocab-meaning').innerText()).includes('ждать кого-либо'));
+   await page.locator('#study-search').fill('zzzz');assert.equal(await page.locator('.vocab-entry').count(),0);
+   await page.locator('#study-search').fill('');assert.equal(await page.locator('.vocab-entry').count(),1);
+   await page.locator('[data-action=studyPractice]').click();
+   await page.locator('[data-study-direction="nl-meaning"]').click();
+   assert.equal(await page.locator('.practice-prompt').innerText(),'wachten op');
+   await page.locator('#study-answer').fill('ждать кого-либо');
+   await page.locator('#study-answer-form button[type=submit]').click();
+   assert((await page.locator('#study-model').innerText()).includes('Ik wacht op de bus.'));
+   await noOverflow('practice forward');await page.locator('[data-action=studyNext]').click();
+   await page.locator('[data-action=studyPractice]').click();
+   await page.locator('[data-study-direction="meaning-nl"]').click();
+   assert((await page.locator('.practice-prompt').innerText()).includes('ждать кого-либо'));
+   await page.locator('[data-action=studyReveal]').click();assert((await page.locator('#study-model').innerText()).includes('wachten op'));
+   await noOverflow('practice reverse');await page.locator('[data-action=studyNext]').click();
+   await page.locator('[data-action=studyBackDictionary]').first().click();
+   await switchLang('en');await noOverflow('vocabulary english');
+   await switchLang('ru');
+   if(screenshots&&[320,390,1440].includes(width))await page.screenshot({path:screenshots+'/vocabulary-'+width+'.png',fullPage:true});
+   await page.locator('[data-action=studyBack]').first().click();
+   await page.reload();await page.locator('.hero-cta [data-action=start]').waitFor();
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nederlandse-les-vocabulary-v1')).entries.length),1);
    await page.locator('.hero-cta [data-action=start]').click();
    await page.locator('fieldset.qblock').waitFor();
    await noOverflow('test');
@@ -109,6 +146,17 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('#clock.clock-urgent').waitFor({state:'visible'});assert(/^9:/.test(await page.locator('#clock').innerText())||/^8:/.test(await page.locator('#clock').innerText()));
    await pauseTest();
    await page.locator('.hero-demo').click();await page.locator('#expand-errors').waitFor();
+   assert(await page.locator('.study-summary').isVisible());assert(await page.locator('#study-plan').count());
+   // Save from the demo without creating a test result. The sample uses a distinct card.
+   const sampleCard=page.locator('details.error-item').first();
+   if(await sampleCard.getAttribute('open')===null)await sampleCard.locator('summary').first().click();
+   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());
+   await page.locator('.study-summary [data-action=studyDictionary]').click();
+   assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('vocabulary from report');
+   // Remove only the local synthetic sample card.
+   page.once('dialog',d=>d.accept());await page.locator('.vocab-entry').first().locator('[data-study-delete]').click();
+   assert.equal(await page.locator('.vocab-entry').count(),1);
+   await page.locator('[data-action=studyBack]').first().click();
    await page.locator('#expand-errors').click();
    assert.equal(await page.locator('details.error-item[open]').count(),4);
    assert.equal(await page.locator('#expand-errors').getAttribute('aria-pressed'),'true');
@@ -133,6 +181,22 @@ const screenshots=process.env.TEST_SCREENSHOTS;
      }
      await pauseTest();
    }
+   // A synthetic real report with an A1 mistake preserves the original vocabulary after retesting.
+   await switchLang('ru');
+   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nederlandse-les-v3'));const answers=Array(20).fill(4);
+      Object.assign(s,{level:0,pos:18,variant:0,attempt:1,answers,history:[{level:0,variant:0,attempt:1,complete:true,answers}],screen:'result',reason:'finished'});if(s.analytics)s.analytics.consent=false;sessionStorage.setItem('nt2-ci-fixture',JSON.stringify(s))});
+   await page.goto(URL);await page.locator('.hero-cta [data-action=resume]').click();
+   await page.locator('.study-summary').waitFor();assert.equal(await page.locator('.priority-list .priority-item').count(),3);
+   const reportCard=page.locator('[data-study-card="0-0-6-1"]');
+   await reportCard.locator('xpath=ancestor::details[contains(@class,"error-item")]/summary').click();
+   await reportCard.click();assert(await reportCard.isDisabled());
+   await noOverflow('real learning report');
+   await page.locator('.study-summary [data-action=studyDictionary]').click();
+   assert.equal(await page.locator('.vocab-entry').count(),2);
+   assert((await page.locator('.vocab-entry').first().innerText()).includes('de huisarts'));
+   await noOverflow('saved real error');
+   await page.reload(); // On production dictionary URL is preserved; local test can navigate from home.
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nederlandse-les-vocabulary-v1')).entries.length),2);
    if([320,390,1440].includes(width)){
      for(const l of ['ru','nl','uk','en']){
        await page.goto(URL+(l==='ru'?'':l+'/')+'about/');

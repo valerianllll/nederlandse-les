@@ -50,7 +50,7 @@ function siteURL(l){return 'https://valerianllll.github.io/nederlandse-les/'+(l=
 function syncLocaleUrl(){
   if(location.origin!=='https://valerianllll.github.io'||typeof history==='undefined')return;
   const base=document.getElementById('site-base');if(base&&document.baseURI)base.href=document.baseURI;
-  const url=siteURL(lang);try{history.replaceState(null,'',url+(view==='demo'?'?demo=1':''));}catch{}
+  const url=siteURL(lang);try{history.replaceState(null,'',url+(view==='demo'?'?demo=1':view==='dictionary'?'?dictionary=1':view==='practice'?'?practice=1':''));}catch{}
 }
 function save(){
   try{localStorage.setItem(LANG_KEY,lang);localStorage.setItem(FORM_KEY,JSON.stringify(rotation));if(state)localStorage.setItem(KEY,JSON.stringify(state));else localStorage.removeItem(KEY);storageOK=true}
@@ -58,7 +58,7 @@ function save(){
   const el=document.getElementById('save-status');if(el){el.textContent=tr(storageOK?'saved':'storageError');el.classList.toggle('warn',!storageOK)}
 }
 function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},3500)}
-function changeView(v){view=v;if(v!=='demo'&&typeof location.search==='string'&&location.search.includes('demo=1'))syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
+function changeView(v){view=v;if(typeof location.search==='string'&&(['demo','dictionary','practice'].includes(v)||/(?:demo|dictionary|practice)=1/.test(location.search)))syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
 function accountTime(){
   if(view==='test'&&state&&tickAt!==null){const now=Date.now();state.remaining=Math.max(0,state.remaining-Math.max(0,now-tickAt));tickAt=now}
 }
@@ -78,6 +78,8 @@ function setLanguage(l){
   const filter=document.querySelector('#error-filter')?.value;
   const opened=[...document.querySelectorAll('details.error-item')].map(d=>d.open);
   const audio=document.querySelector('audio');const old=audio?{time:audio.currentTime,paused:audio.paused,src:audio.getAttribute('src')}:null;
+  if(view==='dictionary'&&studyDraft)readStudyDraft(document.getElementById('study-form'));
+  if(view==='practice'&&studyRound&&!studyRound.revealed){const input=document.getElementById('study-answer');if(input)studyRound.typed=input.value;}
   lang=l;syncLocaleUrl();save();render(false);
   if(filter!==undefined){const f=document.querySelector('#error-filter');if(f){f.value=filter;filterErrors(filter)}}
   document.querySelectorAll('details.error-item').forEach((d,i)=>{if(opened[i]!==undefined)d.open=opened[i]});updateExpandToggle();
@@ -141,7 +143,7 @@ function home(){
   return `<div class="stack">
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
-  <ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
+  <ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }${button(tr('studyDictionary'),'studyDictionary','hero-demo')}<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
   ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
   ${demoFeedback()}</section>
@@ -220,7 +222,7 @@ function topicBreakdown(latest){
 function priorityTopics(latest){
   const rows=topicBreakdown(latest);
   if(!rows.length)return '';
-  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2>'+button(tr('reviewAll')+' ↓','reviewAll','ghost')+'</div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,4).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+esc(errorCounter(t.errors,t.total))+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
+  return '<section class="panel stack priority-panel"><div class="section-head"><h2>'+esc(tr('nextSteps'))+'</h2>'+button(tr('reviewAll')+' ↓','reviewAll','ghost')+'</div><p class="hint">'+esc(tr('weakHint'))+'</p><div class="priority-list">'+rows.slice(0,3).map(t=>'<article class="priority-item"><div><span class="hint">'+esc(tr('skills')[t.skill])+'</span><h3>'+esc(familyName(t.family))+'</h3></div><div class="priority-score"><b>'+esc(errorCounter(t.errors,t.total))+'</b>'+(t.total<2?'<small>'+esc(tr('smallSample'))+'</small>':bar(t.errors,t.total,familyName(t.family)))+'</div></article>').join('')+'</div></section>';
 }
 const reportKey=(level,variant,j)=>level+'-'+variant+'-'+j;
 function feedbackMarkup(h,j){
@@ -272,7 +274,7 @@ function errorReview(hist){
         let extraSource='';
         if(j>=12&&j<16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceText'))+'</summary><div class="passage" lang="nl">'+esc(TEXT[h.level][Math.floor((j-12)/2)])+'</div></details>';
         if(j>=16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceAudio'))+'</summary><audio controls preload="none" src="'+esc(AUDIO[h.level*2+Math.floor((j-16)/2)])+'"></audio></details>';
-        out+='<details class="error-item"><summary><span class="error-item-meta">'+L[h.level]+' · '+esc(tr('formLabel'))+' '+(h.variant+1)+' · '+esc(tr('attempt'))+' '+h.attempt+' · '+(j+1)+'/20</span><span lang="nl">'+esc(q.t)+'</span></summary><div class="error-body"><p class="error-question" lang="nl">'+esc(q.q)+'</p><div class="answer-comparison"><div class="answer-wrong"><small>'+esc(tr('your'))+'</small><b class="incorrect" lang="nl">× '+esc(q.o[a]??'Ik weet het niet')+'</b></div><div class="answer-right"><small>'+esc(tr('correct'))+'</small><b class="correct" lang="nl">✓ '+esc(q.o[q.k])+'</b></div></div><div class="explain"><b>'+esc(tr('explanation'))+'</b><p>'+esc(reason)+'</p><b>'+esc(tr('ruleLabel'))+'</b><p>'+esc(info.rule[langIndex()])+'</p><b>'+esc(tr('exampleLabel'))+'</b>'+info.examples.map(x=>'<p class="practice-example" lang="nl">'+esc(x)+'</p>').join('')+'</div>'+extraSource+feedbackMarkup(h,j)+'</div></details>';
+        out+='<details class="error-item"><summary><span class="error-item-meta">'+L[h.level]+' · '+esc(tr('formLabel'))+' '+(h.variant+1)+' · '+esc(tr('attempt'))+' '+h.attempt+' · '+(j+1)+'/20</span><span lang="nl">'+esc(q.t)+'</span></summary><div class="error-body"><p class="error-question" lang="nl">'+esc(q.q)+'</p><div class="answer-comparison"><div class="answer-wrong"><small>'+esc(tr('your'))+'</small><b class="incorrect" lang="nl">× '+esc(q.o[a]??'Ik weet het niet')+'</b></div><div class="answer-right"><small>'+esc(tr('correct'))+'</small><b class="correct" lang="nl">✓ '+esc(q.o[q.k])+'</b></div></div><div class="explain"><b>'+esc(tr('explanation'))+'</b><p>'+esc(reason)+'</p><b>'+esc(tr('ruleLabel'))+'</b><p>'+esc(info.rule[langIndex()])+'</p><b>'+esc(tr('exampleLabel'))+'</b>'+info.examples.map(x=>'<p class="practice-example" lang="nl">'+esc(x)+'</p>').join('')+'</div>'+extraSource+studySuggestion(studyFromTest(h,j),reportKey(h.level,h.variant,j)+'-'+h.attempt)+feedbackMarkup(h,j)+'</div></details>';
       }
       out+='</div></div>';
     }out+='</section>';
@@ -284,7 +286,7 @@ function resultPage(){
   const retryUsed=hist.some(h=>h.attempt===2);
   let out=`<div class="stack">${printHeading()}<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
-  ${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
+  ${studySummary(sums)}${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
   for(let i=0;i<4;i++){const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
     for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+scoreBar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
     out+='</div>';
@@ -296,7 +298,7 @@ function resultPage(){
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
   else if(hist.length)out+='<p>'+esc(tr('strong'))+'</p>';
-  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section><section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('copyResult'),'copyResult')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section><div class="analytics-result no-print" id="analytics-result">'+analyticsResult()+'</div></div>';
+  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section>'+studyPlan(topicBreakdown(latest).slice(0,3).map(t=>familyName(t.family)),sums.some(s=>s.total),assessed)+'<section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('copyResult'),'copyResult')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section><div class="analytics-result no-print" id="analytics-result">'+analyticsResult()+'</div></div>';
   return out;
 }
 function shareText(){
@@ -367,26 +369,35 @@ function bindQuestionNav(){
   if(typeof window.ResizeObserver==='function'){navSizeObserver=new window.ResizeObserver(update);navSizeObserver.observe(nav)}
 }
 function render(scroll){
-  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
+  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=(view==='dictionary'?tr('studyDictionary'):view==='practice'?tr('studyPractice'):tr('title')+' · A1–B2')+' | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const languageGroup=document.getElementById('desktop-languages');if(languageGroup)languageGroup.setAttribute('aria-label',tr('language'));
   document.querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   const about=document.getElementById('about-link'), footerAbout=document.getElementById('footer-about');
   for(const a of [about,footerAbout]){if(a){a.textContent=tr('aboutNav');a.setAttribute('href',localizedPath(lang,true))}}
   if(about)about.hidden=view==='test'||view==='retry';
   if(footerAbout)footerAbout.hidden=view==='test'||view==='retry';
-  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();
+  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():view==='dictionary'?dictionaryPage():view==='practice'?studyPracticePage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }
-const actions={toggleAudio,toggleErrors,demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
+const actions={studyDictionary:showDictionary,studyManual:()=>beginStudyEdit(),studyCancel:()=>{studyDraft=null;render(false)},studyBack:leaveDictionary,studyOpenResult:()=>{studyDraft=null;studyReturn='result';if(state?.screen==='result'){changeView('result');syncLocaleUrl()}},studyPractice:showStudyPractice,studyBackDictionary:backFromPractice,studyReveal:()=>revealStudyAnswer(document.getElementById('study-answer')?.value??''),studyNext:nextStudyCard,studyPlanJump:()=>document.getElementById('study-plan')?.scrollIntoView(),toggleAudio,toggleErrors,demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
   replay:()=>{const a=document.querySelector('audio');if(a){try{a.currentTime=0;a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}catch{document.getElementById('audio-error').hidden=false}}},
   reloadAudio:()=>{const a=document.querySelector('audio');if(a){document.getElementById('audio-error').hidden=true;a.load();a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}}
 };
-app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.feedback!==undefined)sendFeedback(b);else if(b.dataset.goto!==undefined){if(window.matchMedia?.('(max-width: 850px)').matches)mapOpen=false;goto(+b.dataset.goto)}else if(actions[b.dataset.action])actions[b.dataset.action]()});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.studyCard!==undefined)saveStudyCard(b.dataset.studyCard);else if(b.dataset.studyEdit!==undefined&&view==='dictionary')beginStudyEdit(b.dataset.studyEdit);else if(b.dataset.studyDelete!==undefined&&view==='dictionary')removeStudyEntry(b.dataset.studyDelete);else if(b.dataset.studyDirection!==undefined&&view==='practice')beginStudyRound(b.dataset.studyDirection);else if(b.dataset.feedback!==undefined)sendFeedback(b);else if(b.dataset.goto!==undefined){if(window.matchMedia?.('(max-width: 850px)').matches)mapOpen=false;goto(+b.dataset.goto)}else if(actions[b.dataset.action])actions[b.dataset.action]()});
 // Native disclosure keeps keyboard controls and focus; dismiss it without disturbing answers.
 document.addEventListener('click',e=>{const menu=document.querySelector('#test-menu[open]');if(menu&&!menu.contains(e.target))menu.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('#test-menu[open]');if(menu){menu.open=false;menu.querySelector('summary')?.focus();e.preventDefault()}}});
-app.addEventListener('change',e=>{const a=e.target;if(a.id==='error-filter'){filterErrors(a.value)}else if(a.matches('input[data-analytics-consent]'))analyticsPreference=a.checked;else if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
+app.addEventListener('submit',e=>{
+  if(e.target.id==='study-form'&&view==='dictionary'){e.preventDefault();readStudyDraft(e.target);submitStudyDraft()}
+  else if(e.target.id==='study-answer-form'&&view==='practice'){e.preventDefault();revealStudyAnswer(e.target.elements.namedItem('answer')?.value??'')}
+});
+app.addEventListener('input',e=>{
+  if(view==='dictionary'&&e.target.id==='study-search'){studyQuery=e.target.value;const list=document.getElementById('study-entries');if(list)list.innerHTML=studyEntriesMarkup()}
+  else if(view==='dictionary'&&studyDraft&&e.target.form?.id==='study-form'&&e.target.name!=='meaningLang')readStudyDraft(e.target.form);
+  else if(view==='practice'&&studyRound&&e.target.id==='study-answer')studyRound.typed=e.target.value;
+});
+app.addEventListener('change',e=>{const a=e.target;if(view==='dictionary'&&studyDraft&&a.form?.id==='study-form'){if(a.name==='meaningLang')changeStudyMeaningLanguage(a);else readStudyDraft(a.form)}if(a.id==='error-filter'){filterErrors(a.value)}else if(a.matches('input[data-analytics-consent]'))analyticsPreference=a.checked;else if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
 langEl.addEventListener('change',()=>setLanguage(langEl.value));
 document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 app.addEventListener('toggle',e=>{const target=e.target;if(target.id==='question-map-panel'&&target.isConnected)mapOpen=target.open;else if(target.classList?.contains('error-item'))updateExpandToggle()},true);
@@ -403,4 +414,4 @@ window.addEventListener('pageshow',()=>{if(view==='test'&&!document.hidden)tickA
 window.addEventListener('beforeprint',()=>{if(!printedDetails.length)openPrint()});
 window.addEventListener('afterprint',closePrint);
 window.addEventListener('error',e=>{if(e.error){console.error(e.error);notify(tr('technical'));save()}});
-load();if(typeof location.search==='string'&&new URLSearchParams(location.search).get('demo')==='1')view='demo';render(false);setInterval(tick,1000);
+load();setupVocabulary();if(typeof location.search==='string'){const route=new URLSearchParams(location.search);if(route.get('demo')==='1')view='demo';else if(route.get('dictionary')==='1'){view='dictionary';studyReturn=state?.screen==='result'?'result':'home'}else if(route.get('practice')==='1'){view='practice';studyReturn=state?.screen==='result'?'result':'home'}}render(false);setInterval(tick,1000);

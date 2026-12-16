@@ -1,0 +1,293 @@
+'use strict';
+// Local-only vocabulary and practice. Storage is independent of test state and analytics.
+// A storage adapter can later be replaced without changing the report or practice UI.
+Object.assign(WORDS,{
+ studyDictionary:['Mijn woordenlijst','Мой словарь','Мій словник','My vocabulary'],
+ studyPractice:['Woorden oefenen','Тренировать слова','Тренувати слова','Practise vocabulary'],
+ studyAdd:['Toevoegen aan woordenlijst','Добавить в словарь','Додати до словника','Add to vocabulary'],
+ studyAdded:['Toegevoegd aan woordenlijst','Добавлено в словарь','Додано до словника','Added to vocabulary'],
+ studyRelated:['Onthoud deze uitdrukking','Запомните эту конструкцию','Запам’ятайте цей вираз','Remember this expression'],
+ studyLocal:['Je woordenlijst blijft in deze browser, ook als je de test opnieuw maakt.','Словарь сохраняется в этом браузере, даже если вы начнёте новый тест.','Словник зберігається в цьому браузері, навіть якщо почнете новий тест.','Your vocabulary stays in this browser, even when you start a new test.'],
+ studyStorageWarning:['Opslaan lukt niet. Wijzigingen blijven alleen in dit geopende tabblad.','Не удалось сохранить словарь. Изменения останутся только в этой открытой вкладке.','Не вдалося зберегти словник. Зміни залишаться лише в цій відкритій вкладці.','Could not save your vocabulary. Changes remain only in this open tab.'],
+ studyCorrupt:['Een deel van de opgeslagen woordenlijst kon niet worden gelezen.','Часть сохранённого словаря не удалось восстановить.','Частину збереженого словника не вдалося відновити.','Part of your saved vocabulary could not be restored.'],
+ studyManual:['Zelf een woord toevoegen','Добавить слово вручную','Додати слово вручну','Add a word manually'],
+ studyEmptyTitle:['Je woordenlijst is nog leeg','Ваш словарь пока пуст','Ваш словник поки порожній','Your vocabulary is empty'],
+ studyEmpty:['Bewaar een uitdrukking uit een fout in je rapport of voeg zelf een Nederlands woord toe.','Сохраните выражение из разбора ошибок или добавьте нидерландское слово самостоятельно.','Збережіть вираз із розбору помилок або додайте нідерландське слово самостійно.','Save an expression from your error review or add a Dutch word yourself.'],
+ studyOne:['Je kunt al met één woord oefenen. Voeg meer woorden toe voor een afwisselende oefening.','Можно тренироваться уже с одним словом. Добавьте ещё слова, чтобы тренировка была разнообразнее.','Можна тренуватися вже з одним словом. Додайте ще слова для різноманітнішої практики.','You can practise with one word already. Add more words for a varied session.'],
+ studyTerm:['Woord of uitdrukking (Nederlands)','Слово или выражение (нидерландский)','Слово або вираз (нідерландська)','Word or expression (Dutch)'],
+ studyMeaning:['Vertaling / betekenis','Перевод / значение','Переклад / значення','Translation / meaning'],
+ studyMeaningLang:['Taal van de betekenis','Язык перевода','Мова перекладу','Meaning language'],
+ studyExample:['Voorbeeldzin (optioneel)','Пример (необязательно)','Приклад (необов’язково)','Example sentence (optional)'],
+ studyTopic:['Onderwerp (optioneel)','Тема (необязательно)','Тема (необов’язково)','Topic (optional)'],
+ studySourceManual:['Zelf toegevoegd','Добавлено вручную','Додано вручну','Added manually'],
+ studySourceTest:['Uit je foutenanalyse','Из разбора ошибки','Із розбору помилки','From your error review'],
+ studySourceDemo:['Uit het voorbeeldrapport','Из примера отчёта','Із прикладу звіту','From the sample report'],
+ studyEdit:['Bewerken','Редактировать','Редагувати','Edit'],
+ studyDelete:['Verwijderen','Удалить','Видалити','Delete'],
+ studyDeleteConfirm:['Dit woord uit je woordenlijst verwijderen?','Удалить эту запись из словаря?','Видалити цей запис зі словника?','Remove this entry from your vocabulary?'],
+ studySave:['Opslaan','Сохранить','Зберегти','Save'],
+ studyCancel:['Annuleren','Отмена','Скасувати','Cancel'],
+ studySaved:['Opgeslagen','Сохранено','Збережено','Saved'],
+ studyRequired:['Vul een Nederlands woord en de betekenis in.','Введите нидерландское слово и его значение.','Введіть нідерландське слово та його значення.','Enter a Dutch word and its meaning.'],
+ studyDuplicate:['Deze combinatie staat al in je woordenlijst.','Такое слово с этим значением уже есть в словаре.','Таке слово з цим значенням уже є у словнику.','This word and meaning are already in your vocabulary.'],
+ studyRemoved:['Verwijderd','Удалено','Видалено','Removed'],
+ studyBackHome:['Naar de startpagina','На главную','На головну','Back to home'],
+ studyBackReport:['Terug naar het rapport','Вернуться к отчёту','Повернутися до звіту','Back to report'],
+ studyBackDictionary:['Terug naar woordenlijst','Вернуться к словарю','Повернутися до словника','Back to vocabulary'],
+ studyEntries:['Opgeslagen woorden en uitdrukkingen','Сохранённые слова и выражения','Збережені слова й вирази','Saved words and expressions'],
+ studySearch:['Zoeken in je woordenlijst','Поиск по словарю','Пошук у словнику','Search your vocabulary'],
+ studyNoMatches:['Geen woorden gevonden.','Ничего не найдено.','Нічого не знайдено.','No matching words.'],
+ studyDirections:['Kies de oefenrichting','Выберите направление тренировки','Оберіть напрям тренування','Choose a practice direction'],
+ studyNlMeaning:['Nederlands → betekenis','Нидерландский → перевод','Нідерландська → переклад','Dutch → meaning'],
+ studyMeaningNl:['Betekenis → Nederlands','Перевод → нидерландский','Переклад → нідерландська','Meaning → Dutch'],
+ studyRecallMeaning:['Wat betekent dit?','Как переводится это слово или выражение?','Як перекладається це слово чи вираз?','What does this mean?'],
+ studyRecallNL:['Hoe zeg je dit in het Nederlands?','Как это сказать по-нидерландски?','Як це сказати нідерландською?','How do you say this in Dutch?'],
+ studyAnswer:['Jouw antwoord','Ваш ответ','Ваша відповідь','Your answer'],
+ studyCheck:['Bekijk het antwoord','Проверить ответ','Перевірити відповідь','Check answer'],
+ studyReveal:['Ik weet het niet','Не знаю','Не знаю','I don’t know'],
+ studyModel:['Voorbeeldantwoord','Возможный ответ','Можлива відповідь','Model answer'],
+ studySelfCheck:['Vergelijk zelf: ook andere correcte formuleringen zijn mogelijk.','Сравните сами: другие правильные формулировки тоже возможны.','Порівняйте самі: інші правильні формулювання також можливі.','Compare your answer yourself: other correct phrasings are possible.'],
+ studyCard:['Kaart','Карточка','Картка','Card'],
+ studyFinish:['Oefening afronden','Завершить тренировку','Завершити тренування','Finish practice'],
+ studyDone:['Oefening afgerond','Тренировка завершена','Тренування завершено','Practice complete'],
+ studyAgain:['Nog een ronde oefenen','Потренироваться ещё раз','Потренуватися ще раз','Practise another round'],
+ studyReviewed:['Kaarten bekeken','Карточек просмотрено','Карток переглянуто','Cards reviewed'],
+ studySummary:['Je resultaat in het kort','Ваш результат простыми словами','Ваш результат простими словами','Your result at a glance'],
+ studyStrength:['Wat al goed gaat','Что уже получается','Що вже виходить','What is going well'],
+ studyWeakness:['Wat extra aandacht verdient','Что стоит подтянуть','Що варто підтягнути','What needs more attention'],
+ studyNoStrong:['Er is nog geen onderdeel met voldoende antwoorden en minstens 75% goed.','Пока нет компетенции с достаточным числом ответов и результатом от 75%.','Поки немає компетенції з достатньою кількістю відповідей і результатом від 75%.','No area with enough answers has reached 75% yet.'],
+ studyLimited:['Er zijn nog te weinig antwoorden voor een stevige conclusie.','Пока недостаточно ответов для уверенного вывода.','Поки недостатньо відповідей для впевненого висновку.','There are too few answers for a strong conclusion.'],
+ studyNoWeak:['In de beantwoorde vragen zien we geen fouten. Blijf oefenen op je huidige niveau.','В отвеченных заданиях ошибок нет. Продолжайте практиковаться на своём уровне.','У завданнях, на які ви відповіли, помилок немає. Продовжуйте практикуватися на своєму рівні.','No errors were observed in the answered questions. Keep practising at your current level.'],
+ studyBased:['Gebaseerd op de laatste poging per niveau. Een vaardigheid met minder dan vier antwoorden is voorlopig niet gerangschikt.','По последней попытке каждого уровня. Компетенции с менее чем четырьмя ответами пока не сравниваются.','За останньою спробою кожного рівня. Компетенції, у яких менше чотирьох відповідей, поки не порівнюються.','Based on the latest attempt per level. Areas with fewer than four answers are not ranked.'],
+ studyNext:['Wat nu?','Что делать дальше','Що робити далі','What to do next'],
+ studyPlanLink:['Bekijk je oefenplan','Посмотреть план занятий','Переглянути план занять','View your study plan'],
+ studyStartWith:['Begin met','Начните с темы','Почніть із теми','Start with'],
+ studyPlanTitle:['Oefenplan voor 7–14 dagen','План занятий на 7–14 дней','План занять на 7–14 днів','7–14 day study plan'],
+ studyDays1:['Dag 1–3','Дни 1–3','Дні 1–3','Days 1–3'],
+ studyDays2:['Dag 4–7','Дни 4–7','Дні 4–7','Days 4–7'],
+ studyDays3:['Dag 8–14 (optioneel)','Дни 8–14 (по желанию)','Дні 8–14 (за бажанням)','Days 8–14 (optional)'],
+ studyPlan1:['Lees de uitleg bij je belangrijkste fouten. Schrijf drie eigen voorbeelden en bewaar bruikbare uitdrukkingen. Oefen 10–15 minuten per dag.','Прочитайте объяснения основных ошибок. Составьте три своих примера и сохраните полезные выражения. Занимайтесь по 10–15 минут в день.','Прочитайте пояснення головних помилок. Складіть три власні приклади та збережіть корисні вирази. Займайтеся по 10–15 хвилин на день.','Read the explanations for your main errors. Write three examples of your own and save useful expressions. Practise for 10–15 minutes a day.'],
+ studyPlan2:['Oefen de overige aandachtspunten en herhaal je woordenlijst in beide richtingen. Gebruik de woorden in eigen zinnen.','Отработайте остальные приоритетные темы и повторите слова в обе стороны. Используйте выражения в своих предложениях.','Опрацюйте інші пріоритетні теми й повторіть слова в обох напрямках. Уживайте вирази у власних реченнях.','Practise the other priority topics and review your vocabulary in both directions. Use the expressions in your own sentences.'],
+ studyPlan3:['Herhaal lastige kaarten zonder naar de antwoorden te kijken. Oefen met nieuwe korte teksten of audio en kijk opnieuw naar je foutenanalyse.','Повторите сложные карточки без подсказок. Поработайте с новыми короткими текстами или аудио и снова посмотрите разбор ошибок.','Повторіть складні картки без підказок. Попрацюйте з новими короткими текстами чи аудіо та знову перегляньте розбір помилок.','Review difficult cards without looking at the answers. Practise with new short texts or audio and revisit your error analysis.'],
+ studyPlanGood2:['Oefen nieuwe uitdrukkingen in beide richtingen en maak eigen zinnen.','Тренируйте новые выражения в обе стороны и составляйте свои примеры.','Тренуйте нові вирази в обох напрямках і складайте власні приклади.','Practise new expressions in both directions and make your own example sentences.'],
+ studyPlanGood3:['Lees of beluister nieuw materiaal op je niveau en controleer wat je zonder hulp begrijpt.','Читайте или слушайте новый материал своего уровня и проверяйте, что понятно без подсказок.','Читайте або слухайте новий матеріал свого рівня й перевіряйте, що зрозуміло без підказок.','Read or listen to new material at your level and check what you understand without help.'],
+ studyPlanNoErrors:['Kies nieuwe teksten, audio of onderwerpen op je huidige niveau en bewaar nieuwe uitdrukkingen. Maak de test later opnieuw.','Подбирайте новые тексты, аудио или темы своего уровня и сохраняйте новые выражения. Позже пройдите тест снова.','Обирайте нові тексти, аудіо чи теми свого рівня та зберігайте нові вирази. Пізніше пройдіть тест знову.','Choose new texts, audio or topics at your current level and save new expressions. Retake the test later.'],
+ studyPlanIncomplete:['Beantwoord meer vragen voor een persoonlijker oefenplan.','Ответьте на большее число заданий, чтобы получить более точный план.','Дайте відповіді на більше завдань, щоб отримати точніший план.','Answer more questions for a more personalised plan.'],
+ studyRetake:['Maak de test over ongeveer 30 dagen opnieuw om te zien wat er veranderd is.','Пройдите тест снова примерно через 30 дней, чтобы увидеть изменения.','Пройдіть тест знову приблизно через 30 днів, щоб побачити зміни.','Retake the test in about 30 days to see what has changed.'],
+ studyRetakeNote:['De volgende poging gebruikt een andere variant. Je woordenlijst blijft behouden.','Следующая попытка использует другой вариант. Ваш словарь сохранится.','Наступна спроба використовує інший варіант. Ваш словник збережеться.','The next attempt uses a different version. Your vocabulary is kept.'],
+ studyCardLabel:['Leeruitdrukking','Выражение для изучения','Вираз для вивчення','Learning expression']
+});
+const StudyLanguages={nl:'Nederlands',ru:'Русский',uk:'Українська',en:'English'};
+const STUDY_KEY='nederlandse-les-vocabulary-v1';
+const studyNormalize=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');
+function studyMeaning(entry,preferred){
+ const language=entry.meanings[preferred]?preferred:Object.keys(StudyLanguages).find(l=>entry.meanings[l]);
+ return {language,text:entry.meanings[language]??''};
+}
+function studyValidEntry(x){
+ return x&&typeof x.id==='string'&&typeof x.term==='string'&&x.term.trim()&&x.meanings&&Object.keys(StudyLanguages).some(l=>typeof x.meanings[l]==='string'&&x.meanings[l].trim())&&typeof x.example==='string'&&typeof x.topic==='string'&&x.source&&['manual','test','demo'].includes(x.source.kind);
+}
+function studyCleanEntry(x){
+ if(!studyValidEntry(x))return null;
+ const meanings={};for(const l of Object.keys(StudyLanguages))if(typeof x.meanings[l]==='string'&&x.meanings[l].trim())meanings[l]=x.meanings[l].trim();
+ const source=x.source.kind==='test'&&Number.isInteger(x.source.level)&&x.source.level>=0&&x.source.level<4&&[0,1,2].includes(x.source.variant)&&Number.isInteger(x.source.item)&&x.source.item>=0&&x.source.item<20?{kind:'test',level:x.source.level,variant:x.source.variant,item:x.source.item,attempt:[1,2].includes(x.source.attempt)?x.source.attempt:1}:x.source.kind==='demo'?{kind:'demo',index:Number(x.source.index)||0}:{kind:'manual'};
+ return {id:x.id,term:x.term.trim(),meanings,example:x.example,topic:x.topic,family:Object.prototype.hasOwnProperty.call(TOPIC_FAMILIES,x.family)?x.family:null,source};
+}
+function studySame(a,b){
+ return studyNormalize(a.term)===studyNormalize(b.term)&&Object.keys(StudyLanguages).some(l=>a.meanings[l]&&b.meanings[l]&&studyNormalize(a.meanings[l])===studyNormalize(b.meanings[l]));
+}
+class LocalVocabulary{
+ constructor(storage){this.storage=storage;this.entries=[];this.status='ok';this.corruptRaw=null}
+ load(){
+  try{
+   const raw=this.storage.getItem(STUDY_KEY);if(!raw)return;
+   const obj=JSON.parse(raw);
+   if(obj?.version!==1||!Array.isArray(obj.entries)){this.status='corrupt';this.corruptRaw=raw;return}
+   const ids=new Set();
+   this.entries=obj.entries.map(studyCleanEntry).filter(x=>{if(!x||ids.has(x.id))return false;ids.add(x.id);return true});
+   if(this.entries.length!==obj.entries.length){this.status='corrupt';this.corruptRaw=raw}
+  }catch(e){this.status=e instanceof SyntaxError?'corrupt':'unavailable';if(e instanceof SyntaxError){try{this.corruptRaw=this.storage.getItem(STUDY_KEY)}catch{}}}
+ }
+ persist(){
+  try{
+   if(this.corruptRaw){this.storage.setItem(STUDY_KEY+'-recovery',this.corruptRaw);this.corruptRaw=null}
+   this.storage.setItem(STUDY_KEY,JSON.stringify({version:1,entries:this.entries}));this.status='ok';return true
+  }catch{this.status='unavailable';return false}
+ }
+ match(card,excluding=null){return this.entries.find(e=>e.id!==excluding&&studySame(e,card))}
+ add(card){
+  const found=this.match(card);if(found)return {duplicate:true,entry:found};
+  const entry=studyCleanEntry({...card,id:crypto.randomUUID()});
+  if(!entry)throw Error('Invalid vocabulary entry');
+  this.entries.unshift(entry);return {entry,saved:this.persist()}
+ }
+ update(id,card){
+  const i=this.entries.findIndex(e=>e.id===id);if(i<0)return null;
+  const entry=studyCleanEntry({...card,id});if(!entry)return null;
+  const found=this.match(entry,id);if(found)return {duplicate:true,entry:found};
+  this.entries[i]=entry;return {entry,saved:this.persist()}
+ }
+ remove(id){const i=this.entries.findIndex(e=>e.id===id);if(i<0)return null;this.entries.splice(i,1);return {saved:this.persist()}}
+}
+let vocabulary=null,studyReturn='home',studyDraft=null,studyQuery='',studyRound=null;
+function setupVocabulary(){
+ try{vocabulary=new LocalVocabulary(localStorage);vocabulary.load()}
+ catch{vocabulary=new LocalVocabulary({getItem(){throw Error()},setItem(){throw Error()}});vocabulary.status='unavailable'}
+}
+const DEMO_STUDY_CARDS=[
+ {...STUDY_CARDS[0][1],family:learningFor(0,1).family},
+ {term:'wachten op',meanings:{nl:'blijven totdat iemand of iets komt',ru:'ждать кого-либо или чего-либо',uk:'чекати на когось або щось',en:'to wait for'},example:'We wachten op de trein.',family:learningFor(1,10).family},
+ {...STUDY_CARDS[0][7],family:learningFor(0,7).family},
+ {term:'half negen',meanings:{nl:'08.30 uur of 20.30 uur',ru:'половина девятого (8:30 или 20:30)',uk:'пів на дев’яту (8:30 або 20:30)',en:'half past eight (8:30 or 20:30)'},example:'De afspraak begint om half negen.',family:learningFor(0,17).family}
+];
+function studyFromTest(h,j){
+ const c=STUDY_CARDS[h.level]?.[j];if(!c)return null;
+ return {...c,topic:'',family:learningFor(h.level,j).family,source:{kind:'test',level:h.level,variant:h.variant,item:j,attempt:h.attempt}};
+}
+function studyFromDemo(i){
+ const c=DEMO_STUDY_CARDS[i];return c?{...c,topic:'',source:{kind:'demo',index:i}}:null;
+}
+function studyTopicName(e){return e.topic||(e.family&&TOPIC_FAMILIES[e.family]?familyName(e.family):'')}
+function studySourceName(e){
+ if(e.source.kind==='manual')return tr('studySourceManual');
+ if(e.source.kind==='demo')return tr('studySourceDemo');
+ const s=e.source;return tr('studySourceTest')+' · '+L[s.level]+' · '+tr('formLabel')+' '+(s.variant+1)+' · '+tr('questionPosition').replace(/\s+$/,'')+' '+(s.item+1)+'/20';
+}
+function studyStorageNote(){
+ if(vocabulary.status==='ok')return '';
+ return '<p class="notice warn" role="status">'+esc(tr(vocabulary.status==='corrupt'?'studyCorrupt':'studyStorageWarning'))+'</p>';
+}
+function studyMeaningMarkup(entry){
+ const m=studyMeaning(entry,lang);
+ return '<span lang="'+esc(m.language)+'">'+esc(m.text)+'</span>'+(m.language!==lang?' <small class="tag">'+esc(StudyLanguages[m.language])+'</small>':'');
+}
+function studySuggestion(card,key){
+ if(!card||!vocabulary)return '';
+ const saved=!!vocabulary.match(card);
+ return '<div class="study-suggestion no-print"><div><small>'+esc(tr('studyRelated'))+'</small><b lang="nl">'+esc(card.term)+'</b><p>'+studyMeaningMarkup(card)+'</p></div><button type="button" class="study-add" data-study-card="'+esc(key)+'" '+(saved?'disabled':'')+'>'+esc(tr(saved?'studyAdded':'studyAdd'))+'</button></div>';
+}
+function studyCardForKey(key){
+ if(/^demo-[0-3]$/.test(key)&&view==='demo')return studyFromDemo(Number(key.slice(-1)));
+ if(view!=='result'||!/^([0-3])-([0-2])-([0-9]|1[0-9])-([12])$/.test(key))return null;
+ const [level,variant,j,attempt]=key.split('-').map(Number);
+ const h=state?.history?.find(x=>x.level===level&&x.variant===variant&&x.attempt===attempt);
+ if(!h||h.answers[j]===null||h.answers[j]===bank(level,variant)[j].k)return null;
+ return studyFromTest(h,j);
+}
+function saveStudyCard(key){
+ const card=studyCardForKey(key);if(!card)return;
+ const r=vocabulary.add(card);
+ document.querySelectorAll('[data-study-card]').forEach(b=>{const c=studyCardForKey(b.dataset.studyCard);if(c&&vocabulary.match(c)){b.disabled=true;b.textContent=tr('studyAdded')}});
+ notify(tr(r.duplicate||r.saved?'studyAdded':'studyStorageWarning'));
+}
+function showDictionary(){
+ if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo'].includes(view)?view:'home';studyDraft=null;studyQuery='';}
+ accountTime();changeView('dictionary');syncLocaleUrl();
+}
+function leaveDictionary(){
+ studyDraft=null;studyRound=null;
+ const target=studyReturn==='result'&&state?.screen==='result'?'result':studyReturn==='demo'?'demo':'home';
+ changeView(target);syncLocaleUrl();
+}
+function showStudyPractice(){studyRound=null;studyDraft=null;changeView('practice');syncLocaleUrl()}
+function backFromPractice(){studyRound=null;changeView('dictionary');syncLocaleUrl()}
+function beginStudyEdit(id=null){
+ const entry=vocabulary.entries.find(e=>e.id===id),m=entry?studyMeaning(entry,lang):{language:lang,text:''};
+ studyDraft={id:entry?.id??null,term:entry?.term??'',meaning:m.text,meaningLang:m.language,example:entry?.example??'',topic:entry?studyTopicName(entry):'',initialTopic:entry?studyTopicName(entry):'',meaningDrafts:{...(entry?.meanings??{})}};
+ render(false);document.getElementById('study-term')?.focus();document.getElementById('study-form')?.scrollIntoView?.({block:'nearest'});
+}
+function readStudyDraft(form){
+ if(!studyDraft||!form?.elements)return;
+ const get=name=>form.elements.namedItem(name)?.value??'';
+ Object.assign(studyDraft,{term:get('term'),meaning:get('meaning'),meaningLang:get('meaningLang'),example:get('example'),topic:get('topic')});
+ studyDraft.meaningDrafts[studyDraft.meaningLang]=studyDraft.meaning;
+}
+function changeStudyMeaningLanguage(select){
+ if(!studyDraft||!StudyLanguages[select.value])return;
+ const field=select.form.elements.namedItem('meaning');
+ studyDraft.meaningDrafts[studyDraft.meaningLang]=field.value;
+ studyDraft.meaningLang=select.value;
+ field.value=studyDraft.meaningDrafts[select.value]??'';
+ readStudyDraft(select.form);
+}
+function submitStudyDraft(){
+ if(!studyDraft)return;
+ const d=studyDraft,term=d.term.trim(),meaning=d.meaning.trim(),ml=d.meaningLang;
+ if(!term||!meaning||!StudyLanguages[ml]){notify(tr('studyRequired'));return}
+ const original=vocabulary.entries.find(e=>e.id===d.id);
+ const sameTerm=!original||studyNormalize(original.term)===studyNormalize(term);
+ const meanings=sameTerm?Object.fromEntries(Object.entries(d.meaningDrafts).filter(([l,t])=>StudyLanguages[l]&&t.trim())):{};
+ meanings[ml]=meaning;
+ const preserveFamily=!!original?.family&&d.topic===d.initialTopic&&!original.topic;
+ const card={term,meanings,example:d.example.trim(),topic:preserveFamily?'':d.topic.trim(),family:preserveFamily?original.family:null,source:original?.source??{kind:'manual'}};
+ const r=original?vocabulary.update(original.id,card):vocabulary.add(card);
+ if(!r)return;
+ if(r.duplicate){notify(tr('studyDuplicate'));return}
+ studyDraft=null;studyQuery='';render(false);notify(tr(r.saved?'studySaved':'studyStorageWarning'));
+}
+function removeStudyEntry(id){
+ if(!vocabulary.entries.some(e=>e.id===id)||!confirm(tr('studyDeleteConfirm')))return;
+ const r=vocabulary.remove(id);if(studyDraft?.id===id)studyDraft=null;render(false);notify(tr(r?.saved?'studyRemoved':'studyStorageWarning'));
+}
+function studyEntryMarkup(e){
+ const topic=studyTopicName(e);
+ return '<article class="vocab-entry"><div class="vocab-entry-main"><h3 lang="nl">'+esc(e.term)+'</h3><p class="vocab-meaning">'+studyMeaningMarkup(e)+'</p>'+(e.example?'<p class="vocab-example" lang="nl">'+esc(e.example)+'</p>':'')+'<div class="vocab-meta">'+(topic?'<span class="tag">'+esc(topic)+'</span>':'')+'<small>'+esc(studySourceName(e))+'</small></div></div><div class="vocab-entry-actions"><button type="button" data-study-edit="'+esc(e.id)+'" class="ghost">'+esc(tr('studyEdit'))+'</button><button type="button" data-study-delete="'+esc(e.id)+'" class="ghost vocab-delete">'+esc(tr('studyDelete'))+'</button></div></article>';
+}
+function studyEntriesMarkup(){
+ const q=studyNormalize(studyQuery),entries=vocabulary.entries.filter(e=>!q||[e.term,...Object.values(e.meanings),e.example,studyTopicName(e)].some(t=>studyNormalize(t).includes(q)));
+ return entries.length?entries.map(studyEntryMarkup).join(''):'<p class="hint">'+esc(tr('studyNoMatches'))+'</p>';
+}
+function studyFormMarkup(){
+ if(!studyDraft)return '';
+ const d=studyDraft;
+ const field=(k,label,attrs='')=>'<label class="vocab-field">'+esc(tr(label))+'<input '+attrs+' name="'+k+'" value="'+esc(d[k])+'"></label>';
+ return '<form id="study-form" class="vocab-form stack"><h2>'+esc(tr(d.id?'studyEdit':'studyManual'))+'</h2>'+field('term','studyTerm','id="study-term" lang="nl" required')+'<div class="vocab-form-grid"><label class="vocab-field">'+esc(tr('studyMeaningLang'))+'<select name="meaningLang">'+Object.entries(StudyLanguages).map(([l,name])=>'<option value="'+l+'" '+(d.meaningLang===l?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'+field('meaning','studyMeaning','required')+'</div>'+field('example','studyExample','lang="nl"')+field('topic','studyTopic')+'<div class="actions"><button type="submit" class="primary">'+esc(tr('studySave'))+'</button>'+button(tr('studyCancel'),'studyCancel','ghost')+'</div></form>';
+}
+function dictionaryPage(){
+ const n=vocabulary.entries.length;
+ return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+'<div class="actions"><button type="button" class="primary" data-action="studyPractice">'+esc(tr('studyPractice'))+'</button>'+button(tr('studyManual'),'studyManual')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
+}
+function beginStudyRound(direction){
+ if(!['nl-meaning','meaning-nl'].includes(direction)||!vocabulary.entries.length)return;
+ const ids=vocabulary.entries.map(e=>e.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ studyRound={direction,ids,index:0,revealed:false,typed:''};render(true);document.getElementById('study-answer')?.focus();
+}
+function revealStudyAnswer(typed=''){
+ if(!studyRound||studyRound.revealed||studyRound.index>=studyRound.ids.length)return;
+ studyRound.typed=typed;studyRound.revealed=true;render(false);document.getElementById('study-model')?.focus();
+}
+function nextStudyCard(){
+ if(!studyRound||!studyRound.revealed)return;
+ studyRound.index++;studyRound.revealed=false;studyRound.typed='';render(true);document.getElementById('study-answer')?.focus();
+}
+function studyPracticePage(){
+ const back='<nav class="study-top-actions">'+button('← '+tr('studyBackDictionary'),'studyBackDictionary','ghost')+'</nav>';
+ let body='<section class="panel stack"><h1>'+esc(tr('studyPractice'))+'</h1>';
+ const n=vocabulary.entries.length;
+ if(!n)return '<div class="stack study-shell">'+back+body+'<h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+button(tr('studyBackDictionary'),'studyBackDictionary','primary')+'</section></div>';
+ if(!studyRound)return '<div class="stack study-shell">'+back+body+'<p>'+esc(tr('studyDirections'))+'</p>'+(n===1?'<p class="hint">'+esc(tr('studyOne'))+'</p>':'')+'<div class="practice-directions"><button class="primary" type="button" data-study-direction="nl-meaning">'+esc(tr('studyNlMeaning'))+'</button><button type="button" data-study-direction="meaning-nl">'+esc(tr('studyMeaningNl'))+'</button></div></section></div>';
+ const r=studyRound;
+ if(r.index>=r.ids.length)return '<div class="stack study-shell">'+back+body+'<h2>'+esc(tr('studyDone'))+'</h2><p>'+esc(tr('studyReviewed'))+': <b>'+r.ids.length+'</b></p><div class="actions">'+button(tr('studyAgain'),'studyPractice','primary')+button(tr('studyBackDictionary'),'studyBackDictionary')+'</div></section></div>';
+ const entry=vocabulary.entries.find(e=>e.id===r.ids[r.index]);if(!entry){studyRound=null;return studyPracticePage()}
+ const m=studyMeaning(entry,lang),forward=r.direction==='nl-meaning',question=forward?entry.term:m.text,qLang=forward?'nl':m.language,answer=forward?m.text:entry.term,aLang=forward?m.language:'nl';
+ body+='<div class="practice-progress"><span>'+esc(tr('studyCard'))+' '+(r.index+1)+'/'+r.ids.length+'</span>'+bar(r.index+1,r.ids.length,tr('studyPractice'))+'</div><p class="hint">'+esc(tr(forward?'studyRecallMeaning':'studyRecallNL'))+'</p><div class="practice-prompt" lang="'+esc(qLang)+'">'+esc(question)+'</div>';
+ if(m.language!==lang)body+='<span class="tag">'+esc(StudyLanguages[m.language])+'</span>';
+ if(!r.revealed){
+  body+='<form id="study-answer-form" class="stack"><label class="vocab-field">'+esc(tr('studyAnswer'))+'<input id="study-answer" name="answer" lang="'+esc(aLang)+'" autocomplete="off" value="'+esc(r.typed)+'"></label><div class="actions"><button type="submit" class="primary">'+esc(tr('studyCheck'))+'</button>'+button(tr('studyReveal'),'studyReveal')+'</div></form>';
+ }else{
+  body+='<div class="practice-reveal" id="study-model" tabindex="-1">'+(r.typed?'<small>'+esc(tr('studyAnswer'))+'</small><p>'+esc(r.typed)+'</p>':'')+'<small>'+esc(tr('studyModel'))+'</small><h2 lang="'+esc(aLang)+'">'+esc(answer)+'</h2>'+(aLang!==lang&&forward?'<span class="tag">'+esc(StudyLanguages[aLang])+'</span>':'')+(entry.example?'<small>'+esc(tr('exampleLabel'))+'</small><p class="vocab-example" lang="nl">'+esc(entry.example)+'</p>':'')+'<p class="hint">'+esc(tr('studySelfCheck'))+'</p></div>'+button(tr(r.index+1===r.ids.length?'studyFinish':'next'),'studyNext','primary');
+ }
+ return '<div class="stack study-shell">'+back+body+'</section></div>';
+}
+function studySummary(sums){
+ const ranked=sums.map((s,i)=>({...s,i})).filter(s=>s.total>=4).sort((a,b)=>b.correct/b.total-a.correct/a.total);
+ const strong=ranked.filter(s=>s.correct/s.total>=.75).slice(0,2);
+ const weak=[...ranked].reverse().filter(s=>s.correct<s.total).slice(0,1);
+ const stat=s=>esc(tr('skills')[s.i])+' · '+s.correct+'/'+s.total+' ('+pct(s.correct,s.total)+'%)';
+ const noWeak=sums.some(s=>s.total)&&sums.every(s=>s.correct===s.total);
+ return '<section class="panel stack study-summary"><h2>'+esc(tr('studySummary'))+'</h2><div class="study-summary-grid"><div><h3>'+esc(tr('studyStrength'))+'</h3>'+(strong.length?strong.map(s=>'<p>'+stat(s)+'</p>').join(''):'<p>'+esc(tr(ranked.length?'studyNoStrong':'studyLimited'))+'</p>')+'</div><div><h3>'+esc(tr('studyWeakness'))+'</h3>'+(weak.length?'<p>'+stat(weak[0])+'</p><p class="hint">'+esc(tr('recommendSkills')[weak[0].i])+'</p>':'<p>'+esc(tr(noWeak?'studyNoWeak':'studyLimited'))+'</p>')+'</div></div><p class="hint">'+esc(tr('studyBased'))+'</p><div class="actions no-print">'+button(tr('studyPlanLink'),'studyPlanJump','primary')+button(tr('studyDictionary'),'studyDictionary')+'</div></section>';
+}
+function studyPlan(names,hasAnswers,assessed){
+ const first=names[0],others=names.slice(1).join(' · ');
+ return '<section class="panel stack study-plan" id="study-plan"><h2>'+esc(tr('studyNext'))+'</h2>'+(first?'<p><b>'+esc(tr('studyStartWith'))+':</b> '+esc(first)+'</p>':'')+'<h3>'+esc(tr('studyPlanTitle'))+'</h3>'+(!hasAnswers?'<p class="notice">'+esc(tr('studyPlanIncomplete'))+'</p>':!names.length?'<div class="study-plan-grid">'+[[tr('studyDays1'),'',tr('studyPlanNoErrors')],[tr('studyDays2'),'',tr('studyPlanGood2')],[tr('studyDays3'),'',tr('studyPlanGood3')]].map(([days,topic,desc])=>'<article><b>'+esc(days)+'</b><p>'+esc(desc)+'</p></article>').join('')+'</div>':'<div class="study-plan-grid">'+[[tr('studyDays1'),first,tr('studyPlan1')],[tr('studyDays2'),others||first,tr('studyPlan2')],[tr('studyDays3'),'',tr('studyPlan3')]].map(([days,topic,desc])=>'<article><b>'+esc(days)+'</b>'+(topic?'<span>'+esc(topic)+'</span>':'')+'<p>'+esc(desc)+'</p></article>').join('')+'</div>')+(!assessed&&hasAnswers?'<p class="hint">'+esc(tr('studyPlanIncomplete'))+'</p>':'')+(assessed?'<div class="notice"><b>'+esc(tr('studyRetake'))+'</b><p class="hint">'+esc(tr('studyRetakeNote'))+'</p></div>':'')+'<div class="actions no-print">'+button(tr('reviewAll'),'reviewAll','ghost')+button(tr('studyDictionary'),'studyDictionary','primary')+'</div></section>';
+}
