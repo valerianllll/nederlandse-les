@@ -8,7 +8,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
  try{
  for(const width of [320,375,390,540,768,1024,1440]){
    const mobile=width<=850;
-   const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+   const page=await browser.newPage({viewport:{width,height:width<=540?667:900},deviceScaleFactor:1});
    await page.route('**/*',route=>route.request().url().startsWith(URL)?route.continue():route.abort());
    const errors=[];page.on('pageerror',err=>errors.push(err.message));
    await page.goto(URL);await page.locator('.hero-cta [data-action=start]').waitFor();
@@ -31,6 +31,18 @@ const screenshots=process.env.TEST_SCREENSHOTS;
      assert(rects.every(r=>Math.abs(r.y-rects[0].y)<2),'levels not horizontal');
      assert((await page.locator('.sidebar').boundingBox()).y<(await page.locator('.question-panel').boundingBox()).y,'sidebar below question');
    }
+   const assertBottomNav=async()=>{const rect=await page.locator('.question-nav').boundingBox(),viewport=page.viewportSize(),next=await page.locator('#next-btn').boundingBox(),prev=await page.locator('[data-action=previous]').boundingBox();assert(Math.abs(rect.y+rect.height-viewport.height)<=2,'navigation not fixed at bottom');assert(next.width>prev.width*1.7&&next.height>=54,'next target too small')};
+   const pauseTest=async()=>{if(mobile){await page.locator('#test-menu summary').click();await page.locator('#test-menu .mobile-pause-btn').click()}else await page.locator('.pause-btn').click()};
+   if(mobile){
+     assert(await page.locator('#test-menu summary').isVisible());assert(!(await page.locator('.level-actions').isVisible()));
+     assert((await page.locator('.sidebar').boundingBox()).height<=120,'top block too tall');
+     await assertBottomNav();
+     await page.locator('#test-menu summary').click();
+     assert(await page.locator('.mobile-end-btn').isVisible());
+     await page.locator('#test-menu summary').press('Escape');assert.equal(await page.locator('#test-menu').getAttribute('open'),null);
+     await page.locator('#test-menu summary').click();await page.locator('.level-row.current').click();
+     assert.equal(await page.locator('#test-menu').getAttribute('open'),null);
+   }else{assert(!(await page.locator('#test-menu').isVisible()));assert(await page.locator('.level-actions').isVisible());}
    assert(await page.locator('#answer-tip').isVisible());assert(await page.locator('#next-btn').isDisabled());
    await page.locator('label.unknown').click();assert(!(await page.locator('#next-btn').isDisabled()));
    assert.equal(await page.locator('#progress-bar .bar').getAttribute('aria-valuenow'),'1');
@@ -43,13 +55,23 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('[data-action=previous]').click();assert(await page.locator('label.unknown input').isChecked());
    await switchLang('uk');assert(await page.locator('label.unknown input').isChecked());
    await switchLang('ru');
-   await page.locator('.pause-btn').click();assert(await page.locator('.hero-cta.two').isVisible());
+   if(mobile){
+     await page.locator('#question-map-panel summary').click();await page.locator('button[data-goto="12"]').click();
+     assert.equal(await page.locator('fieldset.qblock').count(),2);await assertBottomNav();await noOverflow('reading');await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await assertBottomNav();
+     await page.locator('label.unknown').first().click();assert(await page.locator('#next-btn').isDisabled());
+     await page.locator('label.unknown').last().click();assert(!(await page.locator('#next-btn').isDisabled()));await assertBottomNav();
+     await page.locator('#question-map-panel summary').click();await page.locator('button[data-goto="16"]').click();
+     assert(await page.locator('#play-audio').isVisible());assert((await page.locator('#play-audio').boundingBox()).height>=48);
+     assert.equal(await page.locator('audio').getAttribute('preload'),'none');await noOverflow('audio');await assertBottomNav();
+     if(screenshots&&width===390)await page.screenshot({path:screenshots+'/audio-390.png',fullPage:true});
+   }
+   await pauseTest();assert(await page.locator('.hero-cta.two').isVisible());
    await noOverflow('resume home');
    // Use only the isolated local browser's test state to exercise the urgent timer and real report.
    await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nederlandse-les-v3'));s.remaining=9*60000;localStorage.setItem('nederlandse-les-v3',JSON.stringify(s))});
    await page.reload();await page.locator('.hero-cta [data-action=resume]').click();
    assert(await page.locator('#clock.clock-urgent').isVisible());
-   await page.locator('.pause-btn').click();
+   await pauseTest();
    await page.locator('.hero-demo').click();await page.locator('#expand-errors').waitFor();
    await page.locator('#expand-errors').click();
    assert.equal(await page.locator('details.error-item[open]').count(),4);

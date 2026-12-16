@@ -164,18 +164,18 @@ function test(){
   const mapExpanded=mapOpen??!(window.matchMedia?.('(max-width: 850px)').matches);
   let source='';
   if(g===2)source='<div class="source"><p class="hint">'+esc(tr('read'))+'</p><div class="passage" lang="nl">'+esc(TEXT[level][(pos-12)/2])+'</div></div>';
-  if(g===3){const i=level*2+(pos-16)/2;source=`<div class="source"><p class="hint">${esc(tr('listen'))}</p><div class="passage"><strong>${esc(tr('situation'))}</strong><p lang="nl">${esc(INTRO[i])}</p></div><div class="audio-box"><strong>${esc(tr('audio'))} ${i%2+1}/2</strong><audio aria-label="${esc(tr('audio'))}" controls preload="none" src="${AUDIO[i]}"></audio><button type="button" data-action="replay">↺ ${esc(tr('replay'))}</button><div id="audio-error" role="alert" class="notice warn" hidden>${esc(tr('audioError'))} ${button(tr('reloadAudio'),'reloadAudio')}</div></div></div>`}
+  if(g===3){const i=level*2+(pos-16)/2;source=`<div class="source"><p class="hint">${esc(tr('listen'))}</p><div class="passage"><strong>${esc(tr('situation'))}</strong><p lang="nl">${esc(INTRO[i])}</p></div><div class="audio-box"><strong>${esc(tr('audio'))} ${i%2+1}/2</strong><audio aria-label="${esc(tr('audio'))}" controls preload="none" src="${AUDIO[i]}"></audio><div class="audio-actions">${button('▶ '+tr('audioPlay'),'toggleAudio','primary audio-play','id="play-audio"')}${button('↺ '+tr('replay'),'replay','audio-replay')}</div><div id="audio-error" role="alert" class="notice warn" hidden>${esc(tr('audioError'))} ${button(tr('reloadAudio'),'reloadAudio')}</div></div></div>`}
   let questions='';
   for(let j=pos;j<end;j++){
     const q=bank(level,variant)[j];
     questions+='<fieldset class="qblock" lang="nl"><legend><span class="qnumber">'+(j+1)+'.</span> '+esc(q.q)+'</legend>'+[...q.o,'Ik weet het niet'].map((o,k)=>'<label class="option '+(k===4?'unknown':'')+'"><input type="radio" name="q'+j+'" value="'+k+'" data-question="'+j+'" '+(answers[j]===k?'checked':'')+'><span>'+esc(o)+'</span></label>').join('')+'</fieldset>';
   }
   return `<div class="test-layout"><aside class="sidebar stack"><section class="panel stack level-panel"><div class="section-head level-heading"><h3>${esc(tr('current'))}</h3><span class="tag">${L[level]}</span></div>
-  <div class="level-list" aria-label="${esc(tr('levels'))}">${L.map((l,i)=>'<div class="level-row '+(i===level?'current':passed.has(i)?'complete':'')+'"'+(i===level?' aria-current="step"':'')+'><b>'+l+'</b><span aria-hidden="true">'+esc(i===level?'●':passed.has(i)?'✓':'—')+'</span><span class="sr-only">'+esc(tr(i===level?'current':passed.has(i)?'completed':'pending'))+'</span></div>').join('')}</div><div class="level-actions"><small>${esc(tr('attempt'))} ${attempt}/2</small><div class="test-actions">${button('Ⅱ '+tr('pause'),'pause','pause-btn')}${button(tr('end'),'end','ghost')}</div></div></section>
-  <details id="question-map-panel" class="panel map-panel" ${mapExpanded?'open':''}><summary><h3>${esc(tr('map'))}</h3><span class="map-count" id="map-count">${n}/20</span></summary><div class="map-content"><div class="question-map">${bank(level,variant).map((_,j)=>'<button type="button" aria-label="'+(j+1)+'" '+(j>=pos&&j<end?'aria-current="step"':'')+' class="'+(answers[j]!==null?'answered ':'')+(j>=pos&&j<end?'active':'')+'" data-goto="'+j+'">'+(j+1)+'</button>').join('')}</div><p class="map-legend">${esc(tr('mapHint'))}</p></div></details></aside>
+  <div class="level-list" aria-label="${esc(tr('levels'))}">${L.map((l,i)=>'<div class="level-row '+(i===level?'current':passed.has(i)?'complete':'')+'"'+(i===level?' aria-current="step"':'')+'><b>'+l+'</b><span aria-hidden="true">'+esc(i===level?'●':passed.has(i)?'✓':'—')+'</span><span class="sr-only">'+esc(tr(i===level?'current':passed.has(i)?'completed':'pending'))+'</span></div>').join('')}</div><div class="level-actions"><small>${esc(tr('attempt'))} ${attempt}/2</small><div class="test-actions">${button('Ⅱ '+tr('pause'),'pause','pause-btn')}${button(tr('end'),'end','ghost')}</div></div><details class="test-menu" id="test-menu"><summary aria-label="${esc(tr('testMenu'))}" title="${esc(tr('testMenu'))}"><span aria-hidden="true">⋯</span></summary><div class="test-menu-popover"><small>${esc(tr('attempt'))} ${attempt}/2</small>${button('Ⅱ '+tr('pause'),'pause','mobile-pause-btn')}${button(tr('end'),'end','mobile-end-btn')}</div></details></section>
+  <details id="question-map-panel" class="panel map-panel" ${mapExpanded?'open':''}><summary><h3>${esc(tr('map'))}</h3><span class="mobile-map-skill" aria-hidden="true">${esc(tr('skills')[g])}</span><span class="map-count" id="map-count">${n}/20</span></summary><div class="map-content"><div class="question-map">${bank(level,variant).map((_,j)=>'<button type="button" aria-label="'+(j+1)+'" '+(j>=pos&&j<end?'aria-current="step"':'')+' class="'+(answers[j]!==null?'answered ':'')+(j>=pos&&j<end?'active':'')+'" data-goto="'+j+'">'+(j+1)+'</button>').join('')}</div><p class="map-legend">${esc(tr('mapHint'))}</p></div></details></aside>
   <div class="stack question-column"><section class="panel question-panel"><div class="test-top"><div class="section-head test-heading"><div class="test-heading-title"><h2>${esc(tr('skills')[g])}</h2><span class="tag">${L[level]}</span></div><small>${pos+1}${end>pos+1?'–'+end:''}/20</small></div>
   <div class="bar-header"><span>${esc(tr('progressLevel'))}</span><span id="progress-label">${n}/20 · ${pct(n,20)}%</span></div><div id="progress-bar">${bar(n,20,tr('progressLevel'))}</div><p id="answer-tip" class="hint answer-tip" ${n?'hidden':''}>${esc(tr('answerTip'))}</p></div>
-  ${source}${questions}<nav class="nav">${button(tr('previous'),'previous','',pos===0?'disabled':'')}${button(tr(pos===18?'finish':'next'),'next','primary','id="next-btn" '+(!pageAnswered()?'disabled':''))}</nav></section>${storageNotice()}</div></div>`;
+  ${source}${questions}<nav class="nav question-nav" aria-label="${esc(tr('testNavigation'))}">${button(tr('previous'),'previous','',pos===0?'disabled':'')}${button(tr(pos===18?'finish':'next'),'next','primary','id="next-btn" '+(!pageAnswered()?'disabled':''))}</nav></section>${storageNotice()}</div></div>`;
 }
 function retryPage(){const h=state.history.at(-1),s=stats(h.level,h.answers,h.complete,h.variant);return `<section class="panel stack"><span class="tag" style="justify-self:start">${L[state.level]} · ${esc(tr('attempt'))} 1/2</span><h2>${esc(tr('retryTitle'))}</h2><h1>${s.correct}/20 · ${pct(s.correct,20)}%</h1>${scoreBar(s.correct,20,L[state.level])}<p>${esc(tr('retryText'))}</p><div class="actions">${button(tr('retry'),'retry','primary')}${button(tr('end'),'end')}${button(tr('pause'),'pause','ghost')}</div>${storageNotice()}</section>`}
 function resultData(){
@@ -313,11 +313,23 @@ let printedDetails=[];
 function openPrint(){printedDetails=[...document.querySelectorAll('details.error-item:not([open])')];printedDetails.forEach(d=>d.open=true)}
 function closePrint(){printedDetails.forEach(d=>d.open=false);printedDetails=[]}
 function pdf(){openPrint();window.print()}
+function syncAudioControl(a){
+  const b=document.getElementById('play-audio');if(!b||!a||a!==document.querySelector('audio'))return;
+  b.textContent=(a.paused?'▶ ':'Ⅱ ')+tr(a.paused?'audioPlay':'audioPause');
+}
+function toggleAudio(){
+  const a=document.querySelector('audio');if(!a)return;
+  if(!a.paused){a.pause();syncAudioControl(a);return}
+  try{a.play().catch(()=>{if(a!==document.querySelector('audio'))return;const e=document.getElementById('audio-error');if(e)e.hidden=false;syncAudioControl(a)})}
+  catch{const e=document.getElementById('audio-error');if(e)e.hidden=false;syncAudioControl(a)}
+}
 function bindAudio(){
   if(view!=='test')return;
   const a=document.querySelector('audio');if(!a)return;
-  a.addEventListener('error',()=>{document.getElementById('audio-error').hidden=false});
-  a.addEventListener('canplay',()=>{document.getElementById('audio-error').hidden=true});
+  a.addEventListener('error',()=>{if(a===document.querySelector('audio'))document.getElementById('audio-error').hidden=false});
+  a.addEventListener('canplay',()=>{if(a===document.querySelector('audio'))document.getElementById('audio-error').hidden=true});
+  for(const event of ['play','pause','ended','error'])a.addEventListener(event,()=>syncAudioControl(a));
+  syncAudioControl(a);
 }
 let reportMotionObserver;
 function bindReportMotion(){
@@ -336,7 +348,7 @@ function bindReportMotion(){
   bars.forEach(b=>reportMotionObserver.observe(b));
 }
 function render(scroll){
-  document.documentElement.lang=lang;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
+  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const languageGroup=document.getElementById('desktop-languages');if(languageGroup)languageGroup.setAttribute('aria-label',tr('language'));
   document.querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   const about=document.getElementById('about-link'), footerAbout=document.getElementById('footer-about');
@@ -347,15 +359,24 @@ function render(scroll){
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }
-const actions={toggleErrors,demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
+const actions={toggleAudio,toggleErrors,demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
   replay:()=>{const a=document.querySelector('audio');if(a){try{a.currentTime=0;a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}catch{document.getElementById('audio-error').hidden=false}}},
   reloadAudio:()=>{const a=document.querySelector('audio');if(a){document.getElementById('audio-error').hidden=true;a.load();a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.feedback!==undefined)sendFeedback(b);else if(b.dataset.goto!==undefined){if(window.matchMedia?.('(max-width: 850px)').matches)mapOpen=false;goto(+b.dataset.goto)}else if(actions[b.dataset.action])actions[b.dataset.action]()});
+// Native disclosure keeps keyboard controls and focus; dismiss it without disturbing answers.
+document.addEventListener('click',e=>{const menu=document.querySelector('#test-menu[open]');if(menu&&!menu.contains(e.target))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const menu=document.querySelector('#test-menu[open]');if(menu){menu.open=false;menu.querySelector('summary')?.focus();e.preventDefault()}}});
 app.addEventListener('change',e=>{const a=e.target;if(a.id==='error-filter'){filterErrors(a.value)}else if(a.matches('input[data-analytics-consent]'))analyticsPreference=a.checked;else if(a.matches('input[data-question]'))choose(+a.dataset.question,+a.value)});
 langEl.addEventListener('change',()=>setLanguage(langEl.value));
 document.querySelectorAll('button[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 app.addEventListener('toggle',e=>{const target=e.target;if(target.id==='question-map-panel'&&target.isConnected)mapOpen=target.open;else if(target.classList?.contains('error-item'))updateExpandToggle()},true);
+const compactLayout=window.matchMedia?.('(max-width: 850px)');
+compactLayout?.addEventListener?.('change',e=>{
+  if(view!=='test')return;
+  const map=document.getElementById('question-map-panel');if(map){map.open=!e.matches;mapOpen=map.open}
+  const menu=document.getElementById('test-menu');if(menu)menu.open=false;
+});
 document.getElementById('home-link').addEventListener('click',e=>{e.preventDefault();pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){accountTime();tickAt=null;save()}else if(view==='test'){tickAt=Date.now()}});
 window.addEventListener('pagehide',()=>{accountTime();tickAt=null;save()});

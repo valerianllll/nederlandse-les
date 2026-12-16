@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const storage=new Map();
 function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected request')},analytics=false){
  const elements={};const el=id=>elements[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},classes:new Set(),classList:{toggle(name,on){const x=elements[id].classes;if(on)x.add(name);else x.delete(name)}},addEventListener(){},setAttribute(){},focus(){}};
- const doc={hidden:false,getElementById:el,documentElement:{},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
+ const doc={hidden:false,getElementById:el,documentElement:{dataset:{}},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
@@ -48,6 +48,12 @@ assert.equal(run('explanationFor(0,12,1)[1]'),'В субботу магазин 
 assert.equal(run('AUDIO.length'),8);
 for(const [n,a,l,expect] of [[0,1,0,'result'],[9,1,0,'result'],[10,1,0,'retry'],[14,1,0,'retry'],[15,1,0,'advance'],[20,1,0,'advance'],[14,2,0,'result'],[15,2,0,'advance'],[15,1,3,'result']])assert.equal(run('decision('+[n,a,l].join(',')+')'),expect);
 run('start()');assert(el('app').innerHTML.includes('id="question-map-panel"'));assert(el('app').innerHTML.includes('class="option unknown"'));assert(el('app').innerHTML.includes('id="answer-tip"'));assert(el('app').innerHTML.includes('pause-btn'));
+assert(el('app').innerHTML.includes('id="test-menu"'));
+assert(el('app').innerHTML.includes('mobile-pause-btn'));
+assert(el('app').innerHTML.includes('mobile-end-btn'));
+assert(el('app').innerHTML.includes('class="nav question-nav"'));
+assert.equal(run('document.documentElement.dataset.view'),'test');
+
 run('state.remaining=9*60000;updateClock()');assert(el('clock').classes.has('clock-urgent'));
 run('state.remaining=MAX_TIME;updateClock()');assert(!el('clock').classes.has('clock-urgent'));
 run('choose(0,1);next()');assert.equal(run('state.pos'),1);
@@ -70,6 +76,18 @@ run('start()');for(let i=0;i<4;i++)level(20);assert.equal(run('resultData().labe
 run('start();choose(0,1);finishTest("stopped")');assert.equal(run('state.history[0].complete'),false);assert.equal(run('resultData().sums[0].total'),1);assert(!run('resultData().assessed'));
 run('start();state.remaining=50;tickAt=Date.now()-100;tick()');assert.equal(run('state.reason'),'time');
 run('start();goto(16)');assert(el('app').innerHTML.includes('preload="none"'));assert(el('app').innerHTML.includes('audio/a1-1.mp3'));run('goto(12)');assert(!el('app').innerHTML.includes('<audio'));
+let compact=makeContext(new Map());let cr=compact.run;
+cr('start();goto(12);choose(12,4)');assert(!cr('pageAnswered()'));
+cr('choose(13,4)');assert(cr('pageAnswered()'));cr('next()');assert.equal(cr('state.pos'),14);
+cr('goto(16)');assert(compact.el('app').innerHTML.includes('data-action="toggleAudio"'));
+for(const l of ['ru','uk','nl','en']){cr('setLanguage("'+l+'")');assert(compact.el('app').innerHTML.includes(cr('tr("testMenu")')));assert(compact.el('app').innerHTML.includes(cr('tr("audioPlay")')));}
+cr(`let playCount=0,pauseCount=0;const media={paused:true,play(){playCount++;this.paused=false;return Promise.resolve()},pause(){pauseCount++;this.paused=true}};
+  const originalQuery=document.querySelector;document.querySelector=s=>s==='audio'?media:originalQuery(s);
+  toggleAudio();syncAudioControl(media);`);
+assert(cr('!media.paused&&playCount===1'));assert(compact.el('play-audio').textContent.includes(cr('tr("audioPause")')));
+cr('toggleAudio();document.querySelector=originalQuery');assert(cr('media.paused&&pauseCount===1'));assert(compact.el('play-audio').textContent.includes(cr('tr("audioPlay")')));
+cr('pause()');assert.equal(cr('document.documentElement.dataset.view'),'home');assert.equal(cr('state.pos'),16);cr('resume()');assert.equal(cr('state.pos'),16);
+
 run('start();goto(18);choose(18,4);choose(19,4);next()');assert.equal(run('state.pos'),0);
 let corrupt=makeContext(new Map([['nederlandse-les-v3','{bad']]));assert(corrupt.run('restoreFailed'));assert.equal(corrupt.run('state'),null);
 // Three forms rotate even when a test is restarted between attempts.
