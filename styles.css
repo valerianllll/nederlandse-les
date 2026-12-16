@@ -498,3 +498,11 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
  html[data-view="result"] .panel.stack,html[data-view="demo"] .panel.stack{grid-template-columns:minmax(0,1fr)}
  html[data-view="result"] .section-head>*,html[data-view="demo"] .section-head>*,.recommend .notice,.error-skill,.error-topic,.error-list details,.error-body,.explain{min-width:0;max-width:100%;overflow-wrap:anywhere}
 }
+/* Native closed <details> must not contribute the min-content width of hidden selects
+   in WebKit. Preserve the existing expanded/print behaviour. */
+@media screen{
+ .error-review details:not([open])>:not(summary){display:none!important}
+ .feedback-box,.feedback-fields,.feedback-fields label{min-width:0;max-width:100%;grid-template-columns:minmax(0,1fr)}
+ .feedback-fields select{width:100%;min-width:0;max-width:100%}
+ .feedback-fields button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+}

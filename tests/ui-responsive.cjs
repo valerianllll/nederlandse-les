@@ -198,6 +198,14 @@ const screenshots=process.env.TEST_SCREENSHOTS;
 
    const reportCard=page.locator('[data-study-card="0-0-6-1"]');
    await reportCard.locator('xpath=ancestor::details[contains(@class,"error-item")]/summary').click();
+   const feedback=reportCard.locator('xpath=ancestor::details[contains(@class,"error-item")]').locator('.feedback-box');
+   if(await feedback.count()){
+     await noOverflow('closed feedback');
+     await feedback.locator('summary').click();await noOverflow('open feedback');
+     assert(await feedback.locator('select').isVisible());
+     await feedback.locator('summary').click();await noOverflow('reclosed feedback');
+   }
+
    await reportCard.click();assert(await reportCard.isDisabled());
    await noOverflow('real learning report');
    await page.locator('.study-summary [data-action=studyDictionary]').click();
