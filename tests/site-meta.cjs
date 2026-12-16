@@ -18,7 +18,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('rel="image_src" href="'+site+'assets/share-v2-'+l+'.jpg"'));
     assert(html.includes('name="twitter:card" content="summary_large_image"'));
     for(const k of ['ru','nl','uk','en'])assert(html.includes('hreflang="'+k+'" href="'+site+route(k,a)+'"'));
-    assert(html.includes('styles.css?v=14'));
+    assert(html.includes('styles.css?v=15'));
     const ix=languages.indexOf(l);
     assert(html.includes(words.audienceTitle[ix]), 'missing localized audience '+l);
     for(const item of words.audience[ix])assert(html.includes(item), 'missing audience item '+l);
@@ -28,7 +28,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('<h1>'));assert(html.includes('Nederlandse Les'));assert(!html.includes('@gmail.com'));
     const base=html.match(/<base id="site-base" href="([^"]+)"/)[1];
     assert.equal(path.resolve(root,route(l,a),base),root);
-    if(a){assert(!html.includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('demo.js?v=4'));assert(html.includes('app.js?v=13'));assert(html.includes('translations.js?v=12'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}
+    if(a){assert(!html.includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('study-cards.js?v=1'));assert(html.includes('study.js?v=1'));assert(html.includes('demo.js?v=5'));assert(html.includes('app.js?v=14'));assert(html.includes('translations.js?v=12'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}
     for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
       const raw=m[1];if(raw.startsWith('http')||raw===base)continue;
       const clean=raw.split('?')[0];if(clean)assert(fs.existsSync(path.resolve(root,clean)),raw);
