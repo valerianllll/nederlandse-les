@@ -16,7 +16,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('rel="image_src" href="'+site+'assets/share-v2-'+l+'.jpg"'));
     assert(html.includes('name="twitter:card" content="summary_large_image"'));
     for(const k of ['ru','nl','uk','en'])assert(html.includes('hreflang="'+k+'" href="'+site+route(k,a)+'"'));
-    assert(html.includes('styles.css?v=12'));assert(html.includes('<h1>'));assert(html.includes('Nederlandse Les'));assert(!html.includes('@gmail.com'));
+    assert(html.includes('styles.css?v=13'));assert(html.includes('<h1>'));assert(html.includes('Nederlandse Les'));assert(!html.includes('@gmail.com'));
     const base=html.match(/<base id="site-base" href="([^"]+)"/)[1];
     assert.equal(path.resolve(root,route(l,a),base),root);
     if(a){assert(!html.includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('demo.js?v=4'));assert(html.includes('app.js?v=12'));assert(html.includes('translations.js?v=10'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}

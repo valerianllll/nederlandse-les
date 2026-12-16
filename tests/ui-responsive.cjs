@@ -7,6 +7,7 @@ const URL=process.env.TEST_SITE_URL||'http://127.0.0.1:8787/';
 const screenshots=process.env.TEST_SCREENSHOTS;
 (async()=>{
  const browser=await browserType.launch({...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true});
+ const failures=[];
  try{
  for(const width of [320,375,390,430,540,768,1024,1440]){
    const mobile=width<=850;
@@ -16,7 +17,10 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.route('**/*',route=>route.request().url().startsWith(URL)?route.continue():route.abort());
    const errors=[];page.on('pageerror',err=>errors.push(err.message));
    await page.goto(URL);await page.locator('.hero-cta [data-action=start]').waitFor();
-   const noOverflow=async phase=>{const dims=await page.evaluate(()=>({w:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth}));assert(dims.scroll<=dims.w+1,width+' '+phase+' overflows: '+JSON.stringify(dims))};
+   const noOverflow=async phase=>{const dims=await page.evaluate(()=>{
+     const w=document.documentElement.clientWidth,scroll=document.documentElement.scrollWidth;
+     return {w,scroll,offenders:scroll>w+1?[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.right>w+1}).slice(0,12).map(e=>({tag:e.tagName,class:String(e.className),right:Math.round(e.getBoundingClientRect().right)})):[]};
+   });assert(dims.scroll<=dims.w+1,width+' '+phase+' overflows: '+JSON.stringify(dims))};
    await noOverflow('home');
    assert.equal(await page.locator('.language-segments').isVisible(),!mobile);
    assert.equal(await page.locator('#lang').isVisible(),mobile);
@@ -123,8 +127,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    }
    assert.equal(errors.length,0,errors.join(';'));
    console.log('PASS '+engine+' '+width+'px: navigation, orientation, progress, touch targets, no overlap, languages, reading/audio, pause/resume, timer, report.');
-   }catch(error){if(screenshots)await page.screenshot({path:screenshots+'/failure-'+width+'.png'}).catch(()=>{});throw new Error(engine+' '+width+'px: '+error.message,{cause:error})}
+   }catch(error){if(screenshots)await page.screenshot({path:screenshots+'/failure-'+width+'.png'}).catch(()=>{});const detail=engine+' '+width+'px: '+error.message;failures.push(detail);console.error(detail)}
    finally{await page.close()}
  }
+ if(failures.length)throw Error(failures.length+' failed viewport(s):\n'+failures.join('\n'));
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
