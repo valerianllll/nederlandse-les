@@ -361,3 +361,32 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
   .question-panel .question-nav button{padding-inline:8px;font-size:.94rem}
   .question-panel .question-nav button.primary{font-size:.99rem}
 }
+
+/* V6.5 — persistent mobile orientation and measured room for fixed controls. */
+.mobile-nav-status{display:none}
+@media screen and (max-width:850px){
+  html[data-view=test]{
+    --question-nav-reserve:calc(var(--question-nav-height,calc(124px + env(safe-area-inset-bottom,0px))) + 14px);
+    scroll-padding-bottom:var(--question-nav-reserve)
+  }
+  html[data-view=test] #app{padding-bottom:var(--question-nav-reserve)}
+  html[data-view=test] #toast{bottom:calc(var(--question-nav-height,calc(124px + env(safe-area-inset-bottom,0px))) + 8px)}
+  .question-panel #progress-bar,.question-panel .bar-header{display:none}
+  .question-panel .question-nav{row-gap:7px;padding-top:7px}
+  .mobile-nav-status{display:grid;grid-column:1/-1;gap:4px;min-width:0}
+  .mobile-nav-status-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.74rem;line-height:1.35;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  #mobile-question-position{color:var(--deep);font-weight:650;min-width:0;overflow-wrap:anywhere}
+  #mobile-question-position b{font-weight:800}
+  #mobile-answer-count{color:#52675b;white-space:nowrap;margin-left:auto}
+  #mobile-progress-bar .bar{height:4px}
+  .question-panel .qblock{margin-top:12px}
+  .question-panel .qblock legend{overflow-wrap:anywhere}
+  .question-panel .option>span{min-width:0;overflow-wrap:anywhere}
+  .question-panel .source{min-width:0}
+  .question-panel .passage{overflow-wrap:anywhere;font-size:1rem}
+  .question-panel .audio-box{min-width:0}
+  .question-panel .option,.question-panel .audio-play,.question-panel .audio-replay{scroll-margin-block:8px}
+}
+@media screen and (max-width:360px){
+  .mobile-nav-status-line{font-size:.7rem;column-gap:4px}
+}

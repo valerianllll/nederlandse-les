@@ -52,11 +52,18 @@ assert(el('app').innerHTML.includes('id="test-menu"'));
 assert(el('app').innerHTML.includes('mobile-pause-btn'));
 assert(el('app').innerHTML.includes('mobile-end-btn'));
 assert(el('app').innerHTML.includes('class="nav question-nav"'));
+assert(el('app').innerHTML.includes('id="mobile-question-position"'));
+assert(el('app').innerHTML.includes('Задание 1/20'));
+assert(el('app').innerHTML.includes('0/20 отвечено'));
+assert(el('app').innerHTML.includes('id="mobile-progress-bar"'));
+
 assert.equal(run('document.documentElement.dataset.view'),'test');
 
 run('state.remaining=9*60000;updateClock()');assert(el('clock').classes.has('clock-urgent'));
 run('state.remaining=MAX_TIME;updateClock()');assert(!el('clock').classes.has('clock-urgent'));
-run('choose(0,1);next()');assert.equal(run('state.pos'),1);
+run('choose(0,1)');assert.equal(el('mobile-answer-count').textContent,'1/20 отвечено');
+run('next()');assert.equal(run('state.pos'),1);assert(el('app').innerHTML.includes('Задание 2/20'));assert(el('app').innerHTML.includes('1/20 отвечено'));
+
 let mobile=makeContext(new Map());mobile.run("window.matchMedia=()=>({matches:true});start()");assert(mobile.el('app').innerHTML.includes('id="question-map-panel" class="panel map-panel" >'));mobile.run('mapOpen=true;render(false)');assert(mobile.el('app').innerHTML.includes('id="question-map-panel" class="panel map-panel" open>'));
 let reloaded=makeContext();run=reloaded.run;el=reloaded.el;assert.equal(run('view'),'home');run('resume()');assert.equal(run('state.pos'),1);assert.equal(run('state.answers[0]'),1);
 const level=n=>run('state.answers=bank(state.level,state.variant).map((q,i)=>i<'+n+'?q.k:4);submitLevel()');
@@ -77,7 +84,7 @@ run('start();choose(0,1);finishTest("stopped")');assert.equal(run('state.history
 run('start();state.remaining=50;tickAt=Date.now()-100;tick()');assert.equal(run('state.reason'),'time');
 run('start();goto(16)');assert(el('app').innerHTML.includes('preload="none"'));assert(el('app').innerHTML.includes('audio/a1-1.mp3'));run('goto(12)');assert(!el('app').innerHTML.includes('<audio'));
 let compact=makeContext(new Map());let cr=compact.run;
-cr('start();goto(12);choose(12,4)');assert(!cr('pageAnswered()'));
+cr('start();goto(12);choose(12,4)');assert(!cr('pageAnswered()'));assert(compact.el('app').innerHTML.includes('Задания 13–14/20'));assert.equal(compact.el('mobile-answer-count').textContent,'1/20 отвечено');
 cr('choose(13,4)');assert(cr('pageAnswered()'));cr('next()');assert.equal(cr('state.pos'),14);
 cr('goto(16)');assert(compact.el('app').innerHTML.includes('data-action="toggleAudio"'));
 for(const l of ['ru','uk','nl','en']){cr('setLanguage("'+l+'")');assert(compact.el('app').innerHTML.includes(cr('tr("testMenu")')));assert(compact.el('app').innerHTML.includes(cr('tr("audioPlay")')));}

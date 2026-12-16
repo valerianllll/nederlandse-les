@@ -152,10 +152,13 @@ function home(){
   <p class="notice">${esc(tr('disclaimer'))}</p><div class="actions">${button(tr(state?resumeLabel:'start'),state?'resume':'start','primary')}</div></section></div>`;
 }
 function updateProgress(){
-  const n=count(state.answers),label=document.getElementById('progress-label');if(label)label.textContent=n+'/20 · '+pct(n,20)+'%';const mapCount=document.getElementById('map-count');if(mapCount)mapCount.textContent=n+'/20';
-  const progress=document.querySelector('#progress-bar .bar');
-  if(progress){progress.setAttribute('aria-valuenow',String(n));progress.firstElementChild.style.width=pct(n,20)+'%'}
-  else{const p=document.getElementById('progress-bar');if(p)p.innerHTML=bar(n,20,tr('progressLevel'))}
+  const n=count(state.answers),label=document.getElementById('progress-label');if(label)label.textContent=n+'/20 · '+pct(n,20)+'%';const mapCount=document.getElementById('map-count');if(mapCount){mapCount.textContent=n+'/20';mapCount.setAttribute('aria-label',n+'/20 '+tr('answeredCount'))}
+  const mobileCount=document.getElementById('mobile-answer-count');if(mobileCount)mobileCount.textContent=n+'/20 '+tr('answeredCount');
+  for(const id of ['progress-bar','mobile-progress-bar']){
+    const progress=document.querySelector('#'+id+' .bar');
+    if(progress){progress.setAttribute('aria-valuenow',String(n));progress.firstElementChild.style.width=pct(n,20)+'%'}
+    else{const p=document.getElementById(id);if(p)p.innerHTML=bar(n,20,tr('progressLevel'))}
+  }
   const tip=document.getElementById('answer-tip');if(tip)tip.hidden=n>0;
   document.querySelectorAll('[data-goto]').forEach(b=>b.classList.toggle('answered',state.answers[+b.dataset.goto]!==null));
 }
@@ -172,10 +175,10 @@ function test(){
   }
   return `<div class="test-layout"><aside class="sidebar stack"><section class="panel stack level-panel"><div class="section-head level-heading"><h3>${esc(tr('current'))}</h3><span class="tag">${L[level]}</span></div>
   <div class="level-list" aria-label="${esc(tr('levels'))}">${L.map((l,i)=>'<div class="level-row '+(i===level?'current':passed.has(i)?'complete':'')+'"'+(i===level?' aria-current="step"':'')+'><b>'+l+'</b><span aria-hidden="true">'+esc(i===level?'●':passed.has(i)?'✓':'—')+'</span><span class="sr-only">'+esc(tr(i===level?'current':passed.has(i)?'completed':'pending'))+'</span></div>').join('')}</div><div class="level-actions"><small>${esc(tr('attempt'))} ${attempt}/2</small><div class="test-actions">${button('Ⅱ '+tr('pause'),'pause','pause-btn')}${button(tr('end'),'end','ghost')}</div></div><details class="test-menu" id="test-menu"><summary aria-label="${esc(tr('testMenu'))}" title="${esc(tr('testMenu'))}"><span aria-hidden="true">⋯</span></summary><div class="test-menu-popover"><small>${esc(tr('attempt'))} ${attempt}/2</small>${button('Ⅱ '+tr('pause'),'pause','mobile-pause-btn')}${button(tr('end'),'end','mobile-end-btn')}</div></details></section>
-  <details id="question-map-panel" class="panel map-panel" ${mapExpanded?'open':''}><summary><h3>${esc(tr('map'))}</h3><span class="mobile-map-skill" aria-hidden="true">${esc(tr('skills')[g])}</span><span class="map-count" id="map-count">${n}/20</span></summary><div class="map-content"><div class="question-map">${bank(level,variant).map((_,j)=>'<button type="button" aria-label="'+(j+1)+'" '+(j>=pos&&j<end?'aria-current="step"':'')+' class="'+(answers[j]!==null?'answered ':'')+(j>=pos&&j<end?'active':'')+'" data-goto="'+j+'">'+(j+1)+'</button>').join('')}</div><p class="map-legend">${esc(tr('mapHint'))}</p></div></details></aside>
+  <details id="question-map-panel" class="panel map-panel" ${mapExpanded?'open':''}><summary><h3>${esc(tr('map'))}</h3><span class="mobile-map-skill" aria-hidden="true">${esc(tr('skills')[g])}</span><span class="map-count" id="map-count" aria-label="${n}/20 ${esc(tr('answeredCount'))}">${n}/20</span></summary><div class="map-content"><div class="question-map">${bank(level,variant).map((_,j)=>'<button type="button" aria-label="'+(j+1)+'" '+(j>=pos&&j<end?'aria-current="step"':'')+' class="'+(answers[j]!==null?'answered ':'')+(j>=pos&&j<end?'active':'')+'" data-goto="'+j+'">'+(j+1)+'</button>').join('')}</div><p class="map-legend">${esc(tr('mapHint'))}</p></div></details></aside>
   <div class="stack question-column"><section class="panel question-panel"><div class="test-top"><div class="section-head test-heading"><div class="test-heading-title"><h2>${esc(tr('skills')[g])}</h2><span class="tag">${L[level]}</span></div><small>${pos+1}${end>pos+1?'–'+end:''}/20</small></div>
   <div class="bar-header"><span>${esc(tr('progressLevel'))}</span><span id="progress-label">${n}/20 · ${pct(n,20)}%</span></div><div id="progress-bar">${bar(n,20,tr('progressLevel'))}</div><p id="answer-tip" class="hint answer-tip" ${n?'hidden':''}>${esc(tr('answerTip'))}</p></div>
-  ${source}${questions}<nav class="nav question-nav" aria-label="${esc(tr('testNavigation'))}">${button(tr('previous'),'previous','',pos===0?'disabled':'')}${button(tr(pos===18?'finish':'next'),'next','primary','id="next-btn" '+(!pageAnswered()?'disabled':''))}</nav></section>${storageNotice()}</div></div>`;
+  ${source}${questions}<nav class="nav question-nav" aria-label="${esc(tr('testNavigation'))}"><div class="mobile-nav-status"><div class="mobile-nav-status-line"><span id="mobile-question-position"><b>${L[level]}</b> · ${esc(tr(end>pos+1?'questionsPosition':'questionPosition'))} ${pos+1}${end>pos+1?'–'+end:''}/20</span><span id="mobile-answer-count">${n}/20 ${esc(tr('answeredCount'))}</span></div><div id="mobile-progress-bar">${bar(n,20,tr('progressLevel'))}</div></div>${button(tr('previous'),'previous','',pos===0?'disabled':'')}${button(tr(pos===18?'finish':'next'),'next','primary','id="next-btn" '+(!pageAnswered()?'disabled':''))}</nav></section>${storageNotice()}</div></div>`;
 }
 function retryPage(){const h=state.history.at(-1),s=stats(h.level,h.answers,h.complete,h.variant);return `<section class="panel stack"><span class="tag" style="justify-self:start">${L[state.level]} · ${esc(tr('attempt'))} 1/2</span><h2>${esc(tr('retryTitle'))}</h2><h1>${s.correct}/20 · ${pct(s.correct,20)}%</h1>${scoreBar(s.correct,20,L[state.level])}<p>${esc(tr('retryText'))}</p><div class="actions">${button(tr('retry'),'retry','primary')}${button(tr('end'),'end')}${button(tr('pause'),'pause','ghost')}</div>${storageNotice()}</section>`}
 function resultData(){
@@ -347,6 +350,21 @@ function bindReportMotion(){
   },{threshold:.15});
   bars.forEach(b=>reportMotionObserver.observe(b));
 }
+let navSizeObserver;
+function bindQuestionNav(){
+  navSizeObserver?.disconnect();navSizeObserver=null;
+  const root=document.documentElement;
+  root.style?.removeProperty('--question-nav-height');
+  if(view!=='test')return;
+  const nav=document.querySelector('.question-nav');if(!nav||!root.style)return;
+  const update=()=>{
+    if(!nav.isConnected)return;
+    const h=Math.ceil(nav.getBoundingClientRect().height);
+    if(h>0&&root.style.getPropertyValue('--question-nav-height')!==h+'px')root.style.setProperty('--question-nav-height',h+'px');
+  };
+  update();
+  if(typeof window.ResizeObserver==='function'){navSizeObserver=new window.ResizeObserver(update);navSizeObserver.observe(nav)}
+}
 function render(scroll){
   document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const languageGroup=document.getElementById('desktop-languages');if(languageGroup)languageGroup.setAttribute('aria-label',tr('language'));
@@ -355,7 +373,7 @@ function render(scroll){
   for(const a of [about,footerAbout]){if(a){a.textContent=tr('aboutNav');a.setAttribute('href',localizedPath(lang,true))}}
   if(about)about.hidden=view==='test'||view==='retry';
   if(footerAbout)footerAbout.hidden=view==='test'||view==='retry';
-  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();
+  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }

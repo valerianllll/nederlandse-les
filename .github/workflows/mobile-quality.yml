@@ -1,0 +1,84 @@
+name: Mobile interface checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'tests/**'
+      - 'scripts/build_pages.py'
+      - '.github/workflows/mobile-quality.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.html'
+      - '**.css'
+      - '**.js'
+      - 'tests/**'
+      - 'scripts/build_pages.py'
+      - '.github/workflows/mobile-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-interface-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Logic and metadata
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node tests/smoke.cjs && node tests/site-meta.cjs && node tests/learning.cjs
+
+  responsive:
+    name: Responsive / ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install pinned Playwright and browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/nt2-check" --no-audit --no-fund --save-exact playwright@1.62.1
+          "$RUNNER_TEMP/nt2-check/node_modules/.bin/playwright" install --with-deps "${{ matrix.browser }}"
+      - name: Test local copy at phone, tablet and desktop widths
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
+          TEST_SITE_URL: http://127.0.0.1:8787/
+          TEST_SCREENSHOTS: ${{ runner.temp }}/nt2-screenshots
+          NODE_PATH: ${{ runner.temp }}/nt2-check/node_modules
+        run: |
+          mkdir -p "$TEST_SCREENSHOTS"
+          python3 -m http.server 8787 --bind 127.0.0.1 > "$RUNNER_TEMP/nt2-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS "$TEST_SITE_URL" >/dev/null && break; sleep 1; done
+          node tests/ui-responsive.cjs
+      - name: Upload viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-${{ matrix.browser }}-screenshots
+          path: ${{ runner.temp }}/nt2-screenshots/
+          if-no-files-found: ignore
+          retention-days: 7
