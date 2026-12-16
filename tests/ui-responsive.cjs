@@ -15,6 +15,10 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    page.setDefaultTimeout(12000);
    try{
    await page.route('**/*',route=>route.request().url().startsWith(URL)?route.continue():route.abort());
+   // The app saves on pagehide, so apply staged synthetic fixtures on the next document,
+   // before app.js reads localStorage. Only the isolated test context uses this key.
+   await page.addInitScript(()=>{const fixture=sessionStorage.getItem('nt2-ci-fixture');if(fixture){localStorage.setItem('nederlandse-les-v3',fixture);sessionStorage.removeItem('nt2-ci-fixture')}});
+
    const errors=[];page.on('pageerror',err=>errors.push(err.message));
    await page.goto(URL);await page.locator('.hero-cta [data-action=start]').waitFor();
    const noOverflow=async phase=>{const dims=await page.evaluate(()=>{
@@ -75,7 +79,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    assert.equal(await page.locator('#mobile-progress-bar .bar').getAttribute('aria-valuenow'),'1');
    assert.equal(await page.locator('#mobile-answer-count').textContent(),'1/20 отвечено');
    assert(!(await page.locator('#answer-tip').isVisible()));
-   if(screenshots&&[390,1440].includes(width))await page.screenshot({path:screenshots+'/test-'+width+'.png',fullPage:false});
+   if(screenshots&&[390,1440].includes(width))await page.screenshot({path:screenshots+'/test-'+width+'.png',fullPage:false,animations:'disabled'});
    if(mobile)await page.locator('#question-map-panel summary').click();
    await page.locator('button[data-goto="1"]').click();
    assert.equal(await page.locator('fieldset .qnumber').innerText(),'2.');
@@ -96,9 +100,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await pauseTest();assert(await page.locator('.hero-cta.two').isVisible());
    await noOverflow('resume home');
    // Use only the isolated local browser's test state to exercise the urgent timer and real report.
-   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nederlandse-les-v3'));s.remaining=9*60000;localStorage.setItem('nederlandse-les-v3',JSON.stringify(s))});
+   await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nederlandse-les-v3'));s.remaining=9*60000;sessionStorage.setItem('nt2-ci-fixture',JSON.stringify(s))});
    await page.reload();await page.locator('.hero-cta [data-action=resume]').click();
-   assert(await page.locator('#clock.clock-urgent').isVisible());
+   await page.locator('#clock.clock-urgent').waitFor({state:'visible'});assert(/^9:/.test(await page.locator('#clock').innerText())||/^8:/.test(await page.locator('#clock').innerText()));
    await pauseTest();
    await page.locator('.hero-demo').click();await page.locator('#expand-errors').waitFor();
    await page.locator('#expand-errors').click();
@@ -113,7 +117,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    if(mobile){
      // Exercise B2 reading/audio and the longest final-button labels in the isolated local browser.
      await switchLang('ru');
-     await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nederlandse-les-v3'));Object.assign(s,{level:3,pos:12,variant:0,attempt:1,answers:Array(20).fill(null),history:[],screen:'test',reason:null,remaining:3600000});if(s.analytics)s.analytics.consent=false;localStorage.setItem('nederlandse-les-v3',JSON.stringify(s))});
+     await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('nederlandse-les-v3'));Object.assign(s,{level:3,pos:12,variant:0,attempt:1,answers:Array(20).fill(null),history:[],screen:'test',reason:null,remaining:3600000});if(s.analytics)s.analytics.consent=false;sessionStorage.setItem('nt2-ci-fixture',JSON.stringify(s))});
      await page.reload();await page.locator('.hero-cta [data-action=resume]').click();
      assert((await page.locator('#mobile-question-position').innerText()).includes('B2 · Задания 13–14/20'));
      await noOverflow('B2 reading');await assertLastAnswerClear();await assertBottomNav();

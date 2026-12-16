@@ -411,3 +411,8 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
   .hero .eyebrow{letter-spacing:.07em}
   .demo-pair>div{padding:7px}
 }
+@media screen and (max-width:850px){
+  .question-panel .question-nav button.primary{transition:transform .12s ease}
+  .audio-box .audio-play{font-size:.92rem;overflow-wrap:normal}
+  .audio-box .audio-replay{overflow-wrap:normal}
+}
