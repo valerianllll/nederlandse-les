@@ -482,3 +482,7 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
  .study-plan-grid{display:grid!important;grid-template-columns:1fr}
  .study-summary-grid>div,.study-plan-grid article{break-inside:avoid}
 }
+@media(max-width:540px){
+ .study-shell .actions,.study-summary .actions,.study-plan .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .study-shell .actions>*,.study-summary .actions>*,.study-plan .actions>*{width:100%;min-height:48px}
+}

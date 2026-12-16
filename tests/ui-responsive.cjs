@@ -50,6 +50,12 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('input[name=topic]').fill('Vaste voorzetsels');
    await page.locator('#study-form button[type=submit]').click();
    assert.equal(await page.locator('.vocab-entry').count(),1);await noOverflow('vocabulary add');
+   if(width<=540){
+     const buttons=await page.locator('.study-dictionary-head .actions button').all();
+     const rects=await Promise.all(buttons.map(b=>b.boundingBox()));
+     assert(rects[1].y>=rects[0].y+rects[0].height&&rects[0].width>=width-80,'mobile vocabulary controls should be full-width stacked buttons');
+   }
+
    await page.locator('[data-study-edit]').click();
    await page.locator('input[name=meaning]').fill('ждать кого-либо');
    await page.locator('#study-form button[type=submit]').click();
