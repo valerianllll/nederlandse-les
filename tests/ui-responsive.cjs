@@ -145,7 +145,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.reload();await page.locator('.hero-cta [data-action=resume]').click();
    await page.locator('#clock.clock-urgent').waitFor({state:'visible'});assert(/^9:/.test(await page.locator('#clock').innerText())||/^8:/.test(await page.locator('#clock').innerText()));
    await pauseTest();
-   await page.locator('.hero-demo').click();await page.locator('#expand-errors').waitFor();
+   await page.locator('.hero-demo[data-action=demo]').click();await page.locator('#expand-errors').waitFor();
    assert(await page.locator('.study-summary').isVisible());assert(await page.locator('#study-plan').count());
    // Save from the demo without creating a test result. The sample uses a distinct card.
    const sampleCard=page.locator('details.error-item').first();
