@@ -506,3 +506,11 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
  .feedback-fields select{width:100%;min-width:0;max-width:100%}
  .feedback-fields button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
 }
+@media screen and (max-width:850px){
+ /* Contain WebKit's residual scrollable min-content area after nested disclosures
+    are closed. Individual report controls and text remain independently measured. */
+ html[data-view="result"] #app,html[data-view="demo"] #app{max-width:100%;min-width:0;overflow-x:clip}
+}
+@media screen and (max-width:375px){
+ .result-hero .eyebrow{font-size:.72rem;letter-spacing:.025em;overflow-wrap:normal;word-break:normal}
+}

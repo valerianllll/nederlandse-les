@@ -23,8 +23,25 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.goto(URL);await page.locator('.hero-cta [data-action=start]').waitFor();
    const noOverflow=async phase=>{const dims=await page.evaluate(()=>{
      const w=document.documentElement.clientWidth,scroll=document.documentElement.scrollWidth;
-     return {w,scroll,offenders:scroll>w+1?[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.right>w+1}).slice(0,12).map(e=>({tag:e.tagName,class:String(e.className),right:Math.round(e.getBoundingClientRect().right)})):[]};
+     const elems=[...document.querySelectorAll('body *')];
+     const offenders=scroll>w+1?elems.filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.right>w+1}).slice(0,12).map(e=>({tag:e.tagName,class:String(e.className),right:Math.round(e.getBoundingClientRect().right)})):[];
+     return {w,scroll,offenders,wide:scroll>w+1?elems.filter(e=>e.clientWidth>0&&e.scrollWidth>e.clientWidth+3).slice(0,15).map(e=>({tag:e.tagName,class:String(e.className),client:e.clientWidth,scroll:e.scrollWidth})):[]};
    });assert(dims.scroll<=dims.w+1,width+' '+phase+' overflows: '+JSON.stringify(dims))};
+   // A clipped scrollbar may not mask actual content. Verify visible text ranges,
+   // controls and all report panels independently of the root scroll width.
+   const reportContentFits=async phase=>{const bad=await page.evaluate(()=>{
+      const w=document.documentElement.clientWidth,app=document.querySelector('#app'),out=[];
+      for(const e of app.querySelectorAll('button,select,.panel,.priority-item,.study-plan-grid article,.study-suggestion')){
+        const r=e.getBoundingClientRect();if(r.width>1&&r.height>1&&(r.left<-1||r.right>w+1))out.push({kind:'control',tag:e.tagName,cls:String(e.className),right:r.right,left:r.left});
+      }
+      const walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
+      while((n=walker.nextNode())&&out.length<12){if(!n.textContent.trim()||['SCRIPT','STYLE','OPTION'].includes(n.parentElement?.tagName))continue;
+        if(!n.parentElement?.getClientRects().length)continue;
+        const range=document.createRange();range.selectNodeContents(n);
+        for(const r of range.getClientRects())if(r.width>1&&r.height>1&&(r.left<-1||r.right>w+2)){out.push({kind:'text',sample:n.textContent.slice(0,50),right:r.right,left:r.left});break}
+      }
+      return out.slice(0,12)
+   });assert.equal(bad.length,0,width+' '+phase+' has clipped content: '+JSON.stringify(bad))};
    await noOverflow('home');
    assert.equal(await page.locator('.language-segments').isVisible(),!mobile);
    assert.equal(await page.locator('#lang').isVisible(),mobile);
@@ -193,7 +210,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
       Object.assign(s,{level:0,pos:18,variant:0,attempt:1,answers,history:[{level:0,variant:0,attempt:1,complete:true,answers}],screen:'result',reason:'finished'});if(s.analytics)s.analytics.consent=false;sessionStorage.setItem('nt2-ci-fixture',JSON.stringify(s))});
    await page.goto(URL);await page.locator('.hero-cta [data-action=resume]').click();
    await page.locator('.study-summary').waitFor();assert.equal(await page.locator('.priority-list .priority-item').count(),3);
-   for(const l of ['ru','uk','nl','en']){await switchLang(l);await noOverflow('real learning report '+l)}
+   for(const l of ['ru','uk','nl','en']){await switchLang(l);await noOverflow('real learning report '+l);await reportContentFits('real report '+l)}
    await switchLang('ru');
 
    const reportCard=page.locator('[data-study-card="0-0-6-1"]');
@@ -201,7 +218,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    const feedback=reportCard.locator('xpath=ancestor::details[contains(@class,"error-item")]').locator('.feedback-box');
    if(await feedback.count()){
      await noOverflow('closed feedback');
-     await feedback.locator('summary').click();await noOverflow('open feedback');
+     await feedback.locator('summary').click();await noOverflow('open feedback');await reportContentFits('open feedback');
      assert(await feedback.locator('select').isVisible());
      await feedback.locator('summary').click();await noOverflow('reclosed feedback');
    }
