@@ -241,7 +241,7 @@ function studyFormMarkup(){
  if(!studyDraft)return '';
  const d=studyDraft;
  const field=(k,label,attrs='')=>'<label class="vocab-field">'+esc(tr(label))+'<input '+attrs+' name="'+k+'" value="'+esc(d[k])+'"></label>';
- return '<form id="study-form" class="vocab-form stack"><h2>'+esc(tr(d.id?'studyEdit':'studyManual'))+'</h2>'+field('term','studyTerm','id="study-term" lang="nl" required')+'<div class="vocab-form-grid"><label class="vocab-field">'+esc(tr('studyMeaningLang'))+'<select name="meaningLang">'+Object.entries(StudyLanguages).map(([l,name])=>'<option value="'+l+'" '+(d.meaningLang===l?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'+field('meaning','studyMeaning','required')+'</div>'+field('example','studyExample','lang="nl"')+field('topic','studyTopic')+'<div class="actions"><button type="submit" class="primary">'+esc(tr('studySave'))+'</button>'+button(tr('studyCancel'),'studyCancel','ghost')+'</div></form>';
+ return '<form id="study-form" class="vocab-form stack"><h2>'+esc(tr(d.id?'studyEdit':'studyManual'))+'</h2>'+field('term','studyTerm','id="study-term" lang="nl" required')+'<div id="smart-results" class="actions" aria-live="polite"></div><div class="vocab-form-grid"><label class="vocab-field">'+esc(tr('studyMeaningLang'))+'<select name="meaningLang">'+Object.entries(StudyLanguages).map(([l,name])=>'<option value="'+l+'" '+(d.meaningLang===l?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'+field('meaning','studyMeaning','required')+'</div>'+field('example','studyExample','lang="nl"')+field('topic','studyTopic')+'<div class="actions"><button type="submit" class="primary">'+esc(tr('studySave'))+'</button>'+button(tr('studyCancel'),'studyCancel','ghost')+'</div></form>';
 }
 function dictionaryPage(){
  const n=vocabulary.entries.length;
@@ -291,3 +291,27 @@ function studyPlan(names,hasAnswers,assessed){
  const first=names[0],others=names.slice(1).join(' · ');
  return '<section class="panel stack study-plan" id="study-plan"><h2>'+esc(tr('studyNext'))+'</h2>'+(first?'<p><b>'+esc(tr('studyStartWith'))+':</b> '+esc(first)+'</p>':'')+'<h3>'+esc(tr('studyPlanTitle'))+'</h3>'+(!hasAnswers?'<p class="notice">'+esc(tr('studyPlanIncomplete'))+'</p>':!names.length?'<div class="study-plan-grid">'+[[tr('studyDays1'),'',tr('studyPlanNoErrors')],[tr('studyDays2'),'',tr('studyPlanGood2')],[tr('studyDays3'),'',tr('studyPlanGood3')]].map(([days,topic,desc])=>'<article><b>'+esc(days)+'</b><p>'+esc(desc)+'</p></article>').join('')+'</div>':'<div class="study-plan-grid">'+[[tr('studyDays1'),first,tr('studyPlan1')],[tr('studyDays2'),others||first,tr('studyPlan2')],[tr('studyDays3'),'',tr('studyPlan3')]].map(([days,topic,desc])=>'<article><b>'+esc(days)+'</b>'+(topic?'<span>'+esc(topic)+'</span>':'')+'<p>'+esc(desc)+'</p></article>').join('')+'</div>')+(!assessed&&hasAnswers?'<p class="hint">'+esc(tr('studyPlanIncomplete'))+'</p>':'')+(assessed?'<div class="notice"><b>'+esc(tr('studyRetake'))+'</b><p class="hint">'+esc(tr('studyRetakeNote'))+'</p></div>':'')+'<div class="actions no-print">'+button(tr('reviewAll'),'reviewAll','ghost')+button(tr('studyDictionary'),'studyDictionary','primary')+'</div></section>';
 }
+
+const SMART_ROWS=[
+'afspraak|appointment|встреча, запись|зустріч, запис|Ik heb morgen een afspraak.|We maken een afspraak voor vrijdag.|Ik wil mijn afspraak verplaatsen.',
+'aandacht|attention|внимание|увага|Ik heb aandacht voor details.|De docent vraagt om aandacht.|Dit probleem verdient aandacht.',
+'aanbieden|to offer|предлагать|пропонувати|Wij bieden hulp aan.|Mag ik je iets aanbieden?|De winkel biedt korting aan.',
+'aanvragen|to apply for|запрашивать, подавать заявку|подавати заявку|Ik wil een paspoort aanvragen.|Je kunt online subsidie aanvragen.|Zij vraagt een vergunning aan.',
+'vermijden|to avoid|избегать|уникати|Ik probeer onnodige kosten te vermijden.|We vermijden drukke wegen.|Je kunt fouten vermijden door goed te lezen.',
+'begrijpen|to understand|понимать|розуміти|Ik begrijp de vraag.|Begrijp je wat ik bedoel?|Zij probeert de tekst te begrijpen.',
+'beslissen|to decide|решать|вирішувати|We moeten vandaag beslissen.|Ik beslis morgen.|Zij heeft zelf beslist.',
+'vergelijken|to compare|сравнивать|порівнювати|Ik wil de prijzen vergelijken.|We vergelijken twee producten.|Vergelijk je antwoord met het voorbeeld.',
+'veranderen|to change|менять|змінювати|Ik wil mijn planning veranderen.|Het weer kan snel veranderen.|Er is veel veranderd.',
+'vergeten|to forget|забывать|забувати|Ik vergeet soms mijn sleutels.|Vergeet je afspraak niet.|Ik ben zijn naam vergeten.'
+].map(row=>{const [term,en,ru,uk,...examples]=row.split('|');return {term,meanings:{en,ru,uk,nl:({afspraak:'afgesproken ontmoeting',aandacht:'gerichte belangstelling',aanbieden:'iets beschikbaar stellen',aanvragen:'een officieel verzoek doen',vermijden:'uit de weg gaan',begrijpen:'de betekenis vatten',beslissen:'een keuze maken',vergelijken:'overeenkomsten en verschillen bekijken',veranderen:'anders maken of worden',vergeten:'niet meer weten'})[term]},examples}});
+const smartWords=[...SMART_ROWS,...STUDY_CARDS.flat().map(c=>({...c,examples:[c.example]}))];
+function smartLookup(form){
+ const input=form.elements.namedItem('term'), q=input.value.trim().toLowerCase(), box=form.querySelector('#smart-results');
+ if(!box)return;box.replaceChildren();if(!q)return;
+ const matches=smartWords.filter(c=>c.term.toLowerCase().replace(/^(de|het|een) /,'').startsWith(q)||c.term.toLowerCase().startsWith(q)).slice(0,12);
+ const exact=matches.find(c=>c.term.toLowerCase()===q||c.term.toLowerCase().replace(/^(de|het|een) /,'')===q);
+ function choose(c){input.value=c.term;const ml=form.elements.namedItem('meaningLang').value;form.elements.namedItem('meaning').value=c.meanings[ml]||'';studyDraft.meaningDrafts={...c.meanings};readStudyDraft(form);box.replaceChildren();for(const example of c.examples){const b=document.createElement('button');b.type='button';b.textContent=example;b.onclick=()=>{form.elements.namedItem('example').value=example;readStudyDraft(form);};box.append(b);}}
+ if(exact){choose(exact);return;}
+ for(const c of matches){const b=document.createElement('button');b.type='button';b.textContent=c.term+' — '+(c.meanings[form.elements.namedItem('meaningLang').value]||'');b.onclick=()=>choose(c);box.append(b);}
+}
+document.addEventListener('input',e=>{if(e.target.id==='study-term'&&studyDraft&&!studyDraft.id)smartLookup(e.target.form);});
