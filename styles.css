@@ -486,3 +486,15 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
  .study-shell .actions,.study-summary .actions,.study-plan .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
  .study-shell .actions>*,.study-summary .actions>*,.study-plan .actions>*{width:100%;min-height:48px}
 }
+@media screen and (max-width:850px){
+ .priority-panel,.priority-list{grid-template-columns:minmax(0,1fr)}
+ .priority-panel .section-head>*,.priority-item>div,.priority-item h3,.priority-score b{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
+@media screen and (max-width:375px){
+ .priority-item{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px}
+ .priority-score{width:100%;min-width:0;max-width:100%;text-align:left}
+}
+@media screen and (max-width:850px){
+ html[data-view="result"] .panel.stack,html[data-view="demo"] .panel.stack{grid-template-columns:minmax(0,1fr)}
+ html[data-view="result"] .section-head>*,html[data-view="demo"] .section-head>*,.recommend .notice,.error-skill,.error-topic,.error-list details,.error-body,.explain{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}

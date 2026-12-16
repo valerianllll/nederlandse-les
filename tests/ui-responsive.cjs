@@ -193,6 +193,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
       Object.assign(s,{level:0,pos:18,variant:0,attempt:1,answers,history:[{level:0,variant:0,attempt:1,complete:true,answers}],screen:'result',reason:'finished'});if(s.analytics)s.analytics.consent=false;sessionStorage.setItem('nt2-ci-fixture',JSON.stringify(s))});
    await page.goto(URL);await page.locator('.hero-cta [data-action=resume]').click();
    await page.locator('.study-summary').waitFor();assert.equal(await page.locator('.priority-list .priority-item').count(),3);
+   for(const l of ['ru','uk','nl','en']){await switchLang(l);await noOverflow('real learning report '+l)}
+   await switchLang('ru');
+
    const reportCard=page.locator('[data-study-card="0-0-6-1"]');
    await reportCard.locator('xpath=ancestor::details[contains(@class,"error-item")]/summary').click();
    await reportCard.click();assert(await reportCard.isDisabled());
