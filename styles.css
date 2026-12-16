@@ -186,3 +186,87 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
   .static-languages a{display:grid;place-items:center;min-width:42px;min-height:36px;border:1px solid transparent;padding:5px 9px;border-radius:9px;font-weight:650;color:var(--muted)}
   .static-languages [aria-current=page]{background:white;border-color:#cfe0d1;box-shadow:0 1px 5px #153f330e;color:var(--deep);font-weight:800}
 }
+
+/* V6.3 — restrained educational polish: mint, warm sand, and short motion. */
+:root{--mint-soft:#edf4ef;--mint-line:#dce9df;--sand-soft:#f5eddb;--sand-ink:#775c2d;--stone-soft:#eff1ee;--stone-ink:#52645b}
+@media screen{
+  .hero h1,.panel h2,.panel h3{color:var(--ink)}
+  .hero .hero-facts li:before{background:#e5eee4;border:1px solid #d5e5d7}
+  .hero .hero-demo{background:var(--mint-soft);border-color:var(--mint-line)}
+  .hero .hero-demo:hover{background:#e3eee5;border-color:#aac5b2}
+  .hero .demo-report{border:1px solid #214e3f;box-shadow:0 12px 27px #153f3322}
+  .demo-question .demo-example{background:var(--mint-soft)}
+  .metric{border-color:var(--mint-line)}
+  .skill-card{background:var(--mint-soft);border:1px solid var(--mint-line);align-content:start;gap:10px}
+  .skill-icon{display:inline-grid;place-items:center;width:42px;height:42px;background:#dfece2;border:1px solid #d4e5d8;border-radius:12px;color:var(--green);flex-shrink:0}
+  .skill-icon svg{display:block;width:24px;height:24px}
+  .skill-card b{color:var(--ink)}
+  .threshold.mid{background:var(--sand-soft);color:var(--sand-ink);border:1px solid #eadfc5}
+  .threshold.low{background:var(--stone-soft);color:var(--stone-ink);border:1px solid #e1e6e1}
+  .threshold:not(.mid):not(.low){background:var(--mint-soft);border:1px solid var(--mint-line)}
+  .clock.clock-urgent{background:var(--sand-soft);color:var(--sand-ink);border-color:#e4d7b8}
+  .notice.warn{background:var(--sand-soft);color:var(--sand-ink);border-color:#e4d7b8}
+  button,.link-button{transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .12s ease}
+  button:not(:disabled):active,.link-button:active{transform:translateY(1px)}
+  .hero .hero-cta .primary{box-shadow:0 4px 10px #24654f20}
+  .nav button.primary:not(:disabled):hover,.hero .hero-cta .primary:hover{box-shadow:0 6px 15px #153f3326}
+  .option{transition:background .15s ease,border-color .15s ease,box-shadow .15s ease}
+  .option:has(input:checked){background:#e5f0e5;border-color:#719f82;box-shadow:0 0 0 1px #719f82}
+  .option.unknown:has(input:checked){background:#e5f0e5;border-color:#719f82}
+  .option:has(input:focus-visible){outline:2px solid #6c9e8a;outline-offset:2px}
+  .bar>span{transition:width .34s cubic-bezier(.22,.75,.25,1)}
+  .result-hero{border:1px solid #214e3f;box-shadow:0 8px 24px #153f3317}
+  .result-badge{background:#e0eee0;color:var(--deep);border:1px solid #cfe2d1;box-shadow:inset 0 0 0 4px #f0f7ef70}
+  .result-badge.badge-neutral{background:#edf0ea;color:#43594e;border-color:#dbe4da}
+  .result-hero h2{color:#fff}
+  .chart-card{background:var(--mint-soft);border:1px solid var(--mint-line)}
+  .chart-card.score-mid{background:#f8f3e7;border-color:#eee3cb}
+  .chart-card.score-low,.chart-card.score-empty{background:var(--stone-soft);border-color:#e1e6e1}
+  .chart-card strong{font-size:1.55rem;font-weight:770;letter-spacing:-.03em;color:var(--deep);font-variant-numeric:tabular-nums}
+  .chart-card.score-mid strong{color:var(--sand-ink)}
+  .chart-card.score-low strong,.chart-card.score-empty strong{color:var(--stone-ink)}
+  .chart-label{display:flex;align-items:center;gap:9px;font-weight:650;min-width:0}
+  .chart-label .skill-icon{width:34px;height:34px;border-radius:9px;background:#ffffffa8;border-color:#d9e6db}
+  .chart-label .skill-icon svg{width:20px;height:20px}
+  .score-mid .skill-icon,.score-low .skill-icon,.score-empty .skill-icon{border-color:#dce2da}
+  .report-bar.score-high{background:#dce8df}
+  .report-bar.score-mid{background:#e8dfc9}
+  .report-bar.score-mid>span{background:#8c7446}
+  .report-bar.score-low>span{background:#657d6d}
+  .priority-item{background:var(--mint-soft);border:1px solid var(--mint-line)}
+  .priority-score .bar{background:#e9e2d2}
+  .priority-score .bar>span{background:#8c7446}
+  .recommend .notice{background:var(--mint-soft);border-color:var(--mint-line);border-left:3px solid #8eaf9a}
+  .recommend .notice>p{margin-top:5px}
+  .recommend .notice>small:not(:empty){display:block;border-top:1px solid #dbe8de;padding-top:7px;margin-top:8px;line-height:1.6}
+  .error-item{transition:border-color .15s ease,background .15s ease}
+  .error-item[open]{border-color:#bfd5c4;background:#fcfdfb}
+  .error-item .explain{background:var(--mint-soft);border:1px solid var(--mint-line)}
+  .error-item summary:after{font-size:1.1rem}
+}
+@media screen and (hover:hover) and (pointer:fine){
+  .option:hover{background:#edf5ee;border-color:#83ad95;box-shadow:0 2px 6px #153f330a}
+  .option.unknown:hover{background:#edf2eb;border-color:#7da58c}
+  .error-item:not([open]):hover{border-color:#a9c5b2;background:#fafcf9}
+  .hero .hero-cta .primary:hover{transform:translateY(-1px)}
+  .hero .hero-cta .primary:active{transform:translateY(1px)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .hero .demo-report{animation:report-entrance 220ms ease-out both}
+  .question-panel .qblock,.question-panel .source{animation:question-entrance 150ms ease-out both}
+  .error-item[open]>.error-body{animation:explanation-entrance 170ms ease-out both}
+  .bar-arrived>span{animation:score-fill 480ms cubic-bezier(.2,.8,.25,1) both;transform-origin:left center}
+  @keyframes report-entrance{from{opacity:.68;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes question-entrance{from{opacity:.7;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes explanation-entrance{from{opacity:.65;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes score-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+@media screen and (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  button:not(:disabled):active,.link-button:active,.hero .hero-cta .primary:hover,.hero .hero-cta .primary:active{transform:none}
+}
+@media print{
+  .chart-label{display:flex;align-items:center;gap:6px}
+  .chart-label .skill-icon{width:20px;height:20px}
+  .chart-label .skill-icon svg{width:17px;height:17px}
+}

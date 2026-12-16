@@ -118,7 +118,20 @@ function finishTest(reason){if(!state||view==='result')return;if(reason==='stopp
   state.screen='result';state.reason=reason;changeView('result');
 }
 function button(label,action,cls='',extra=''){return '<button type="button" class="'+cls+'" data-action="'+action+'" '+extra+'>'+esc(label)+'</button>'}
-function bar(n,d,label){return '<div class="bar" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+(d||1)+'" aria-valuenow="'+n+'"><span style="width:'+pct(n,d)+'%"></span></div>'}
+function scoreTone(n,d){return !d?'empty':n/d>=.75?'high':n/d>=.5?'mid':'low'}
+function bar(n,d,label,tone=''){return '<div class="bar'+(tone?' report-bar score-'+tone:'')+'" role="progressbar" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="'+(d||1)+'" aria-valuenow="'+n+'"><span style="width:'+pct(n,d)+'%"></span></div>'}
+function scoreBar(n,d,label){return bar(n,d,label,scoreTone(n,d))}
+function skillIcon(i){
+  // Four small, consistent line icons; the accompanying label stays available to assistive technology.
+  const paths=[
+    '<path d="M4 20 10 5l6 15M6 15h8M17 7h3m-1.5-1.5v3"/>',
+    '<path d="M7 5h10a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-5l-4 3v-3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z"/><path d="M8 10h8m-8 4h5"/>',
+    '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14M6 9h3m-3 4h3m6-4h3m-3 4h3"/>',
+    '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z"/>'
+  ];
+  return '<span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+paths[i]+'</svg></span>';
+}
+function chartLabel(i){return '<div class="chart-label">'+skillIcon(i)+'<span>'+esc(tr('skills')[i])+'</span></div>'}
 function storageNotice(){return '<p id="save-status" class="notice '+(!storageOK?'warn':'')+'">'+esc(tr(storageOK?'saved':'storageError'))+'</p>'}
 function demoFeedback(){
   return `<div class="hero-visual demo-report"><div class="demo-header"><span class="demo-mark" aria-hidden="true">✓</span><div><span class="demo-caption">${esc(tr('sampleLabel'))}</span><h2>${esc(tr('sampleReport'))}</h2></div></div><div class="demo-question"><span class="tag">${esc(tr('sampleTopic'))}</span><p lang="nl" class="demo-sentence">Ik wacht … de bus.</p><div class="demo-pair"><div><small>${esc(tr('your'))}</small><b class="incorrect" lang="nl">× naar</b></div><div><small>${esc(tr('correct'))}</small><b class="correct" lang="nl">✓ op</b></div></div><p class="demo-rule">${esc(tr('sampleRule'))}</p><div class="demo-example"><small>${esc(tr('sampleExample'))}</small><p lang="nl">We wachten op de trein.</p></div></div><p class="demo-footer">${esc(tr('sampleCaption'))}</p></div>`;
@@ -133,7 +146,7 @@ function home(){
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
   ${demoFeedback()}</section>
   <div class="meta-grid"><div class="metric"><strong>240</strong><small>${esc(tr('questions'))}</small></div><div class="metric"><strong>60</strong><small>${esc(tr('minutes'))}</small></div><div class="metric"><strong>4</strong><small>${esc(tr('levels'))}</small></div></div>
-  <section class="panel stack"><h2>${esc(tr('competencies'))}</h2><div class="skills-grid">${tr('skills').map((s,i)=>'<article class="skill-card"><span class="skill-icon" aria-hidden="true">'+['Aa','“ ”','▤','♪'][i]+'</span><b>'+esc(s)+'</b><small>'+esc(tr('skillDesc')[i])+'</small></article>').join('')}</div></section>
+  <section class="panel stack"><h2>${esc(tr('competencies'))}</h2><div class="skills-grid">${tr('skills').map((s,i)=>'<article class="skill-card">'+skillIcon(i)+'<b>'+esc(s)+'</b><small>'+esc(tr('skillDesc')[i])+'</small></article>').join('')}</div></section>
   <section class="panel stack"><h2>${esc(tr('rulesTitle'))}</h2><ol class="rules">${tr('rules').map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
   <div class="thresholds"><div class="threshold"><b>≥ 75%</b><span>${esc(tr('passRule'))}</span></div><div class="threshold mid"><b>50–74%</b><span>${esc(tr('retryRule'))}</span></div><div class="threshold low"><b>&lt; 50%</b><span>${esc(tr('failRule'))}</span></div></div>
   <p class="notice">${esc(tr('disclaimer'))}</p><div class="actions">${button(tr(state?resumeLabel:'start'),state?'resume':'start','primary')}</div></section></div>`;
@@ -164,7 +177,7 @@ function test(){
   <div class="bar-header"><span>${esc(tr('progressLevel'))}</span><span id="progress-label">${n}/20 · ${pct(n,20)}%</span></div><div id="progress-bar">${bar(n,20,tr('progressLevel'))}</div><p id="answer-tip" class="hint answer-tip" ${n?'hidden':''}>${esc(tr('answerTip'))}</p></div>
   ${source}${questions}<nav class="nav">${button(tr('previous'),'previous','',pos===0?'disabled':'')}${button(tr(pos===18?'finish':'next'),'next','primary','id="next-btn" '+(!pageAnswered()?'disabled':''))}</nav></section>${storageNotice()}</div></div>`;
 }
-function retryPage(){const h=state.history.at(-1),s=stats(h.level,h.answers,h.complete,h.variant);return `<section class="panel stack"><span class="tag" style="justify-self:start">${L[state.level]} · ${esc(tr('attempt'))} 1/2</span><h2>${esc(tr('retryTitle'))}</h2><h1>${s.correct}/20 · ${pct(s.correct,20)}%</h1>${bar(s.correct,20,L[state.level])}<p>${esc(tr('retryText'))}</p><div class="actions">${button(tr('retry'),'retry','primary')}${button(tr('end'),'end')}${button(tr('pause'),'pause','ghost')}</div>${storageNotice()}</section>`}
+function retryPage(){const h=state.history.at(-1),s=stats(h.level,h.answers,h.complete,h.variant);return `<section class="panel stack"><span class="tag" style="justify-self:start">${L[state.level]} · ${esc(tr('attempt'))} 1/2</span><h2>${esc(tr('retryTitle'))}</h2><h1>${s.correct}/20 · ${pct(s.correct,20)}%</h1>${scoreBar(s.correct,20,L[state.level])}<p>${esc(tr('retryText'))}</p><div class="actions">${button(tr('retry'),'retry','primary')}${button(tr('end'),'end')}${button(tr('pause'),'pause','ghost')}</div>${storageNotice()}</section>`}
 function resultData(){
   const hist=state.history,latest=new Map();hist.forEach(h=>latest.set(h.level,h));
   const passed=[...passedLevels()],best=passed.length?Math.max(...passed):-1,assessed=hist.some(h=>h.complete);
@@ -265,16 +278,16 @@ function errorReview(hist){
 function resultPage(){
   const {hist,latest,best,assessed,label,sums}=resultData();
   const retryUsed=hist.some(h=>h.attempt===2);
-  let out=`<div class="stack">${printHeading()}<section class="result-hero"><div class="result-badge">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
+  let out=`<div class="stack">${printHeading()}<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
   ${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
   for(let i=0;i<4;i++){const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
-    for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+bar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
+    for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+scoreBar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
     out+='</div>';
   }
-  out+=`</section><section class="panel stack"><h2>${esc(tr('competencies'))}</h2><p class="hint">${esc(tr('chartNote'))}</p><div class="chart-grid">${sums.map((s,i)=>'<article class="chart-card"><span>'+esc(tr('skills')[i])+'</span><strong>'+(s.total?pct(s.correct,s.total)+'%':'—')+'</strong>'+bar(s.correct,s.total,tr('skills')[i])+'<small>'+ (s.total?s.correct+'/'+s.total+' '+esc(tr('trueScore')):esc(tr('noData')))+'</small></article>').join('')}</div>`;
+  out+=`</section><section class="panel stack"><h2>${esc(tr('competencies'))}</h2><p class="hint">${esc(tr('chartNote'))}</p><div class="chart-grid">${sums.map((s,i)=>'<article class="chart-card score-'+scoreTone(s.correct,s.total)+'">'+chartLabel(i)+'<strong>'+(s.total?pct(s.correct,s.total)+'%':'—')+'</strong>'+scoreBar(s.correct,s.total,tr('skills')[i])+'<small>'+ (s.total?s.correct+'/'+s.total+' '+esc(tr('trueScore')):esc(tr('noData')))+'</small></article>').join('')}</div>`;
   // Show each assessed level's four competency scores with fixed denominators for complete attempts.
-  for(const [i,h] of latest){let z=stats(i,h.answers,h.complete,h.variant);out+='<div class="level-report"><h3>'+L[i]+'</h3>'+z.sections.map((s,j)=>'<div class="score-line"><span>'+esc(tr('skills')[j])+'</span>'+bar(s.correct,s.total,tr('skills')[j])+'<span>'+(s.total?s.correct+'/'+s.total:'—')+'</span></div>').join('')+'</div>'}
+  for(const [i,h] of latest){let z=stats(i,h.answers,h.complete,h.variant);out+='<div class="level-report"><h3>'+L[i]+'</h3>'+z.sections.map((s,j)=>'<div class="score-line"><span>'+esc(tr('skills')[j])+'</span>'+scoreBar(s.correct,s.total,tr('skills')[j])+'<span>'+(s.total?s.correct+'/'+s.total:'—')+'</span></div>').join('')+'</div>'}
   out+='</section>'+errorReview(hist)+'<section class="panel stack"><h2>'+esc(tr('recommendations'))+'</h2><p>'+esc(tr('practiceLevel'))+': <b>'+L[Math.min(best+1,3)]+'</b></p><div class="recommend">';
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
@@ -306,6 +319,22 @@ function bindAudio(){
   a.addEventListener('error',()=>{document.getElementById('audio-error').hidden=false});
   a.addEventListener('canplay',()=>{document.getElementById('audio-error').hidden=true});
 }
+let reportMotionObserver;
+function bindReportMotion(){
+  reportMotionObserver?.disconnect();
+  reportMotionObserver=null;
+  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  const bars=document.querySelectorAll('.report-bar:not(.score-empty),.priority-score .bar');
+  if(!bars.length)return;
+  if(typeof window.IntersectionObserver!=='function')return;
+  reportMotionObserver=new window.IntersectionObserver((entries,observer)=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      entry.target.classList.add('bar-arrived');
+      observer.unobserve(entry.target);
+    }
+  },{threshold:.15});
+  bars.forEach(b=>reportMotionObserver.observe(b));
+}
 function render(scroll){
   document.documentElement.lang=lang;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=tr('title')+' · A1–B2 | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const languageGroup=document.getElementById('desktop-languages');if(languageGroup)languageGroup.setAttribute('aria-label',tr('language'));
@@ -314,7 +343,7 @@ function render(scroll){
   for(const a of [about,footerAbout]){if(a){a.textContent=tr('aboutNav');a.setAttribute('href',localizedPath(lang,true))}}
   if(about)about.hidden=view==='test'||view==='retry';
   if(footerAbout)footerAbout.hidden=view==='test'||view==='retry';
-  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():resultPage();bindAudio();updateClock();updateExpandToggle();
+  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }

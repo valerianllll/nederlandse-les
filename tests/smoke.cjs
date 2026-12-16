@@ -14,7 +14,23 @@ assert(el('app').innerHTML.includes('Узнайте свой уровень'));
 assert.equal(run('EXPLANATIONS.length'),80);
 assert(el('app').innerHTML.includes('Посмотреть пример отчёта'));
 assert(el('app').innerHTML.includes('До 60 минут · Без регистрации'));
-const originalDemoState=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('view'),'demo');assert.equal(run('JSON.stringify(state)'),originalDemoState);assert(el('app').innerHTML.includes('вымышленные результаты'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert(!el('app').innerHTML.includes('data-feedback='));
+assert.equal((el('app').innerHTML.match(/class="skill-icon"/g)||[]).length,4);
+for(const [n,d,tone] of [[15,20,'high'],[14,20,'mid'],[10,20,'mid'],[9,20,'low'],[0,0,'empty']])assert.equal(run('scoreTone('+n+','+d+')'),tone);
+assert(run('bar(5,20,"test")').includes('class="bar"'));
+assert(run('scoreBar(10,20,"test").includes("report-bar score-mid")'));
+// Visual animation attaches only to intersecting report bars; scores are unchanged.
+let motion=makeContext(new Map());
+motion.run(`let animated=false,unobserved=false,disconnected=false,shouldReduce=false,observerCreated=0;
+ const item={classList:{add(x){animated=x==='bar-arrived'}}};
+ window.matchMedia=()=>({matches:shouldReduce});
+ const oldQuery=document.querySelectorAll;
+ document.querySelectorAll=()=>[item];
+ window.IntersectionObserver=class{constructor(cb){this.cb=cb;observerCreated++}
+  observe(t){this.cb([{isIntersecting:true,target:t}],this)}unobserve(){unobserved=true}disconnect(){disconnected=true}};
+ bindReportMotion();shouldReduce=true;bindReportMotion();document.querySelectorAll=oldQuery;`);
+assert(motion.run('animated&&unobserved&&disconnected&&observerCreated===1'));
+
+const originalDemoState=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('view'),'demo');assert.equal(run('JSON.stringify(state)'),originalDemoState);assert(el('app').innerHTML.includes('вымышленные результаты'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert(!el('app').innerHTML.includes('data-feedback='));assert(el('app').innerHTML.includes('report-bar score-low'));assert(el('app').innerHTML.includes('report-bar score-mid'));assert(el('app').innerHTML.includes('report-bar score-high'));assert.equal((el('app').innerHTML.match(/class="chart-label"/g)||[]).length,4);
 for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes(run('tr("demoNotice")')));assert(el('app').innerHTML.includes('data-error-skill="3"'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert.equal(run('JSON.stringify(state)'),originalDemoState)}
 run('setLanguage("ru");pause()');assert.equal(run('view'),'home');
 assert(run('L.every((_,l)=>bank(l,0).every((q,j)=>{const x=learningFor(l,j);return x.rule.length===4&&x.rule.every(Boolean)&&x.examples.length&&x.examples.every(Boolean)&&TOPIC_FAMILIES[x.family]?.length===4}))'));
