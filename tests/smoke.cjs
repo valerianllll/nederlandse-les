@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const storage=new Map();
 function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected request')},analytics=false){
- const elements={};const el=id=>elements[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},classList:{toggle(){}},addEventListener(){},setAttribute(){},focus(){}};
+ const elements={};const el=id=>elements[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},classes:new Set(),classList:{toggle(name,on){const x=elements[id].classes;if(on)x.add(name);else x.delete(name)}},addEventListener(){},setAttribute(){},focus(){}};
  const doc={hidden:false,getElementById:el,documentElement:{},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
@@ -13,8 +13,9 @@ let {run,el}=makeContext();
 assert(el('app').innerHTML.includes('Узнайте свой уровень'));
 assert.equal(run('EXPLANATIONS.length'),80);
 assert(el('app').innerHTML.includes('Посмотреть пример отчёта'));
-const originalDemoState=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('view'),'demo');assert.equal(run('JSON.stringify(state)'),originalDemoState);assert(el('app').innerHTML.includes('вымышленные результаты'));assert(!el('app').innerHTML.includes('data-feedback='));
-for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes(run('tr("demoNotice")')));assert(el('app').innerHTML.includes('data-error-skill="3"'));assert.equal(run('JSON.stringify(state)'),originalDemoState)}
+assert(el('app').innerHTML.includes('До 60 минут · Без регистрации'));
+const originalDemoState=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('view'),'demo');assert.equal(run('JSON.stringify(state)'),originalDemoState);assert(el('app').innerHTML.includes('вымышленные результаты'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert(!el('app').innerHTML.includes('data-feedback='));
+for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes(run('tr("demoNotice")')));assert(el('app').innerHTML.includes('data-error-skill="3"'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert.equal(run('JSON.stringify(state)'),originalDemoState)}
 run('setLanguage("ru");pause()');assert.equal(run('view'),'home');
 assert(run('L.every((_,l)=>bank(l,0).every((q,j)=>{const x=learningFor(l,j);return x.rule.length===4&&x.rule.every(Boolean)&&x.examples.length&&x.examples.every(Boolean)&&TOPIC_FAMILIES[x.family]?.length===4}))'));
 assert(run('L.every((_,l)=>learningFor(l,0).examples.length>0&&LEARNING_RULES[l].length===12&&SOURCE_LEARNING[l].length===8)'));
@@ -30,7 +31,11 @@ for(let v=0;v<3;v++)for(let i=0;i<4;i++)assert.equal(run('stats('+i+',bank('+i+'
 assert.equal(run('explanationFor(0,12,1)[1]'),'В субботу магазин открыт с 09:00 до 18:00, то есть закрывается в шесть вечера.');
 assert.equal(run('AUDIO.length'),8);
 for(const [n,a,l,expect] of [[0,1,0,'result'],[9,1,0,'result'],[10,1,0,'retry'],[14,1,0,'retry'],[15,1,0,'advance'],[20,1,0,'advance'],[14,2,0,'result'],[15,2,0,'advance'],[15,1,3,'result']])assert.equal(run('decision('+[n,a,l].join(',')+')'),expect);
-run('start();choose(0,1);next()');assert.equal(run('state.pos'),1);
+run('start()');assert(el('app').innerHTML.includes('id="question-map-panel"'));assert(el('app').innerHTML.includes('class="option unknown"'));assert(el('app').innerHTML.includes('id="answer-tip"'));assert(el('app').innerHTML.includes('pause-btn'));
+run('state.remaining=9*60000;updateClock()');assert(el('clock').classes.has('clock-urgent'));
+run('state.remaining=MAX_TIME;updateClock()');assert(!el('clock').classes.has('clock-urgent'));
+run('choose(0,1);next()');assert.equal(run('state.pos'),1);
+let mobile=makeContext(new Map());mobile.run("window.matchMedia=()=>({matches:true});start()");assert(mobile.el('app').innerHTML.includes('id="question-map-panel" class="panel map-panel" >'));mobile.run('mapOpen=true;render(false)');assert(mobile.el('app').innerHTML.includes('id="question-map-panel" class="panel map-panel" open>'));
 let reloaded=makeContext();run=reloaded.run;el=reloaded.el;assert.equal(run('view'),'home');run('resume()');assert.equal(run('state.pos'),1);assert.equal(run('state.answers[0]'),1);
 const level=n=>run('state.answers=bank(state.level,state.variant).map((q,i)=>i<'+n+'?q.k:4);submitLevel()');
 level(15);assert.equal(run('state.level'),1);

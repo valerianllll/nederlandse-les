@@ -1,5 +1,10 @@
 const LANGS=['nl','ru','uk','en'];
 const WORDS={
+ ctaHint:['Tot 60 minuten · Geen account nodig','До 60 минут · Без регистрации','До 60 хвилин · Без реєстрації','Up to 60 minutes · No account required'],
+ answerTip:['Kies één antwoord per vraag.','Выберите один вариант ответа.','Оберіть один варіант відповіді.','Choose one answer per question.'],
+ expandAll:['Alles uitklappen','Развернуть все объяснения','Розгорнути всі пояснення','Expand all explanations'],
+ collapseAll:['Alles inklappen','Свернуть все объяснения','Згорнути всі пояснення','Collapse all explanations'],
+
  sampleReport:["Zo ziet je feedback eruit", "Так выглядит ваш разбор", "Так виглядає ваш розбір", "What your feedback looks like"],
  sampleLabel:["Voorbeeld uit de rapportage", "Пример из отчёта", "Приклад зі звіту", "Example feedback"],
  sampleTopic:["Vaste voorzetsels", "Устойчивые предлоги", "Сталі прийменники", "Fixed prepositions"],

@@ -48,3 +48,10 @@ Run dependency-free logic and rendering smoke tests with `node tests/smoke.cjs`.
 ### Social preview refresh
 - New high-contrast, centered 1200×630 baseline JPEG cards with localized titles, descriptions and alt text. The versioned card filenames preserve the existing public test URLs and allow crawlers to fetch fresh images when they re-scrape the pages. Social apps may continue showing cached previews temporarily.
 - Open Graph specifies HTTPS image URLs, MIME type and dimensions; the Twitter large-image card uses the same localized asset. The metadata is in static HTML, independent of JavaScript. Regenerate cards with `python3 scripts/build_share.py` and pages with `python3 scripts/build_pages.py`.
+
+### Interface refinement (V6.2)
+- Desktop has accessible language segments; smaller screens retain a styled native selector. Language switches preserve answers, audio position, report filter and open explanations.
+- Responsive test navigation shows the four level chips first on narrow screens, then a collapsible question map. The original question selection and grading behavior is unchanged.
+- The active timer changes to an amber warning below ten minutes; the progress indicator updates in place, and the unknown-answer option is visually separated. The report and demo both support expanding/collapsing all error explanations.
+- The main call-to-action includes the accurate maximum duration and no-account information.
+- Run the optional browser smoke test with Playwright and its Chromium installation: serve the repository at port 8787, then run `node tests/ui-responsive.cjs`. Set `CHROMIUM_PATH` to a custom installed Chromium executable if needed.
