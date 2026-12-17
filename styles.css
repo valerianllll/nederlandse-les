@@ -541,3 +541,34 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
  .study-rating,.study-round-actions{display:grid;grid-template-columns:1fr}
  .study-rating button,.study-round-actions button{width:100%}
 }
+
+/* Vocabulary learning states, thematic groups and context. */
+.vocab-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.vocab-stat{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#f7f8f3;min-width:0;overflow-wrap:anywhere;align-content:start}
+.vocab-stat strong{font-size:clamp(1.45rem,4vw,2rem);line-height:1.15;color:var(--deep);font-variant-numeric:tabular-nums}
+.vocab-stat span{font-size:.83rem;color:var(--muted);font-weight:650;line-height:1.35}
+.vocab-stat-new{background:#f7f8f3}
+.vocab-stat-learning{background:#fbf4e4;border-color:#e9dfc7}
+.vocab-stat-known{background:#eaf3e7;border-color:#d0e2d0}
+.vocab-entry-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.vocab-status{display:inline-flex;font-size:.79rem;line-height:1.3;font-weight:750;border:1px solid var(--line);border-radius:8px;padding:5px 9px;max-width:100%;overflow-wrap:anywhere}
+.vocab-status.status-new{background:#f2f4ee;color:#4d6257}
+.vocab-status.status-learning{background:#fbf0d7;border-color:#e9dcc0;color:#74551d}
+.vocab-status.status-known{background:#e5f1e2;border-color:#cddfca;color:#245a45}
+.vocab-topic-group{display:grid;gap:10px;min-width:0}
+.vocab-topic-group+.vocab-topic-group{border-top:1px solid #dfe8df;padding-top:16px;margin-top:8px}
+.vocab-topic-heading{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
+.vocab-topic-heading h3{font-size:1.04rem;line-height:1.4;color:var(--deep);overflow-wrap:anywhere;min-width:0}
+.vocab-topic-heading h3 small{font-weight:500;color:var(--muted)}
+.vocab-topic-heading button{font-size:.85rem;min-height:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.vocab-context{display:grid;gap:5px;min-width:0;background:#f0f5ec;border:1px solid #dde7d8;border-left:3px solid #7da68a;border-radius:10px;padding:10px 12px}
+.vocab-context small{font-weight:650;color:var(--muted);font-size:.78rem}
+.vocab-context .vocab-example{font-size:1rem;background:none;padding:0;line-height:1.55}
+.vocab-origin.from-report{font-weight:650;color:var(--deep)}
+.vocab-meta .tag{font-size:.77rem;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:540px){
+ .vocab-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .vocab-stat{padding:10px}
+ .vocab-topic-heading{align-items:flex-start}
+ .vocab-topic-heading button{width:100%}
+}
