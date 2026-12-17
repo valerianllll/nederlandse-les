@@ -45,6 +45,12 @@ function load(){
   const explicit=typeof location.search==='string'?new URLSearchParams(location.search).get('lang'):null;
   const route=explicit||document.body?.dataset.routeLang;if(LANGS.includes(route))lang=route;
 }
+const SEARCH_PAGES={
+ nl:['Gratis niveautest Nederlands A1–B2 (NT2)','Nederlandse woordenlijst','Nederlandse woorden oefenen'],
+ ru:['Бесплатный тест на уровень нидерландского языка A1–B2','Словарь нидерландского','Тренировка нидерландских слов'],
+ uk:['Безкоштовний тест на рівень нідерландської мови A1–B2','Нідерландський словник','Тренування нідерландських слів'],
+ en:['Free Dutch level test A1–B2 (NT2)','Dutch vocabulary dictionary','Practise Dutch words']
+};
 function localizedPath(l,about=false){return (l==='ru'?'':l+'/')+(about?'about/':'')||'./'}
 function siteURL(l){return 'https://valerianllll.github.io/nederlandse-les/'+(l==='ru'?'':l+'/')}
 function syncLocaleUrl(){
@@ -369,13 +375,16 @@ function bindQuestionNav(){
   if(typeof window.ResizeObserver==='function'){navSizeObserver=new window.ResizeObserver(update);navSizeObserver.observe(nav)}
 }
 function render(scroll){
-  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=(view==='dictionary'?tr('studyDictionary'):view==='practice'?tr('studyPractice'):tr('title')+' · A1–B2')+' | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
+  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=(view==='dictionary'?tr('studyDictionary'):view==='practice'?tr('studyPractice'):SEARCH_PAGES[lang][0])+' | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const languageGroup=document.getElementById('desktop-languages');if(languageGroup)languageGroup.setAttribute('aria-label',tr('language'));
   document.querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   const about=document.getElementById('about-link'), footerAbout=document.getElementById('footer-about');
   for(const a of [about,footerAbout]){if(a){a.textContent=tr('aboutNav');a.setAttribute('href',localizedPath(lang,true))}}
   if(about)about.hidden=view==='test'||view==='retry';
   if(footerAbout)footerAbout.hidden=view==='test'||view==='retry';
+  for(const [id,kind,index] of [['footer-dictionary','dictionary',1],['footer-practice','practice',2]]){
+    const a=document.getElementById(id);if(a){a.href=localizedPath(lang)+kind+'/';a.textContent=SEARCH_PAGES[lang][index];a.hidden=view==='test'||view==='retry'}
+  }
   try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():view==='dictionary'?dictionaryPage():view==='practice'?studyPracticePage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
