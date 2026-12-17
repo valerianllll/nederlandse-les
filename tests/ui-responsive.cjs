@@ -82,20 +82,63 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('#study-search').fill('zzzz');assert.equal(await page.locator('.vocab-entry').count(),0);
    await page.locator('#study-search').fill('');assert.equal(await page.locator('.vocab-entry').count(),1);
    await page.locator('[data-study-topic]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'custom:vaste voorzetsels');
+   assert.deepEqual(await page.locator('[data-study-mode]').evaluateAll(bs=>bs.map(b=>b.dataset.studyMode)),['flashcards','choices','typing']);
+   assert.equal(await page.locator('[data-study-mode="flashcards"]').getAttribute('aria-pressed'),'true');
+   // The default mode never opens a keyboard. Both directions reveal context before self-rating.
    await page.locator('[data-study-direction="nl-meaning"]').click();
    assert.equal(await page.locator('.practice-prompt').innerText(),'wachten op');
-   await page.locator('#study-answer').fill('ждать кого-либо');
-   await page.locator('#study-answer-form button[type=submit]').click();
+   assert.equal(await page.locator('#study-answer').count(),0);
+   await page.locator('[data-action=studyShowAnswer]').click();
+   assert((await page.locator('#study-model').innerText()).includes('ждать кого-либо'));
    assert((await page.locator('#study-model').innerText()).includes('Ik wacht op de bus.'));
-   await noOverflow('practice forward');await page.locator('[data-action=studyConfident]').click();
+   assert((await page.locator('#study-model').innerText()).includes('Vaste voorzetsels'));
+   await noOverflow('flashcards forward');await page.locator('[data-action=studyConfident]').click();
    assert.equal(await page.locator('.stat-total strong').innerText(),'1');assert.equal(await page.locator('.stat-confident strong').innerText(),'1');assert.equal(await page.locator('.stat-difficult strong').innerText(),'0');await noOverflow('practice results');
-   await page.locator('[data-action=studyRepeat]').click();assert(await page.locator('#study-answer').isVisible());
-   await page.locator('[data-action=studyBackDictionary]').first().click();assert.equal(await page.locator('.vocab-stat-learning strong').innerText(),'1');assert(await page.locator('.vocab-status.status-learning').isVisible());await page.locator('[data-action=studyPractice]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'all');
+   await page.locator('[data-action=studyRepeat]').click();assert(await page.locator('[data-action=studyShowAnswer]').isVisible());
+   await page.locator('[data-action=studyBackDictionary]').first().click();assert.equal(await page.locator('.vocab-stat-learning strong').innerText(),'1');assert(await page.locator('.vocab-status.status-learning').isVisible());
+   await page.locator('[data-action=studyPractice]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'all');
    await page.locator('[data-study-direction="meaning-nl"]').click();
    assert((await page.locator('.practice-prompt').innerText()).includes('ждать кого-либо'));
-   await page.locator('[data-action=studyReveal]').click();assert((await page.locator('#study-model').innerText()).includes('wachten op'));
+   await page.locator('[data-action=studyShowAnswer]').click();assert((await page.locator('#study-model').innerText()).includes('wachten op'));
+   await page.locator('[data-action=studyConfident]').click();
+   // Multiple choice works with one saved word and existing dictionary distractors.
+   for(const direction of ['nl-meaning','meaning-nl']){
+     await page.locator('[data-action=studyBackDictionary]').first().click();await page.locator('[data-action=studyPractice]').click();
+     await page.locator('[data-study-mode="choices"]').click();assert.equal(await page.locator('[data-study-mode="choices"]').getAttribute('aria-pressed'),'true');
+     await page.locator('[data-study-direction="'+direction+'"]').click();
+     const choiceButtons=page.locator('[data-study-choice]');
+     assert.equal(await choiceButtons.count(),4);
+     const choices=await choiceButtons.allInnerTexts();assert.equal(new Set(choices.map(t=>t.slice(2))).size,4);
+     await noOverflow('multiple choice '+direction);for(const b of await choiceButtons.all()){const rect=await b.boundingBox();assert(rect.height>=44)}
+     const correct=direction==='nl-meaning'?'ждать кого-либо':'wachten op';
+     const correctButton=choiceButtons.filter({hasText:correct});
+     assert.equal(await correctButton.count(),1);
+     if(direction==='nl-meaning'){
+       await correctButton.click();assert((await page.locator('#study-model').innerText()).includes('Правильно!'));
+       assert.equal(await page.locator('.study-choice.choice-correct').count(),1);
+       assert.equal(await page.locator('.study-choice.choice-incorrect').count(),0);
+     }else{
+       await choiceButtons.filter({hasNotText:correct}).first().click();
+       assert((await page.locator('#study-model').innerText()).includes('Неправильно'));
+       assert.equal(await page.locator('.study-choice.choice-correct').count(),1);
+       assert.equal(await page.locator('.study-choice.choice-incorrect').count(),1);
+     }
+     assert((await page.locator('#study-model').innerText()).includes('Ik wacht op de bus.'));
+     await noOverflow('choice revealed '+direction);assert.equal(await page.locator('[data-study-choice]:disabled').count(),4);
+     if(screenshots&&width===390&&direction==='meaning-nl')await page.screenshot({path:screenshots+'/practice-choice-390.png',fullPage:true});
+     await page.locator('[data-action=studyNext]').click();
+     assert.equal(await page.locator('.stat-confident strong').innerText(),direction==='nl-meaning'?'1':'0');
+     assert.equal(await page.locator('.stat-difficult strong').innerText(),direction==='nl-meaning'?'0':'1');
+   }
+   await page.locator('[data-action=studyBackDictionary]').first().click();await page.locator('[data-action=studyPractice]').click();
+   await page.locator('[data-study-mode="typing"]').click();await page.locator('[data-study-direction="nl-meaning"]').click();
+   await page.locator('#study-answer').fill('ждать кого-либо');await page.locator('#study-answer-form button[type=submit]').click();
    assert((await page.locator('#study-model').innerText()).includes('Ik wacht op de bus.'));
-   await noOverflow('practice reverse');await page.locator('[data-action=studyNext]').click();assert.equal(await page.locator('.stat-confident strong').innerText(),'0');assert.equal(await page.locator('.stat-difficult strong').innerText(),'1');await noOverflow('practice unknown results');
+   await noOverflow('typed answer');await page.locator('[data-action=studyConfident]').click();
+   await page.locator('[data-action=studyBackDictionary]').first().click();await page.locator('[data-action=studyPractice]').click();
+   await page.locator('[data-study-mode="typing"]').click();await page.locator('[data-study-direction="meaning-nl"]').click();
+   await page.locator('[data-action=studyReveal]').click();assert((await page.locator('#study-model').innerText()).includes('wachten op'));
+   await noOverflow('typed unknown');await page.locator('[data-action=studyNext]').click();assert.equal(await page.locator('.stat-confident strong').innerText(),'0');assert.equal(await page.locator('.stat-difficult strong').innerText(),'1');
    await page.locator('[data-action=studyBackDictionary]').first().click();
    await switchLang('en');await noOverflow('vocabulary english');
    await switchLang('ru');
@@ -253,3 +296,4 @@ const screenshots=process.env.TEST_SCREENSHOTS;
  if(failures.length)throw Error(failures.length+' failed viewport(s):\n'+failures.join('\n'));
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});
+

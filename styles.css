@@ -572,3 +572,34 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
  .vocab-topic-heading{align-items:flex-start}
  .vocab-topic-heading button{width:100%}
 }
+
+
+/* Vocabulary practice: mode selection, large flashcard controls and immediate choice feedback. */
+.practice-panel{grid-template-columns:minmax(0,1fr)}
+.practice-setup-title{font-size:1.04rem;line-height:1.35}
+.practice-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.practice-mode{display:grid;gap:6px;align-content:start;text-align:left;min-height:92px;padding:14px;white-space:normal;overflow-wrap:anywhere;border:1px solid var(--line);background:#fff}
+.practice-mode strong{font-size:1rem;color:var(--deep)}
+.practice-mode span{font-size:.84rem;line-height:1.4;color:var(--muted);font-weight:400}
+.practice-mode[aria-pressed="true"]{border:2px solid var(--green);padding:13px;background:#edf5ee;box-shadow:0 0 0 1px #dce8df}
+.practice-progress-label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.practice-main-action{display:grid;grid-template-columns:minmax(0,1fr)}
+.practice-main-action button{min-height:52px;width:100%;white-space:normal;overflow-wrap:anywhere}
+.study-choices{display:grid;gap:8px}
+.study-choice{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:12px;text-align:left;min-height:56px;padding:11px 14px;white-space:normal;overflow-wrap:anywhere;background:#fff;border:1px solid var(--line);font-size:1rem;line-height:1.4}
+.choice-marker{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#eef3eb;color:var(--deep);font-weight:700}
+.study-choice:not(:disabled):hover{background:#edf5ee;border-color:#76a287}
+.study-choice:disabled{opacity:1;cursor:default}
+.study-choice.choice-correct{background:#e8f4e8;border-color:#6a9c7d;color:#205d3c}
+.study-choice.choice-correct .choice-marker{background:#d4ead7;color:#205d3c}
+.study-choice.choice-incorrect{background:#fbefeb;border-color:#b97463;color:#8d3c2c}
+.study-choice.choice-incorrect .choice-marker{background:#f1d8d1;color:#8d3c2c}
+.choice-feedback{font-weight:750}
+@media(max-width:680px){
+ .practice-modes{grid-template-columns:minmax(0,1fr);gap:8px}
+ .practice-mode{min-height:62px;padding:11px 13px;gap:3px}
+ .practice-mode[aria-pressed="true"]{padding:10px 12px}
+ .practice-panel .practice-prompt{padding:16px}
+ .practice-panel .study-rating{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .practice-panel .study-rating button{padding:10px;min-height:54px}
+}

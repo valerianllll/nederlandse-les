@@ -65,6 +65,23 @@ Object.assign(WORDS,{
  studyEntries:['Opgeslagen woorden en uitdrukkingen','Сохранённые слова и выражения','Збережені слова й вирази','Saved words and expressions'],
  studySearch:['Zoeken in je woordenlijst','Поиск по словарю','Пошук у словнику','Search your vocabulary'],
  studyNoMatches:['Geen woorden gevonden.','Ничего не найдено.','Нічого не знайдено.','No matching words.'],
+ studyModes:['Kies een oefenvorm','Выберите режим тренировки','Оберіть режим тренування','Choose a practice mode'],
+ studyFlashcards:['Flitskaarten','Карточки','Картки','Flashcards'],
+ studyFlashcardsDesc:['Onthoud en controleer jezelf.','Вспоминайте и проверяйте себя.','Пригадуйте й перевіряйте себе.','Recall and check yourself.'],
+ studyChoices:['Meerkeuze','Выбор из вариантов','Вибір з варіантів','Multiple choice'],
+ studyChoicesDesc:['Kies het juiste antwoord.','Выберите правильный ответ.','Виберіть правильну відповідь.','Choose the correct answer.'],
+ studyTyping:['Antwoord typen','Ввод ответа','Введення відповіді','Type an answer'],
+ studyTypingDesc:['Schrijf het antwoord zelf.','Напишите ответ самостоятельно.','Напишіть відповідь самостійно.','Write the answer yourself.'],
+ studyShowAnswer:['Toon het antwoord','Показать ответ','Показати відповідь','Show answer'],
+ studyCardKnow:['Ken ik','Знаю','Знаю','I know it'],
+ studyCardLearning:['Nog aan het leren','Ещё учу','Ще вчу','Still learning'],
+ studyChoiceCorrect:['Goed!','Правильно!','Правильно!','Correct!'],
+ studyChoiceIncorrect:['Niet juist','Неправильно','Неправильно','Incorrect'],
+ studyChoiceUnknown:['Nog niet geleerd','Ещё учу','Ще вчу','Still learning'],
+ studyChoiceModel:['Juiste antwoord op deze kaart','Правильный вариант в этой карточке','Правильний варіант у цій картці','Correct answer for this card'],
+ studyChoiceFallback:['Er zijn te weinig verschillende opties. Gebruik deze kaart om jezelf te testen.','Недостаточно разных вариантов. Вспомните ответ как на обычной карточке.','Недостатньо різних варіантів. Пригадайте відповідь як на звичайній картці.','Not enough distinct choices. Use this card to test yourself.'],
+ studyRoundKnown:['Goed / wist ik','Знаю / правильно','Знаю / правильно','Known / correct'],
+ studyRoundLearning:['Nog leren / fouten','Ещё учу / ошибки','Ще вчу / помилки','Still learning / incorrect'],
  studyDirections:['Kies de oefenrichting','Выберите направление тренировки','Оберіть напрям тренування','Choose a practice direction'],
  studyNlMeaning:['Nederlands → betekenis','Нидерландский → перевод','Нідерландська → переклад','Dutch → meaning'],
  studyMeaningNl:['Betekenis → Nederlands','Перевод → нидерландский','Переклад → нідерландська','Meaning → Dutch'],
@@ -178,7 +195,7 @@ class LocalVocabulary{
  }
  remove(id){const i=this.entries.findIndex(e=>e.id===id);if(i<0)return null;this.entries.splice(i,1);return {saved:this.persist()}}
 }
-let vocabulary=null,studyReturn='home',studyDraft=null,studyQuery='',studyRound=null,studyPracticeTopic='all';
+let vocabulary=null,studyReturn='home',studyDraft=null,studyQuery='',studyRound=null,studyPracticeTopic='all',studyPracticeMode='flashcards';
 function setupVocabulary(){
  try{vocabulary=new LocalVocabulary(localStorage);vocabulary.load()}
  catch{vocabulary=new LocalVocabulary({getItem(){throw Error()},setItem(){throw Error()}});vocabulary.status='unavailable'}
@@ -318,8 +335,10 @@ function leaveDictionary(){
  const target=studyReturn==='result'&&state?.screen==='result'?'result':studyReturn==='demo'?'demo':'home';
  changeView(target);syncLocaleUrl();
 }
-function showStudyPractice(topic='all'){studyRound=null;studyDraft=null;studyPracticeTopic=topic==='all'||studyScopeEntries(topic).length?topic:'all';changeView('practice');syncLocaleUrl()}
+function showStudyPractice(topic='all'){studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||studyScopeEntries(topic).length?topic:'all';changeView('practice');syncLocaleUrl()}
 function changeStudyPracticeTopic(topic){if(topic!=='all'&&!studyScopeEntries(topic).length)return;studyPracticeTopic=topic;render(false);document.getElementById('study-practice-topic')?.focus()}
+const STUDY_MODES={flashcards:['studyFlashcards','studyFlashcardsDesc'],choices:['studyChoices','studyChoicesDesc'],typing:['studyTyping','studyTypingDesc']};
+function changeStudyMode(mode){if(studyRound||!Object.hasOwn(STUDY_MODES,mode))return;studyPracticeMode=mode;render(false);document.querySelector('[data-study-mode="'+mode+'"]')?.focus()}
 function backFromPractice(){studyRound=null;changeView('dictionary');syncLocaleUrl()}
 function beginStudyEdit(id=null){
  const entry=vocabulary.entries.find(e=>e.id===id),m=entry?studyMeaning(entry,lang):{language:lang,text:''};
@@ -391,12 +410,67 @@ function studyRoundIds(entries){
  const knownCount=groups.new.length||groups.learning.length?Math.max(1,Math.ceil(groups.known.length/4)):groups.known.length;
  return [...groups.new,...groups.learning,...groups.known.slice(0,knownCount)].map(e=>e.id);
 }
-function beginStudyRound(direction,topic=studyPracticeTopic){
- if(!['nl-meaning','meaning-nl'].includes(direction))return;
+// Choices use only existing translations in the prompt's exact language.
+// Exclude variants of the same word and overlapping listed senses in both directions.
+const studyBareTerm=term=>studyNormalize(term).replace(/^(de|het|een)\s+/,'');
+function studySenseSet(text){
+ return new Set(String(text??'').split(/[,;\/|\n]+/).map(x=>studyNormalize(x.replace(/\([^)]*\)/g,'')).replace(/^to\s+/,'').replace(/[.!?]+$/,'').trim()).filter(Boolean));
+}
+function studySenseOverlap(a,b){return [...a].some(x=>[...b].some(y=>x===y||(x.length>=3&&y.startsWith(x+' '))||(y.length>=3&&x.startsWith(y+' '))))}
+function studyRelatedTerm(a,b){return a===b||a.startsWith(b+' ')||b.startsWith(a+' ')}
+function studyChoiceShape(term){
+ const t=studyNormalize(term);
+ if(/^(de|het|een)\s+\S+$/.test(t))return 'noun';
+ if(/\s/.test(t))return 'phrase';
+ if(t.endsWith('en'))return 'verb';
+ return 'word';
+}
+function studyChoiceOptions(entry,direction,language,personal,base){
+ const forward=direction==='nl-meaning',answer=forward?entry.meanings[language]:entry.term;
+ if(!answer)return [];
+ const term=studyBareTerm(entry.term),sense=studySenseSet(entry.meanings[language]),allSenses=new Map();
+ // Combine known senses from all matching headwords, including saved translations.
+ for(const item of [...personal,...base]){
+  if(!item?.term||!item.meanings?.[language])continue;
+  const key=studyBareTerm(item.term),set=allSenses.get(key)||new Set();
+  for(const x of studySenseSet(item.meanings[language]))set.add(x);
+  allSenses.set(key,set);
+  if(studyRelatedTerm(key,term))for(const x of set)sense.add(x);
+ }
+ const shape=studyChoiceShape(entry.term),topic=entry.topic?studyNormalize(entry.topic):'';
+ const chosen=[{text:answer,correct:true}],usedTerms=new Set([term]),usedText=new Set([studyNormalize(answer)]),usedSenses=new Set(sense);
+ const pool=items=>studyShuffle(items).filter(c=>c&&c.meanings?.[language]&&!studyRelatedTerm(studyBareTerm(c.term),term)).sort((a,b)=>{
+  const score=c=>(studyChoiceShape(c.term)===shape?2:0)+(topic&&studyNormalize(c.topic)===topic?1:0);
+  return score(b)-score(a);
+ });
+ for(const candidate of [...pool(personal),...pool(base)]){
+  if(chosen.length>=4)break;
+  const key=studyBareTerm(candidate.term),text=forward?candidate.meanings[language]:candidate.term,norm=studyNormalize(text),senses=allSenses.get(key)||studySenseSet(candidate.meanings[language]);
+  if(!norm||usedTerms.has(key)||usedText.has(norm)||studySenseOverlap(usedSenses,senses))continue;
+  // Do not show the answer itself as a distractor, or expose another saved sense of this word.
+  usedTerms.add(key);usedText.add(norm);for(const x of senses)usedSenses.add(x);
+  chosen.push({text,correct:false});
+ }
+ return studyShuffle(chosen);
+}
+function studyCurrentCard(r){
+ if(r.card)return r.card;
+ const entry=vocabulary.entries.find(e=>e.id===r.ids[r.index]);if(!entry)return null;
+ const m=studyMeaning(entry,lang),forward=r.direction==='nl-meaning';
+ const card={entry,forward,meaningLang:m.language,question:forward?entry.term:m.text,qLang:forward?'nl':m.language,answer:forward?m.text:entry.term,aLang:forward?m.language:'nl',mode:r.mode,options:[]};
+ if(r.mode==='choices'){
+  card.options=studyChoiceOptions(entry,r.direction,m.language,vocabulary.entries,typeof smartWords==='undefined'?[]:smartWords);
+  if(card.options.length<2)card.mode='flashcards';
+ }
+ r.card=card;return card;
+}
+function beginStudyRound(direction,topic=studyPracticeTopic,mode=studyPracticeMode){
+ if(!['nl-meaning','meaning-nl'].includes(direction)||!Object.hasOwn(STUDY_MODES,mode))return;
  const entries=studyScopeEntries(topic);if(!entries.length)return;
- studyPracticeTopic=topic;
+ studyPracticeTopic=topic;studyPracticeMode=mode;
  const ids=studyRoundIds(entries);
- studyRound={direction,topic,ids,index:0,revealed:false,typed:'',unknown:false,outcomes:[],repeated:[],recorded:false};render(true);document.getElementById('study-answer')?.focus();
+ studyRound={direction,topic,mode,ids,index:0,card:null,revealed:false,typed:'',unknown:false,choiceIndex:null,automatic:null,outcomes:[],repeated:[],recorded:false};render(true);
+ if(mode==='typing')document.getElementById('study-answer')?.focus();
 }
 function recordStudyOutcome(r,outcome){
  if(r.recorded)return;
@@ -404,40 +478,61 @@ function recordStudyOutcome(r,outcome){
  r.recorded=true;
  if(result&&!result.saved)notify(tr('studyStorageWarning'));
 }
+function showStudyReveal(r){
+ r.revealed=true;render(false);document.getElementById('study-model')?.focus();
+}
+function revealFlashcard(){
+ const r=studyRound;if(!r||r.revealed||r.index>=r.ids.length||studyCurrentCard(r)?.mode!=='flashcards')return;
+ showStudyReveal(r);
+}
 function revealStudyAnswer(typed='',unknown=false){
- if(!studyRound||studyRound.revealed||studyRound.index>=studyRound.ids.length)return;
- studyRound.typed=typed;
- studyRound.unknown=unknown||!String(typed).trim();
- if(studyRound.unknown)recordStudyOutcome(studyRound,'difficult');
- studyRound.revealed=true;render(false);document.getElementById('study-model')?.focus();
+ const r=studyRound;if(!r||r.revealed||r.index>=r.ids.length)return;
+ const mode=studyCurrentCard(r)?.mode;
+ if(mode==='choices'&&!unknown)return;
+ if(mode==='flashcards'&&!unknown)return;
+ r.typed=mode==='typing'?typed:'';
+ r.unknown=unknown||(mode==='typing'&&!String(typed).trim());
+ if(r.unknown){r.automatic='difficult';recordStudyOutcome(r,'difficult')}
+ showStudyReveal(r);
+}
+function selectStudyChoice(index){
+ const r=studyRound;if(!r||r.revealed||r.index>=r.ids.length)return;
+ const card=studyCurrentCard(r);if(card?.mode!=='choices'||!Number.isInteger(index)||!card.options[index])return;
+ r.choiceIndex=index;r.automatic=card.options[index].correct?'confident':'difficult';
+ recordStudyOutcome(r,r.automatic);showStudyReveal(r);
 }
 function nextStudyCard(outcome){
  const r=studyRound;
  if(!r||!r.revealed||r.index>=r.ids.length)return;
- if(r.unknown)outcome='difficult';
+ if(r.automatic)outcome=r.automatic;
  if(!['confident','difficult'].includes(outcome))return;
  recordStudyOutcome(r,outcome);
- // Schedule one spaced retry when there is another card between it and the missed card.
- // Otherwise the persisted learning status prioritises it next round.
+ // One spaced retry, then carry the learning priority into later rounds.
  const id=r.ids[r.index];
  if(outcome==='difficult'&&!r.repeated.includes(id)&&r.index+1<r.ids.length){
   r.repeated.push(id);r.ids.splice(Math.min(r.ids.length,r.index+4),0,id);
  }
- r.outcomes.push(outcome);r.index++;r.revealed=false;r.typed='';r.unknown=false;r.recorded=false;
- render(true);document.getElementById('study-answer')?.focus();
+ r.outcomes.push(outcome);r.index++;r.card=null;r.revealed=false;r.typed='';r.unknown=false;r.choiceIndex=null;r.automatic=null;r.recorded=false;
+ render(true);if(r.mode==='typing')document.getElementById('study-answer')?.focus();
 }
 function repeatStudyRound(){
  const r=studyRound;
- if(r?.direction&&studyScopeEntries(r.topic).length)beginStudyRound(r.direction,r.topic);else showStudyPractice(r?.topic||'all');
+ if(r?.direction&&studyScopeEntries(r.topic).length)beginStudyRound(r.direction,r.topic,r.mode);else showStudyPractice(r?.topic||'all');
 }
 function studyRoundSummary(r){
  const confident=r.outcomes.filter(x=>x==='confident').length;
  const difficult=r.outcomes.filter(x=>x==='difficult').length;
- return '<h2>'+esc(tr('studyDone'))+'</h2><div class="study-round-stats">'+[[r.repeated.length?'studyRoundAttempts':'studyRoundTotal',r.ids.length,'total'],['studyRoundConfident',confident,'confident'],['studyRoundDifficult',difficult,'difficult']].map(([label,n,kind])=>'<div class="study-round-stat stat-'+kind+'"><strong>'+n+'</strong><span>'+esc(tr(label))+'</span></div>').join('')+'</div><div class="actions study-round-actions">'+button(tr('studyAgain'),'studyRepeat','primary')+button(tr('studyBackDictionary'),'studyBackDictionary')+'</div>';
+ return '<h2>'+esc(tr('studyDone'))+'</h2><div class="study-round-stats">'+[[r.repeated.length?'studyRoundAttempts':'studyRoundTotal',r.outcomes.length,'total'],['studyRoundKnown',confident,'confident'],['studyRoundLearning',difficult,'difficult']].map(([label,n,kind])=>'<div class="study-round-stat stat-'+kind+'"><strong>'+n+'</strong><span>'+esc(tr(label))+'</span></div>').join('')+'</div><div class="actions study-round-actions">'+button(tr('studyAgain'),'studyRepeat','primary')+button(tr('studyBackDictionary'),'studyBackDictionary')+'</div>';
+}
+function studyChoiceMarkup(card,r){
+ return '<div class="study-choices" role="group" aria-label="'+esc(tr('studyChoices'))+'">'+card.options.map((o,i)=>{
+  const result=r.revealed?(o.correct?' choice-correct':i===r.choiceIndex?' choice-incorrect':''):'';
+  return '<button type="button" class="study-choice'+result+'" data-study-choice="'+i+'" lang="'+esc(card.aLang)+'" '+(r.revealed?'disabled':'')+'><span class="choice-marker" aria-hidden="true">'+(r.revealed&&o.correct?'✓':r.revealed&&i===r.choiceIndex?'×':String.fromCharCode(65+i))+'</span><span>'+esc(o.text)+'</span></button>';
+ }).join('')+'</div>';
 }
 function studyPracticePage(){
  const back='<nav class="study-top-actions">'+button('← '+tr('studyBackDictionary'),'studyBackDictionary','ghost')+'</nav>';
- let body='<section class="panel stack"><h1>'+esc(tr('studyPractice'))+'</h1>';
+ let body='<section class="panel stack practice-panel"><h1>'+esc(tr('studyPractice'))+'</h1>';
  const n=vocabulary.entries.length;
  if(!n)return '<div class="stack study-shell">'+back+body+'<h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+button(tr('studyBackDictionary'),'studyBackDictionary','primary')+'</section></div>';
  if(!studyRound){
@@ -445,18 +540,25 @@ function studyPracticePage(){
   if(studyPracticeTopic!=='all'&&!groups.some(g=>g.key===studyPracticeTopic))studyPracticeTopic='all';
   const options=[{key:'all',label:tr('studyAllTopics'),entries:vocabulary.entries},...groups];
   const scoped=studyScopeEntries().length;
-  return '<div class="stack study-shell">'+back+body+'<label class="vocab-field">'+esc(tr('studyPracticeScope'))+'<select id="study-practice-topic">'+options.map(g=>'<option value="'+esc(g.key)+'" '+(g.key===studyPracticeTopic?'selected':'')+'>'+esc(g.label)+' ('+g.entries.length+')</option>').join('')+'</select></label><p class="hint">'+esc(tr('studySmartHint'))+'</p><p>'+esc(tr('studyDirections'))+'</p>'+(scoped===1?'<p class="hint">'+esc(tr('studyOne'))+'</p>':'')+'<div class="practice-directions"><button class="primary" type="button" data-study-direction="nl-meaning">'+esc(tr('studyNlMeaning'))+'</button><button type="button" data-study-direction="meaning-nl">'+esc(tr('studyMeaningNl'))+'</button></div></section></div>';
+  return '<div class="stack study-shell">'+back+body+'<label class="vocab-field">'+esc(tr('studyPracticeScope'))+'<select id="study-practice-topic">'+options.map(g=>'<option value="'+esc(g.key)+'" '+(g.key===studyPracticeTopic?'selected':'')+'>'+esc(g.label)+' ('+g.entries.length+')</option>').join('')+'</select></label><p class="hint">'+esc(tr('studySmartHint'))+'</p><h2 class="practice-setup-title">'+esc(tr('studyModes'))+'</h2><div class="practice-modes" role="group" aria-label="'+esc(tr('studyModes'))+'">'+Object.entries(STUDY_MODES).map(([mode,[title,desc]])=>'<button type="button" data-study-mode="'+mode+'" class="practice-mode" aria-pressed="'+(mode===studyPracticeMode)+'"><strong>'+esc(tr(title))+'</strong><span>'+esc(tr(desc))+'</span></button>').join('')+'</div><h2 class="practice-setup-title">'+esc(tr('studyDirections'))+'</h2>'+(scoped===1?'<p class="hint">'+esc(tr('studyOne'))+'</p>':'')+'<div class="practice-directions"><button class="primary" type="button" data-study-direction="nl-meaning">'+esc(tr('studyNlMeaning'))+'</button><button type="button" data-study-direction="meaning-nl">'+esc(tr('studyMeaningNl'))+'</button></div></section></div>';
  }
  const r=studyRound;
  if(r.index>=r.ids.length)return '<div class="stack study-shell">'+back+body+studyRoundSummary(r)+'</section></div>';
- const entry=vocabulary.entries.find(e=>e.id===r.ids[r.index]);if(!entry){studyRound=null;return studyPracticePage()}
- const m=studyMeaning(entry,lang),forward=r.direction==='nl-meaning',question=forward?entry.term:m.text,qLang=forward?'nl':m.language,answer=forward?m.text:entry.term,aLang=forward?m.language:'nl';
- body+='<div class="practice-progress"><span>'+esc(tr('studyCard'))+' '+(r.index+1)+'/'+r.ids.length+'</span>'+bar(r.index+1,r.ids.length,tr('studyPractice'))+'</div>'+(r.ids.indexOf(r.ids[r.index])!==r.index?'<span class="tag">'+esc(tr('studyReviewCard'))+'</span>':'')+'<p class="hint">'+esc(tr(forward?'studyRecallMeaning':'studyRecallNL'))+'</p><div class="practice-prompt" lang="'+esc(qLang)+'">'+esc(question)+'</div>';
- if(m.language!==lang)body+='<span class="tag">'+esc(StudyLanguages[m.language])+'</span>';
+ const card=studyCurrentCard(r);if(!card){studyRound=null;return studyPracticePage()}
+ const {entry,forward,question,qLang,answer,aLang,meaningLang,mode}=card;
+ body+='<div class="practice-progress"><div class="practice-progress-label"><span>'+esc(tr(STUDY_MODES[r.mode][0]))+'</span><span>'+esc(tr('studyCard'))+' '+(r.index+1)+'/'+r.ids.length+'</span></div>'+bar(r.index+1,r.ids.length,tr('studyPractice'))+'</div>'+(r.ids.indexOf(r.ids[r.index])!==r.index?'<span class="tag">'+esc(tr('studyReviewCard'))+'</span>':'')+'<p class="hint">'+esc(tr(forward?'studyRecallMeaning':'studyRecallNL'))+'</p><div class="practice-prompt" lang="'+esc(qLang)+'">'+esc(question)+'</div>';
+ if(meaningLang!==lang)body+='<span class="tag">'+esc(StudyLanguages[meaningLang])+'</span>';
+ if(r.mode==='choices'&&mode==='flashcards')body+='<p class="hint">'+esc(tr('studyChoiceFallback'))+'</p>';
+ if(mode==='choices')body+=studyChoiceMarkup(card,r);
  if(!r.revealed){
-  body+='<form id="study-answer-form" class="stack"><label class="vocab-field">'+esc(tr('studyAnswer'))+'<input id="study-answer" name="answer" lang="'+esc(aLang)+'" autocomplete="off" value="'+esc(r.typed)+'"></label><div class="actions"><button type="submit" class="primary">'+esc(tr('studyCheck'))+'</button>'+button(tr('studyReveal'),'studyReveal')+'</div></form>';
+  if(mode==='flashcards')body+='<div class="practice-main-action">'+button(tr('studyShowAnswer'),'studyShowAnswer','primary')+'</div>';
+  else if(mode==='choices')body+='<div class="practice-main-action">'+button(tr('studyReveal'),'studyReveal','ghost')+'</div>';
+  else body+='<form id="study-answer-form" class="stack"><label class="vocab-field">'+esc(tr('studyAnswer'))+'<input id="study-answer" name="answer" lang="'+esc(aLang)+'" autocomplete="off" value="'+esc(r.typed)+'"></label><div class="actions"><button type="submit" class="primary">'+esc(tr('studyCheck'))+'</button>'+button(tr('studyReveal'),'studyReveal')+'</div></form>';
  }else{
-  body+='<div class="practice-reveal" id="study-model" tabindex="-1">'+(r.typed?'<small>'+esc(tr('studyAnswer'))+'</small><p>'+esc(r.typed)+'</p>':'')+'<small>'+esc(tr('studyModel'))+'</small><h2 lang="'+esc(aLang)+'">'+esc(answer)+'</h2>'+(aLang!==lang&&forward?'<span class="tag">'+esc(StudyLanguages[aLang])+'</span>':'')+studyExampleMarkup(entry)+studyContextMarkup(entry,false)+(r.unknown?'':'<p class="hint">'+esc(tr('studySelfCheck'))+'</p>')+'</div>'+(r.unknown?button(tr(r.index+1===r.ids.length?'studyFinish':'next'),'studyNext','primary'):'<p class="study-rate-label">'+esc(tr('studyRateAnswer'))+'</p><div class="study-rating">'+button(tr('studyConfident'),'studyConfident','primary')+button(tr('studyDifficult'),'studyDifficult','secondary')+'</div>');
+  const feedback=mode==='choices'?'<p class="choice-feedback '+(r.automatic==='confident'?'correct':'incorrect')+'" role="status">'+esc(tr(r.unknown?'studyChoiceUnknown':r.automatic==='confident'?'studyChoiceCorrect':'studyChoiceIncorrect'))+'</p>':'';
+  body+='<div class="practice-reveal" id="study-model" tabindex="-1">'+feedback+(r.typed?'<small>'+esc(tr('studyAnswer'))+'</small><p>'+esc(r.typed)+'</p>':'')+'<small>'+esc(tr(mode==='choices'?'studyChoiceModel':'studyModel'))+'</small><h2 lang="'+esc(aLang)+'">'+esc(answer)+'</h2>'+studyExampleMarkup(entry)+studyContextMarkup(entry,false)+(mode==='typing'&&!r.unknown?'<p class="hint">'+esc(tr('studySelfCheck'))+'</p>':'')+'</div>';
+  if(r.automatic)body+='<div class="practice-main-action">'+button(tr(r.index+1===r.ids.length?'studyFinish':'next'),'studyNext','primary')+'</div>';
+  else body+='<div class="study-rating">'+button(tr('studyCardKnow'),'studyConfident','primary')+button(tr('studyCardLearning'),'studyDifficult','secondary')+'</div>';
  }
  return '<div class="stack study-shell">'+back+body+'</section></div>';
 }
@@ -483,3 +585,4 @@ function smartLookup(form){
  for(const c of matches){const b=document.createElement('button');b.type='button';b.textContent=c.term+' — '+(c.meanings[form.elements.namedItem('meaningLang').value]||'');b.onclick=()=>choose(c);box.append(b);}
 }
 document.addEventListener('input',e=>{if(e.target.id==='study-term'&&studyDraft&&!studyDraft.id)smartLookup(e.target.form);});
+
