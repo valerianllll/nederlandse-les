@@ -1,12 +1,13 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const storage=new Map();
+const vocabularyPacks=fs.readdirSync(require('node:path').join(__dirname,'..')).filter(p=>/^vocabulary-a1-b1-\d+\.js$/.test(p)).sort();
 function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected request')},analytics=false){
  const elements={};const el=id=>elements[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},classes:new Set(),classList:{toggle(name,on){const x=elements[id].classes;if(on)x.add(name);else x.delete(name)}},addEventListener(){},setAttribute(){},focus(){}};
  const doc={hidden:false,getElementById:el,documentElement:{dataset:{}},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','demo.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','study-lexicon.js',...vocabularyPacks,'demo.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
@@ -167,8 +168,14 @@ assert(learner.el('app').innerHTML.includes('wachten op'));
 assert(studyStorage.has('nederlandse-les-vocabulary-v1'));
 lr('beginStudyEdit(vocabulary.entries[0].id);studyDraft.meaning="ждать кого-либо";submitStudyDraft()');
 assert.equal(lr('vocabulary.entries[0].meanings.ru'),'ждать кого-либо');
-lr('showStudyPractice();beginStudyRound("nl-meaning");revealStudyAnswer("ждать");nextStudyCard()');
+lr('showStudyPractice();beginStudyRound("nl-meaning");revealStudyAnswer("ждать");nextStudyCard("confident")');
 assert(learner.el('app').innerHTML.includes('Тренировка завершена'));
+assert.equal(lr('studyRound.outcomes.join()'),'confident');
+assert(learner.el('app').innerHTML.includes('Карточек всего'));
+assert(learner.el('app').innerHTML.includes('Сложно / не знаю'));
+lr('repeatStudyRound()');assert.equal(lr('studyRound.index'),0);assert.equal(lr('studyRound.outcomes.length'),0);
+lr('revealStudyAnswer("",true)');assert(learner.el('app').innerHTML.includes('Ik wacht op de bus.'));
+lr('nextStudyCard("confident")');assert.equal(lr('studyRound.outcomes.join()'),'difficult');
 lr('showStudyPractice();beginStudyRound("meaning-nl");revealStudyAnswer("<script>bad</script>")');
 assert(learner.el('app').innerHTML.includes('&lt;script&gt;bad&lt;/script&gt;'));
 assert(!learner.el('app').innerHTML.includes('<script>bad</script>'));
@@ -178,7 +185,9 @@ assert(learner.el('app').innerHTML.includes('Что делать дальше'))
 assert(learner.el('app').innerHTML.includes('Пока недостаточно ответов'));
 assert(learner.el('app').innerHTML.includes('data-study-card="0-0-6-1"'));
 const testStateBeforeCard=lr('JSON.stringify(state)');
-lr('saveStudyCard("0-0-6-1");saveStudyCard("0-0-6-1")');
+lr('saveStudyCard("0-0-6-1")');
+assert(learner.el('toast').innerHTML.includes('Сохранено'));assert(learner.el('toast').innerHTML.includes('Перейти к словарю'));
+lr('saveStudyCard("0-0-6-1")');assert(learner.el('toast').innerHTML.includes('Уже в словаре'));
 assert.equal(lr('vocabulary.entries.length'),2);
 assert.equal(lr('vocabulary.entries[0].term'),'de huisarts');
 assert.equal(lr('vocabulary.entries[0].source.kind'),'test');
@@ -193,10 +202,22 @@ assert.equal(lr('vocabulary.entries.length'),2);
 lr('showDictionary();removeStudyEntry(vocabulary.entries[0].id)');
 assert.equal(lr('vocabulary.entries.length'),1);
 lr('showDemo();saveStudyCard("demo-1")');
-assert.equal(lr('vocabulary.entries.length'),2);
+assert.equal(lr('vocabulary.entries.length'),1);assert(learner.el('toast').innerHTML.includes(lr('tr("studyAlreadySaved")')));
+lr('saveStudyCard("demo-0")');assert.equal(lr('vocabulary.entries.length'),2);
 assert.equal(lr('vocabulary.entries[0].source.kind'),'demo');
 lr('let denied=new LocalVocabulary({getItem(){throw Error("denied")},setItem(){throw Error("denied")}});denied.load();let unsaved=denied.add({...STUDY_CARDS[0][0],topic:"",source:{kind:"manual"}})');
 assert.equal(lr('denied.status'),'unavailable');assert.equal(lr('unsaved.saved'),false);
 const corruptedWords=makeContext(new Map([['nederlandse-les-vocabulary-v1','{broken']]));
 assert.equal(corruptedWords.run('vocabulary.status'),'corrupt');assert.equal(corruptedWords.run('vocabulary.entries.length'),0);
 console.log('PASS: 80 four-language cards mapped to 240 items, manual add/edit/delete, duplicate protection, local persistence across retest/reload, two practice directions, partial results and safe rendering.');
+
+// The split lexicon and packs retain all 777 previously prepared learning cards.
+assert(lr('smartWords.length')>=777);
+const practiceDetails=makeContext(new Map());let pr=practiceDetails.run;
+pr('vocabulary.add({term:"de deur",meanings:{ru:"дверь"},example:"",topic:"",source:{kind:"manual"}});showStudyPractice();beginStudyRound("meaning-nl");revealStudyAnswer("de deur")');
+assert(pr('studyPracticePage().includes("de deur")'));assert(!pr('studyPracticePage().includes("vocab-example")'));
+pr('nextStudyCard("difficult")');assert.equal(pr('studyRound.outcomes.join()'),'difficult');
+pr('vocabulary.add({term:"huisarts",meanings:{ru:"доктор"},example:"",topic:"",source:{kind:"manual"}})');
+assert(pr('studyReportSaved(studyFromTest({level:0,variant:0,attempt:1},6))'));
+for(const lang of ['nl','ru','uk','en']){pr('setLanguage('+JSON.stringify(lang)+')');assert(pr('studyPracticePage().includes(esc(tr("studyRoundConfident")))'))}
+console.log('PASS: report duplicate by term, actionable toast, confident/difficult outcomes, no-example answer, replay, and 777 lookup cards.');
