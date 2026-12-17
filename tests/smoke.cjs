@@ -168,15 +168,15 @@ assert(learner.el('app').innerHTML.includes('wachten op'));
 assert(studyStorage.has('nederlandse-les-vocabulary-v1'));
 lr('beginStudyEdit(vocabulary.entries[0].id);studyDraft.meaning="ждать кого-либо";submitStudyDraft()');
 assert.equal(lr('vocabulary.entries[0].meanings.ru'),'ждать кого-либо');
-lr('showStudyPractice();beginStudyRound("nl-meaning");revealStudyAnswer("ждать");nextStudyCard("confident")');
+lr('showStudyPractice();beginStudyRound("nl-meaning",studyPracticeTopic,"typing");revealStudyAnswer("ждать");nextStudyCard("confident")');
 assert(learner.el('app').innerHTML.includes('Тренировка завершена'));
 assert.equal(lr('studyRound.outcomes.join()'),'confident');
 assert(learner.el('app').innerHTML.includes('Карточек всего'));
-assert(learner.el('app').innerHTML.includes('Сложно / не знаю'));
+assert(learner.el('app').innerHTML.includes('Ещё учу / ошибки'));
 lr('repeatStudyRound()');assert.equal(lr('studyRound.index'),0);assert.equal(lr('studyRound.outcomes.length'),0);
 lr('revealStudyAnswer("",true)');assert(learner.el('app').innerHTML.includes('Ik wacht op de bus.'));
 lr('nextStudyCard("confident")');assert.equal(lr('studyRound.outcomes.join()'),'difficult');
-lr('showStudyPractice();beginStudyRound("meaning-nl");revealStudyAnswer("<script>bad</script>")');
+lr('showStudyPractice();beginStudyRound("meaning-nl",studyPracticeTopic,"typing");revealStudyAnswer("<script>bad</script>")');
 assert(learner.el('app').innerHTML.includes('&lt;script&gt;bad&lt;/script&gt;'));
 assert(!learner.el('app').innerHTML.includes('<script>bad</script>'));
 lr('backFromPractice();leaveDictionary();start();choose(6,4);finishTest("stopped")');
@@ -214,12 +214,12 @@ console.log('PASS: 80 four-language cards mapped to 240 items, manual add/edit/d
 // The split lexicon and packs retain all 777 previously prepared learning cards.
 assert(lr('smartWords.length')>=777);
 const practiceDetails=makeContext(new Map());let pr=practiceDetails.run;
-pr('vocabulary.add({term:"de deur",meanings:{ru:"дверь"},example:"",topic:"",source:{kind:"manual"}});showStudyPractice();beginStudyRound("meaning-nl");revealStudyAnswer("de deur")');
+pr('vocabulary.add({term:"de deur",meanings:{ru:"дверь"},example:"",topic:"",source:{kind:"manual"}});showStudyPractice();beginStudyRound("meaning-nl",studyPracticeTopic,"typing");revealStudyAnswer("de deur")');
 assert(pr('studyPracticePage().includes("de deur")'));assert(!pr('studyPracticePage().includes("vocab-example")'));
 pr('nextStudyCard("difficult")');assert.equal(pr('studyRound.outcomes.join()'),'difficult');
 pr('vocabulary.add({term:"huisarts",meanings:{ru:"доктор"},example:"",topic:"",source:{kind:"manual"}})');
 assert(pr('studyReportSaved(studyFromTest({level:0,variant:0,attempt:1},6))'));
-for(const lang of ['nl','ru','uk','en']){pr('setLanguage('+JSON.stringify(lang)+')');assert(pr('studyPracticePage().includes(esc(tr("studyRoundConfident")))'))}
+for(const lang of ['nl','ru','uk','en']){pr('setLanguage('+JSON.stringify(lang)+')');assert(pr('studyPracticePage().includes(esc(tr("studyRoundKnown")))'))}
 console.log('PASS: report duplicate by term, actionable toast, confident/difficult outcomes, no-example answer, replay, and 777 lookup cards.');
 
 const oldEntry={id:'legacy',term:'de sleutel',meanings:{ru:'ключ',en:'key',uk:'ключ',nl:'voorwerp om een slot te openen'},example:'Ik zoek mijn sleutel.',topic:'Wonen',family:null,source:{kind:'manual'}};
@@ -232,7 +232,7 @@ pl('vocabulary.record("legacy","confident")');assert.equal(pl('vocabulary.entrie
 pl('vocabulary.record("legacy","confident");vocabulary.record("legacy","confident")');assert.equal(pl('vocabulary.entries[0].progress.status'),'known');
 progressLearner=makeContext(legacyStore);pl=progressLearner.run;
 assert.equal(pl('vocabulary.entries[0].progress.status'),'known');assert.equal(pl('vocabulary.entries[0].progress.streak'),3);
-pl('showStudyPractice("custom:wonen");beginStudyRound("meaning-nl");revealStudyAnswer("",true)');
+pl('showStudyPractice("custom:wonen");beginStudyRound("meaning-nl",studyPracticeTopic,"typing");revealStudyAnswer("",true)');
 assert.equal(pl('vocabulary.entries[0].progress.status'),'learning');assert.equal(pl('vocabulary.entries[0].progress.streak'),0);
 pl('nextStudyCard("confident")');assert.equal(pl('studyRound.outcomes.join()'),'difficult');assert.equal(pl('studyRound.ids.length'),1);
 pl('repeatStudyRound()');assert.equal(pl('studyRound.topic'),'custom:wonen');assert.equal(pl('studyRound.ids[0]'),'legacy');
@@ -252,7 +252,7 @@ assert.equal(sl('studyCounts().total'),8);assert.equal(sl('studyCounts().new'),2
 assert.equal(sl('studyTopicGroups().length'),2);
 assert.equal(sl('studyRoundIds(vocabulary.entries).map(id=>vocabulary.entries.find(e=>e.id===id).progress.status).join()'),'new,new,learning,learning,known');
 assert.equal(sl('studyRoundIds(vocabulary.entries.filter(e=>e.progress.status==="known")).length'),4);
-sl('showStudyPractice("custom:a");beginStudyRound("nl-meaning");let difficultId=studyRound.ids[0];revealStudyAnswer("",true);nextStudyCard("difficult")');
+sl('showStudyPractice("custom:a");beginStudyRound("nl-meaning",studyPracticeTopic,"typing");let difficultId=studyRound.ids[0];revealStudyAnswer("",true);nextStudyCard("difficult")');
 assert.equal(sl('studyRound.ids.length'),6);assert.equal(sl('studyRound.ids.filter(id=>id===difficultId).length'),2);
 assert(sl('studyRound.ids.every(id=>studyTopicKey(vocabulary.entries.find(e=>e.id===id))==="custom:a")'));
 sl('while(studyRound.index<studyRound.ids.length){revealStudyAnswer("x");nextStudyCard(studyRound.ids[studyRound.index]===difficultId?"difficult":"confident")}');
@@ -264,3 +264,43 @@ sl('vocabulary.add({term:"=2+2",meanings:{ru:"да, нет",en:"yes, no"},exampl
 assert.equal(sl('studyTopicGroups().some(g=>g.key==="none")'),true);
 const csv=sl('studyCSV()');assert.equal(csv.charCodeAt(0),0xFEFF);assert(csv.includes('"\'=2+2"'));assert(csv.includes('"да, нет"'));assert(csv.includes('""voorbeeld""'));assert(csv.includes('(RU)'));assert(csv.includes('Без темы'));
 console.log('PASS: legacy vocabulary migration, status persistence, three confident answers, difficult reset, topic scope, smart priority, one spaced retry, CSV escaping and multilingual fields.');
+
+
+// Three modes, shared progress, exact-language choices, and stable choices on locale changes.
+const modes=makeContext(new Map()),mr=modes.run;
+mr('vocabulary.add({term:"de sleutel",meanings:{ru:"ключ",en:"key"},example:"Ik zoek mijn sleutel.",topic:"Wonen",source:{kind:"manual"}});showStudyPractice()');
+assert.equal(mr('studyPracticeMode'),'flashcards');
+assert(mr('studyPracticePage().indexOf("data-study-mode="+String.fromCharCode(34)+"flashcards")<studyPracticePage().indexOf("data-study-mode="+String.fromCharCode(34)+"choices")'));
+assert(mr('studyPracticePage().indexOf("data-study-mode="+String.fromCharCode(34)+"choices")<studyPracticePage().indexOf("data-study-mode="+String.fromCharCode(34)+"typing")'));
+for(const direction of ['nl-meaning','meaning-nl']){
+ mr('showStudyPractice();beginStudyRound('+JSON.stringify(direction)+')');
+ assert(!mr('studyPracticePage().includes("id="+String.fromCharCode(34)+"study-answer"+String.fromCharCode(34))'));
+ assert(mr('studyPracticePage().includes("Показать ответ")'));
+ mr('revealFlashcard()');assert(mr('studyPracticePage().includes("Ik zoek mijn sleutel.")'));assert(mr('studyPracticePage().includes("Wonen")'));
+ assert(mr('studyPracticePage().includes("Ещё учу")'));mr('nextStudyCard("confident")');
+ assert.equal(mr('studyRound.outcomes.join()'),'confident');
+}
+assert.equal(mr('vocabulary.entries[0].progress.streak'),2);
+for(const direction of ['nl-meaning','meaning-nl']){
+ mr('showStudyPractice();changeStudyMode("choices");beginStudyRound('+JSON.stringify(direction)+')');
+ assert.equal(mr('studyRound.card.options.length'),4);
+ assert.equal(mr('new Set(studyRound.card.options.map(o=>studyNormalize(o.text))).size'),4);
+ assert.equal(mr('studyRound.card.options.filter(o=>o.correct).length'),1);
+ const choices=mr('JSON.stringify(studyRound.card.options)');
+ mr('setLanguage("en")');assert.equal(mr('JSON.stringify(studyRound.card.options)'),choices);
+ mr('setLanguage("ru");selectStudyChoice(studyRound.card.options.findIndex(o=>o.correct))');
+ assert(mr('studyPracticePage().includes("Правильно!")'));assert(mr('studyPracticePage().includes("Ik zoek mijn sleutel.")'));
+ mr('selectStudyChoice(studyRound.card.options.findIndex(o=>!o.correct));nextStudyCard("difficult")');
+ assert.equal(mr('studyRound.outcomes.join()'),'confident');assert.equal(mr('vocabulary.entries[0].progress.status'),direction==='nl-meaning'?'known':'learning');
+ mr('repeatStudyRound()');assert.equal(mr('studyRound.mode'),'choices');
+ mr('selectStudyChoice(studyRound.card.options.findIndex(o=>!o.correct))');
+ assert(mr('studyPracticePage().includes("Неправильно")'));assert.equal(mr('vocabulary.entries[0].progress.status'),'learning');
+ mr('nextStudyCard("confident")');assert.equal(mr('studyRound.outcomes.join()'),'difficult');
+}
+mr('repeatStudyRound();revealStudyAnswer("",true);nextStudyCard("confident")');assert.equal(mr('studyRound.outcomes.join()'),'difficult');
+mr('let target={term:"de sleutel",meanings:{ru:"ключ"}}, pool=[{term:"sleutel",meanings:{ru:"ключик"}},{term:"de deur",meanings:{ru:"дверь"}},{term:"de pen",meanings:{ru:"ручка"}},{term:"het slot",meanings:{ru:"замок"}},{term:"de code",meanings:{ru:"ключ, код"}},{term:"the dog",meanings:{en:"dog"}}];let choices=studyChoiceOptions(target,"meaning-nl","ru",pool,[])');
+assert.equal(mr('choices.length'),4);assert(mr('choices.every(o=>!["sleutel","de code","the dog"].includes(o.text))'));
+assert.equal(mr('studyChoiceOptions(target,"nl-meaning","ru",[],[]).length'),1);
+mr('showStudyPractice();changeStudyMode("typing");beginStudyRound("nl-meaning");revealStudyAnswer("ключ")');assert(mr('studyPracticePage().includes("Ik zoek mijn sleutel.")'));mr('nextStudyCard("confident")');
+assert.equal(mr('studyRound.outcomes.join()'),'confident');
+console.log('PASS: default flashcards, two directions across three modes, four unique choices with one saved word, duplicate/sense and language exclusions, automatic grading, stable locale changes, no-answer and replay, progress persistence.');
