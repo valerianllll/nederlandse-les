@@ -57,7 +57,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    }
    // Empty vocabulary, manual entry with editing/search, and both recall directions.
    await page.locator('.hero-links [data-action=studyDictionary]').click();
-   assert(await page.locator('.study-empty').isVisible());await noOverflow('empty vocabulary');
+   assert(await page.locator('.study-empty').isVisible());assert.equal(await page.locator('.vocab-stat-total strong').innerText(),'0');assert(await page.locator('[data-action=studyExport]').isDisabled());await noOverflow('empty vocabulary');
    await page.locator('[data-action=studyPractice]').click();assert(await page.locator('.study-shell h2').isVisible());
    await page.locator('[data-action=studyBackDictionary]').first().click();
    await page.locator('[data-action=studyManual]').click();
@@ -66,7 +66,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('input[name=example]').fill('Ik wacht op de bus.');
    await page.locator('input[name=topic]').fill('Vaste voorzetsels');
    await page.locator('#study-form button[type=submit]').click();
-   assert.equal(await page.locator('.vocab-entry').count(),1);await noOverflow('vocabulary add');
+   assert.equal(await page.locator('.vocab-entry').count(),1);assert.equal(await page.locator('.vocab-stat-new strong').innerText(),'1');assert(await page.locator('.vocab-status.status-new').isVisible());assert((await page.locator('.vocab-topic-heading').innerText()).includes('Vaste voorzetsels'));await noOverflow('vocabulary add');
+   const csvPromise=page.waitForEvent('download');await page.locator('[data-action=studyExport]').click();const csvDownload=await csvPromise;
+   assert(csvDownload.suggestedFilename().endsWith('.csv'));const csvPath=await csvDownload.path();const csv=require('node:fs').readFileSync(csvPath,'utf8');assert(csv.includes('wachten op'));assert(csv.includes('ждать'));assert(csv.includes('Ik wacht op de bus.'));assert(csv.includes('Новое'));
    if(width<=540){
      const buttons=await page.locator('.study-dictionary-head .actions button').all();
      const rects=await Promise.all(buttons.map(b=>b.boundingBox()));
@@ -79,7 +81,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    assert((await page.locator('.vocab-meaning').innerText()).includes('ждать кого-либо'));
    await page.locator('#study-search').fill('zzzz');assert.equal(await page.locator('.vocab-entry').count(),0);
    await page.locator('#study-search').fill('');assert.equal(await page.locator('.vocab-entry').count(),1);
-   await page.locator('[data-action=studyPractice]').click();
+   await page.locator('[data-study-topic]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'custom:vaste voorzetsels');
    await page.locator('[data-study-direction="nl-meaning"]').click();
    assert.equal(await page.locator('.practice-prompt').innerText(),'wachten op');
    await page.locator('#study-answer').fill('ждать кого-либо');
@@ -88,7 +90,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await noOverflow('practice forward');await page.locator('[data-action=studyConfident]').click();
    assert.equal(await page.locator('.stat-total strong').innerText(),'1');assert.equal(await page.locator('.stat-confident strong').innerText(),'1');assert.equal(await page.locator('.stat-difficult strong').innerText(),'0');await noOverflow('practice results');
    await page.locator('[data-action=studyRepeat]').click();assert(await page.locator('#study-answer').isVisible());
-   await page.locator('[data-action=studyBackDictionary]').first().click();await page.locator('[data-action=studyPractice]').click();
+   await page.locator('[data-action=studyBackDictionary]').first().click();assert.equal(await page.locator('.vocab-stat-learning strong').innerText(),'1');assert(await page.locator('.vocab-status.status-learning').isVisible());await page.locator('[data-action=studyPractice]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'all');
    await page.locator('[data-study-direction="meaning-nl"]').click();
    assert((await page.locator('.practice-prompt').innerText()).includes('ждать кого-либо'));
    await page.locator('[data-action=studyReveal]').click();assert((await page.locator('#study-model').innerText()).includes('wachten op'));

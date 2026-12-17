@@ -221,3 +221,46 @@ pr('vocabulary.add({term:"huisarts",meanings:{ru:"доктор"},example:"",topi
 assert(pr('studyReportSaved(studyFromTest({level:0,variant:0,attempt:1},6))'));
 for(const lang of ['nl','ru','uk','en']){pr('setLanguage('+JSON.stringify(lang)+')');assert(pr('studyPracticePage().includes(esc(tr("studyRoundConfident")))'))}
 console.log('PASS: report duplicate by term, actionable toast, confident/difficult outcomes, no-example answer, replay, and 777 lookup cards.');
+
+const oldEntry={id:'legacy',term:'de sleutel',meanings:{ru:'ключ',en:'key',uk:'ключ',nl:'voorwerp om een slot te openen'},example:'Ik zoek mijn sleutel.',topic:'Wonen',family:null,source:{kind:'manual'}};
+const legacyStore=new Map([['nederlandse-les-vocabulary-v1',JSON.stringify({version:1,entries:[oldEntry]})]]);
+let progressLearner=makeContext(legacyStore),pl=progressLearner.run;
+assert.equal(pl('vocabulary.status'),'ok');assert.equal(pl('vocabulary.entries[0].progress.status'),'new');
+assert.equal(pl('vocabulary.entries[0].term'),'de sleutel');
+pl('showDictionary()');assert(progressLearner.el('app').innerHTML.includes('vocab-stat-new'));assert(progressLearner.el('app').innerHTML.includes('status-new'));
+pl('vocabulary.record("legacy","confident")');assert.equal(pl('vocabulary.entries[0].progress.status'),'learning');
+pl('vocabulary.record("legacy","confident");vocabulary.record("legacy","confident")');assert.equal(pl('vocabulary.entries[0].progress.status'),'known');
+progressLearner=makeContext(legacyStore);pl=progressLearner.run;
+assert.equal(pl('vocabulary.entries[0].progress.status'),'known');assert.equal(pl('vocabulary.entries[0].progress.streak'),3);
+pl('showStudyPractice("custom:wonen");beginStudyRound("meaning-nl");revealStudyAnswer("",true)');
+assert.equal(pl('vocabulary.entries[0].progress.status'),'learning');assert.equal(pl('vocabulary.entries[0].progress.streak'),0);
+pl('nextStudyCard("confident")');assert.equal(pl('studyRound.outcomes.join()'),'difficult');assert.equal(pl('studyRound.ids.length'),1);
+pl('repeatStudyRound()');assert.equal(pl('studyRound.topic'),'custom:wonen');assert.equal(pl('studyRound.ids[0]'),'legacy');
+assert.equal(pl('studyRound.index'),0);
+pl('backFromPractice();beginStudyEdit("legacy");studyDraft.example="Een nieuwe voorbeeldzin.";submitStudyDraft()');
+assert.equal(pl('vocabulary.entries[0].progress.status'),'learning');
+pl('beginStudyEdit("legacy");studyDraft.term="de deur";studyDraft.meaning="дверь";submitStudyDraft()');
+assert.equal(pl('vocabulary.entries[0].progress.status'),'new');
+assert.equal(pl('studyCounts().new'),1);
+const smartLearner=makeContext(new Map()), sl=smartLearner.run;
+sl(`for(let i=0;i<8;i++){const out=vocabulary.add({term:"woord "+i,meanings:{ru:"значение "+i},topic:i===7?"B":"A",example:"",source:{kind:"manual"}});
+  if(i>=2&&i<4)vocabulary.record(out.entry.id,"difficult");
+  if(i>=4)for(let j=0;j<3;j++)vocabulary.record(out.entry.id,"confident")
+ }
+`);
+assert.equal(sl('studyCounts().total'),8);assert.equal(sl('studyCounts().new'),2);assert.equal(sl('studyCounts().learning'),2);assert.equal(sl('studyCounts().known'),4);
+assert.equal(sl('studyTopicGroups().length'),2);
+assert.equal(sl('studyRoundIds(vocabulary.entries).map(id=>vocabulary.entries.find(e=>e.id===id).progress.status).join()'),'new,new,learning,learning,known');
+assert.equal(sl('studyRoundIds(vocabulary.entries.filter(e=>e.progress.status==="known")).length'),4);
+sl('showStudyPractice("custom:a");beginStudyRound("nl-meaning");let difficultId=studyRound.ids[0];revealStudyAnswer("",true);nextStudyCard("difficult")');
+assert.equal(sl('studyRound.ids.length'),6);assert.equal(sl('studyRound.ids.filter(id=>id===difficultId).length'),2);
+assert(sl('studyRound.ids.every(id=>studyTopicKey(vocabulary.entries.find(e=>e.id===id))==="custom:a")'));
+sl('while(studyRound.index<studyRound.ids.length){revealStudyAnswer("x");nextStudyCard(studyRound.ids[studyRound.index]===difficultId?"difficult":"confident")}');
+assert.equal(sl('studyRound.ids.filter(id=>id===difficultId).length'),2);
+assert.equal(sl('studyRound.outcomes.length'),6);
+assert.equal(sl('studyRound.outcomes.filter(x=>x==="difficult").length'),2);
+sl('repeatStudyRound()');assert.equal(sl('studyRound.topic'),'custom:a');
+sl('vocabulary.add({term:"=2+2",meanings:{ru:"да, нет",en:"yes, no"},example:"Een \\"voorbeeld\\".",topic:"",source:{kind:"manual"}})');
+assert.equal(sl('studyTopicGroups().some(g=>g.key==="none")'),true);
+const csv=sl('studyCSV()');assert.equal(csv.charCodeAt(0),0xFEFF);assert(csv.includes('"\'=2+2"'));assert(csv.includes('"да, нет"'));assert(csv.includes('""voorbeeld""'));assert(csv.includes('(RU)'));assert(csv.includes('Без темы'));
+console.log('PASS: legacy vocabulary migration, status persistence, three confident answers, difficult reset, topic scope, smart priority, one spaced retry, CSV escaping and multilingual fields.');
