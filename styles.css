@@ -514,3 +514,30 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
 @media screen and (max-width:375px){
  .result-hero .eyebrow{font-size:.72rem;letter-spacing:.025em;overflow-wrap:normal;word-break:normal}
 }
+
+/* Report → vocabulary → practice: action, reassurance and learning outcome. */
+.study-suggestion{border-color:#b9d1bf;background:#f0f6ee}
+.study-suggestion .study-add{font-weight:750;min-height:48px;line-height:1.35}
+.study-suggestion .study-add.primary{background:var(--green);border-color:var(--green);color:white}
+.study-suggestion .study-add.primary:hover{background:var(--deep);border-color:var(--deep)}
+.study-suggestion .study-add-saved:disabled{background:#e6f0e2;color:var(--deep);opacity:1;border-color:#cbdccb}
+.study-toast-content{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.study-toast-content>span{font-weight:750;overflow-wrap:anywhere}
+#toast:has(.study-toast-content){bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px)}
+#toast .study-toast-action{background:#f1f6e8;color:var(--deep);border:1px solid #e8f0da;font-weight:750;min-height:44px;padding:8px 13px;font-size:.86rem;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+#toast .study-toast-action:hover{background:var(--lime)}
+.study-rate-label{font-weight:650;color:var(--deep)}
+.study-rating{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.study-rating button,.study-round-actions button{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.study-round-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.study-round-stat{display:grid;gap:4px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#f7f8f3;min-width:0;overflow-wrap:anywhere}
+.study-round-stat strong{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;color:var(--deep)}
+.study-round-stat span{font-size:.87rem;font-weight:650;color:var(--muted)}
+.study-round-stat.stat-confident{background:#edf5e9;border-color:#c5dcc7}
+.study-round-stat.stat-difficult{background:#faf3e5;border-color:#e8dcc5}
+@media (max-width:540px){
+ .study-round-stats{grid-template-columns:1fr}
+ .study-round-stat{grid-template-columns:3rem minmax(0,1fr);align-items:center;gap:10px;padding:12px}
+ .study-rating,.study-round-actions{display:grid;grid-template-columns:1fr}
+ .study-rating button,.study-round-actions button{width:100%}
+}

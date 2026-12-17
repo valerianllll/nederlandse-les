@@ -85,12 +85,15 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('#study-answer').fill('ждать кого-либо');
    await page.locator('#study-answer-form button[type=submit]').click();
    assert((await page.locator('#study-model').innerText()).includes('Ik wacht op de bus.'));
-   await noOverflow('practice forward');await page.locator('[data-action=studyNext]').click();
-   await page.locator('[data-action=studyPractice]').click();
+   await noOverflow('practice forward');await page.locator('[data-action=studyConfident]').click();
+   assert.equal(await page.locator('.stat-total strong').innerText(),'1');assert.equal(await page.locator('.stat-confident strong').innerText(),'1');assert.equal(await page.locator('.stat-difficult strong').innerText(),'0');await noOverflow('practice results');
+   await page.locator('[data-action=studyRepeat]').click();assert(await page.locator('#study-answer').isVisible());
+   await page.locator('[data-action=studyBackDictionary]').first().click();await page.locator('[data-action=studyPractice]').click();
    await page.locator('[data-study-direction="meaning-nl"]').click();
    assert((await page.locator('.practice-prompt').innerText()).includes('ждать кого-либо'));
    await page.locator('[data-action=studyReveal]').click();assert((await page.locator('#study-model').innerText()).includes('wachten op'));
-   await noOverflow('practice reverse');await page.locator('[data-action=studyNext]').click();
+   assert((await page.locator('#study-model').innerText()).includes('Ik wacht op de bus.'));
+   await noOverflow('practice reverse');await page.locator('[data-action=studyNext]').click();assert.equal(await page.locator('.stat-confident strong').innerText(),'0');assert.equal(await page.locator('.stat-difficult strong').innerText(),'1');await noOverflow('practice unknown results');
    await page.locator('[data-action=studyBackDictionary]').first().click();
    await switchLang('en');await noOverflow('vocabulary english');
    await switchLang('ru');
@@ -173,8 +176,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    // Save from the demo without creating a test result. The sample uses a distinct card.
    const sampleCard=page.locator('details.error-item').first();
    if(await sampleCard.getAttribute('open')===null)await sampleCard.locator('summary').first().click();
-   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());
-   await page.locator('.study-summary [data-action=studyDictionary]').click();
+   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());assert((await sampleCard.locator('[data-study-card]').innerText()).includes('Уже в словаре'));
+   assert((await page.locator('#toast').innerText()).includes('Сохранено'));await noOverflow('saved toast');
+   await page.locator('[data-toast-study]').click();
    assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('vocabulary from report');
    // Remove only the local synthetic sample card.
    page.once('dialog',d=>d.accept());await page.locator('.vocab-entry').first().locator('[data-study-delete]').click();
@@ -224,8 +228,8 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    }
 
    await reportCard.click();assert(await reportCard.isDisabled());
-   await noOverflow('real learning report');
-   await page.locator('.study-summary [data-action=studyDictionary]').click();
+   await noOverflow('real learning report');assert((await page.locator('#toast').innerText()).includes('Перейти к словарю'));
+   await page.locator('[data-toast-study]').click();
    assert.equal(await page.locator('.vocab-entry').count(),2);
    assert((await page.locator('.vocab-entry').first().innerText()).includes('de huisarts'));
    await noOverflow('saved real error');
