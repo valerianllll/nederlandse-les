@@ -286,6 +286,21 @@ const screenshots=process.env.TEST_SCREENSHOTS;
        assert.equal(await page.locator('html').getAttribute('lang'),l);
        assert((await page.locator('.method-grid').innerText()).includes('240'));
        await noOverflow('methodology '+l);
+       for(const kind of ['dictionary','practice']){
+         const route=(l==='ru'?'':l+'/')+kind+'/';
+         await page.goto(URL+route);
+         assert.equal(await page.locator('html').getAttribute('lang'),l);
+         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://valerianllll.github.io/nederlandse-les/'+route);
+         assert(await page.locator('h1').isVisible());
+         await noOverflow('public '+kind+' '+l);
+         if(kind==='dictionary'){assert.equal(await page.locator('.seo-examples>div').count(),3)}
+         else{await page.locator('.seo-example-answer summary').click();assert(await page.locator('.seo-example-answer p').first().isVisible());await noOverflow('public practice example '+l)}
+         // Public pages link directly to the real app and retain local vocabulary.
+         await page.locator('.method-intro a.primary').click();
+         if(kind==='dictionary'){await page.locator('.vocab-entry').first().waitFor({state:'visible'});assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('dictionary entry '+l)}
+         else{await page.locator('[data-study-mode]').first().waitFor({state:'visible'});assert.equal(await page.locator('[data-study-mode]').count(),3);await noOverflow('practice entry '+l)}
+         assert.equal(await page.locator('html').getAttribute('lang'),l);
+       }
      }
    }
    assert.equal(errors.length,0,errors.join(';'));

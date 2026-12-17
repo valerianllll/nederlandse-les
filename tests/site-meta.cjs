@@ -18,7 +18,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('rel="image_src" href="'+site+'assets/share-v2-'+l+'.jpg"'));
     assert(html.includes('name="twitter:card" content="summary_large_image"'));
     for(const k of ['ru','nl','uk','en'])assert(html.includes('hreflang="'+k+'" href="'+site+route(k,a)+'"'));
-    assert(html.includes('styles.css?v=18'));
+    assert(html.includes('styles.css?v=19'));
     const ix=languages.indexOf(l);
     assert(html.includes(words.audienceTitle[ix]), 'missing localized audience '+l);
     for(const item of words.audience[ix])assert(html.includes(item), 'missing audience item '+l);
@@ -28,7 +28,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('<h1>'));assert(html.includes('Nederlandse Les'));assert(!html.includes('@gmail.com'));
     const base=html.match(/<base id="site-base" href="([^"]+)"/)[1];
     assert.equal(path.resolve(root,route(l,a),base),root);
-    if(a){assert(!html.includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('study-cards.js?v=1'));assert(html.includes('study.js?v=5'));assert(html.includes('study-lexicon.js?v=1'));assert(html.includes('vocabulary-a1-b1-001.js?v=1'));assert(html.includes('vocabulary-a1-b1-002.js?v=1'));assert(html.includes('vocabulary-a1-b1-003.js?v=1'));assert(html.includes('demo.js?v=5'));assert(html.includes('app.js?v=17'));assert(html.includes('translations.js?v=12'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}
+    if(a){assert(!html.includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('study-cards.js?v=1'));assert(html.includes('study.js?v=5'));assert(html.includes('study-lexicon.js?v=1'));assert(html.includes('vocabulary-a1-b1-001.js?v=1'));assert(html.includes('vocabulary-a1-b1-002.js?v=1'));assert(html.includes('vocabulary-a1-b1-003.js?v=1'));assert(html.includes('demo.js?v=5'));assert(html.includes('app.js?v=18'));assert(html.includes('translations.js?v=12'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}
     for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
       const raw=m[1];if(raw.startsWith('http')||raw===base)continue;
       const clean=raw.split('?')[0];if(clean)assert(fs.existsSync(path.resolve(root,clean)),raw);
@@ -36,5 +36,37 @@ for(const l of ['ru','nl','uk','en']){
   }
 }
 assert(fs.statSync(path.join(root,'assets','favicon-32.png')).size>100);
-console.log('PASS: 8 accessible localized pages, static metadata, social cards, sitemap paths, relative assets, no author email, and correct base paths.');
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8'),expected=[];
+for(const l of languages){
+ const prefix=l==='ru'?'':l+'/';
+ for(const kind of ['', 'about/', 'dictionary/', 'practice/']){
+   const loc=site+prefix+kind;expected.push(loc);
+   const html=fs.readFileSync(path.join(root,prefix,kind,'index.html'),'utf8');
+   assert(html.includes('href="'+prefix+'dictionary/"'));
+   assert(html.includes('href="'+prefix+'practice/"'));
+   assert(html.includes('rel="canonical" href="'+loc+'"'));
+   assert(!html.includes('noindex'));
+   const base=html.match(/<base id="site-base" href="([^"]+)"/)[1];
+   assert.equal(path.resolve(root,prefix,kind,base),root);
+   if(kind==='dictionary/'||kind==='practice/'){
+     assert(html.includes('<html lang="'+l+'">'));
+     assert(!html.includes('<script'));
+     assert(html.includes('property="og:image" content="'+site+'assets/share-study.jpg"'));
+     assert(html.includes('name="description" content="'));
+     assert(html.includes('name="twitter:image" content="'+site+'assets/share-study.jpg"'));
+     for(const k of languages)assert(html.includes('hreflang="'+k+'" href="'+site+(k==='ru'?'':k+'/')+kind+'"'));
+     const appRoute=(prefix||'./')+'?'+kind.slice(0,-1)+'=1'+(l==='ru'?'&amp;lang=ru':'');
+     // HTML parser accepts literal ampersands here, but the generator may escape.
+     assert(html.includes('href="'+appRoute+'"')||html.includes('href="'+appRoute.replace('&amp;','&')+'"'));
+     assert(html.includes('<h1>')&&html.includes('<h2>')&&html.includes('lang="nl"'));
+     for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
+       const raw=m[1];if(raw.startsWith('http')||raw===base)continue;
+       const clean=raw.split('?')[0];if(clean)assert(fs.existsSync(path.resolve(root,clean)),raw);
+     }
+   }
+ }
+}
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).sort(),expected.sort());
+assert(fs.statSync(path.join(root,'assets','share-study.jpg')).size>1000);
+console.log('PASS: 16 localized indexable pages, unique canonical routes, reciprocal language links, sitemap coverage, public dictionary/practice links and static content.');
 
