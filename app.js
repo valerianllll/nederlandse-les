@@ -259,6 +259,11 @@ function errorReviewControls(){return '<div class="review-controls no-print"><la
 function filterErrors(value){document.querySelectorAll('[data-error-skill]').forEach(x=>x.hidden=value!=='all'&&x.dataset.errorSkill!==value)}
 function updateExpandToggle(){const items=[...document.querySelectorAll('details.error-item')],b=document.querySelector('#expand-errors');if(!b||!items.length)return;const all=items.every(d=>d.open);b.textContent=tr(all?'collapseAll':'expandAll');b.setAttribute('aria-pressed',String(all))}
 function toggleErrors(){const items=[...document.querySelectorAll('details.error-item')];const open=items.some(d=>!d.open);items.forEach(d=>d.open=open);updateExpandToggle()}
+// Only render this glossary in post-test feedback (and the demo), never during the test.
+function choiceReview(q){
+  const i=langIndex();
+  return '<div class="explain choice-glossary"><b>'+esc(CHOICE_GLOSSARY_TITLE[i])+'</b><ul class="rules">'+q.o.map((option,k)=>'<li><b lang="nl"'+(k===q.k?' class="correct"':'')+'>'+esc(option)+'</b>'+(k===q.k?' <small class="correct">✓ '+esc(CHOICE_CORRECT_LABEL[i])+'</small>':'')+'<p>'+esc(choiceMeaning(option,i))+'</p></li>').join('')+'</ul></div>';
+}
 function errorReview(hist){
   const grouped=tr('skills').map(()=>new Map());let n=0;
   for(const h of hist)bank(h.level,h.variant).forEach((q,j)=>{
@@ -280,7 +285,7 @@ function errorReview(hist){
         let extraSource='';
         if(j>=12&&j<16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceText'))+'</summary><div class="passage" lang="nl">'+esc(TEXT[h.level][Math.floor((j-12)/2)])+'</div></details>';
         if(j>=16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceAudio'))+'</summary><audio controls preload="none" src="'+esc(AUDIO[h.level*2+Math.floor((j-16)/2)])+'"></audio></details>';
-        out+='<details class="error-item"><summary><span class="error-item-meta">'+L[h.level]+' · '+esc(tr('formLabel'))+' '+(h.variant+1)+' · '+esc(tr('attempt'))+' '+h.attempt+' · '+(j+1)+'/20</span><span lang="nl">'+esc(q.t)+'</span></summary><div class="error-body"><p class="error-question" lang="nl">'+esc(q.q)+'</p><div class="answer-comparison"><div class="answer-wrong"><small>'+esc(tr('your'))+'</small><b class="incorrect" lang="nl">× '+esc(q.o[a]??'Ik weet het niet')+'</b></div><div class="answer-right"><small>'+esc(tr('correct'))+'</small><b class="correct" lang="nl">✓ '+esc(q.o[q.k])+'</b></div></div><div class="explain"><b>'+esc(tr('explanation'))+'</b><p>'+esc(reason)+'</p><b>'+esc(tr('ruleLabel'))+'</b><p>'+esc(info.rule[langIndex()])+'</p><b>'+esc(tr('exampleLabel'))+'</b>'+info.examples.map(x=>'<p class="practice-example" lang="nl">'+esc(x)+'</p>').join('')+'</div>'+extraSource+studySuggestion(studyFromTest(h,j),reportKey(h.level,h.variant,j)+'-'+h.attempt)+feedbackMarkup(h,j)+'</div></details>';
+        out+='<details class="error-item"><summary><span class="error-item-meta">'+L[h.level]+' · '+esc(tr('formLabel'))+' '+(h.variant+1)+' · '+esc(tr('attempt'))+' '+h.attempt+' · '+(j+1)+'/20</span><span lang="nl">'+esc(q.t)+'</span></summary><div class="error-body"><p class="error-question" lang="nl">'+esc(q.q)+'</p><div class="answer-comparison"><div class="answer-wrong"><small>'+esc(tr('your'))+'</small><b class="incorrect" lang="nl">× '+esc(q.o[a]??'Ik weet het niet')+'</b></div><div class="answer-right"><small>'+esc(tr('correct'))+'</small><b class="correct" lang="nl">✓ '+esc(q.o[q.k])+'</b></div></div><div class="explain"><b>'+esc(tr('explanation'))+'</b><p>'+esc(reason)+'</p><b>'+esc(tr('ruleLabel'))+'</b><p>'+esc(info.rule[langIndex()])+'</p><b>'+esc(tr('exampleLabel'))+'</b>'+info.examples.map(x=>'<p class="practice-example" lang="nl">'+esc(x)+'</p>').join('')+'</div>'+(skill===1?choiceReview(q):'')+extraSource+studySuggestion(studyFromTest(h,j),reportKey(h.level,h.variant,j)+'-'+h.attempt)+feedbackMarkup(h,j)+'</div></details>';
       }
       out+='</div></div>';
     }out+='</section>';

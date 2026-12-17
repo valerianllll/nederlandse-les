@@ -7,7 +7,7 @@ function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected r
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','study-lexicon.js',...vocabularyPacks,'demo.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','choice-glossary.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','study-lexicon.js',...vocabularyPacks,'demo.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
@@ -40,6 +40,24 @@ motion.run(`let animated=false,unobserved=false,disconnected=false,shouldReduce=
  bindReportMotion();shouldReduce=true;bindReportMotion();document.querySelectorAll=oldQuery;`);
 assert(motion.run('animated&&unobserved&&disconnected&&observerCreated===1'));
 
+// Every lexical item on all levels/forms gets its original four options and localized meanings.
+for(const code of ['nl','ru','uk','en']){
+  run('setLanguage('+JSON.stringify(code)+')');
+  assert(!el('app').innerHTML.includes('choice-glossary'));
+  for(let l=0;l<4;l++)for(let v=0;v<3;v++)for(let j=6;j<12;j++){
+    const expr='bank('+l+','+v+')['+j+']';
+    const html=run('choiceReview('+expr+')');
+    assert.equal((html.match(/<li>/g)||[]).length,4);
+    assert.equal((html.match(/✓ /g)||[]).length,1);
+    assert(html.includes(run('esc(CHOICE_GLOSSARY_TITLE[langIndex()])')));
+    assert(run(expr+'.o.every(o=>choiceMeaning(o,langIndex()).length>0)'));
+    for(let k=0;k<4;k++)assert(html.includes(run('esc(choiceMeaning('+expr+'.o['+k+'],langIndex()))')));
+    // Exercise the real report path, including an explicit "I don't know" answer.
+    const realReport=run('errorReview([{level:'+l+',variant:'+v+',attempt:1,answers:Array.from({length:20},(_,i)=>i==='+j+'?4:null)}])');
+    assert(realReport.includes(html));
+  }
+}
+run('setLanguage("ru")');
 const originalDemoState=run('JSON.stringify(state)');run('showDemo()');assert.equal(run('view'),'demo');assert.equal(run('JSON.stringify(state)'),originalDemoState);assert(el('app').innerHTML.includes('вымышленные результаты'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert(!el('app').innerHTML.includes('data-feedback='));assert(el('app').innerHTML.includes('report-bar score-low'));assert(el('app').innerHTML.includes('report-bar score-mid'));assert(el('app').innerHTML.includes('report-bar score-high'));assert.equal((el('app').innerHTML.match(/class="chart-label"/g)||[]).length,4);
 for(const l of ['ru','uk','nl','en']){run('setLanguage("'+l+'")');assert(el('app').innerHTML.includes(run('tr("demoNotice")')));assert(el('app').innerHTML.includes('data-error-skill="3"'));assert(el('app').innerHTML.includes('id="expand-errors"'));assert.equal(run('JSON.stringify(state)'),originalDemoState)}
 run('setLanguage("ru");pause()');assert.equal(run('view'),'home');

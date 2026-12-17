@@ -11,6 +11,9 @@ assert.equal(after.length,240);
 assert(r('L.every((_,l)=>[0,1,2].every(v=>bank(l,v).every((q,j)=>q.o.length===4&&new Set(q.o).size===4&&explanationFor(l,j,v).length===4&&explanationFor(l,j,v).every(Boolean)&&learningFor(l,j).rule.length===4&&learningFor(l,j).rule.every(Boolean)&&learningFor(l,j).examples.every(Boolean))))'));
 assert(r('WORDS.reportOptions.length===4&&WORDS.reportOptions.every(a=>a.length===7)'));
 console.log('PASS: all 240 reviewed items retain original keys/tags; all 240 have four-language rationale and teaching notes, Dutch examples, and unique answer choices.');
+r(src('choice-glossary.js'));
+assert(r('L.every((_,l)=>[0,1,2].every(v=>bank(l,v).slice(6,12).every(q=>q.o.every(o=>[0,1,2,3].every(i=>choiceMeaning(o,i).trim())))))'));
+console.log('PASS: all 288 lexical answer options have contextual meanings in all four languages.');
 // Admin dashboard rendering/permissions and feedback. Mock authenticated session, no real learner data.
 (async()=>{
  const els={};const el=id=>els[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'all',disabled:false,classList:{toggle(){}},addEventListener(){}};
