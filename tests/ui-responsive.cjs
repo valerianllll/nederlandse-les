@@ -297,8 +297,8 @@ const screenshots=process.env.TEST_SCREENSHOTS;
          else{await page.locator('.seo-example-answer summary').click();assert(await page.locator('.seo-example-answer p').first().isVisible());await noOverflow('public practice example '+l)}
          // Public pages link directly to the real app and retain local vocabulary.
          await page.locator('.method-intro a.primary').click();
-         if(kind==='dictionary'){assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('dictionary entry '+l)}
-         else{assert.equal(await page.locator('[data-study-mode]').count(),3);await noOverflow('practice entry '+l)}
+         if(kind==='dictionary'){await page.locator('.vocab-entry').first().waitFor({state:'visible'});assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('dictionary entry '+l)}
+         else{await page.locator('[data-study-mode]').first().waitFor({state:'visible'});assert.equal(await page.locator('[data-study-mode]').count(),3);await noOverflow('practice entry '+l)}
          assert.equal(await page.locator('html').getAttribute('lang'),l);
        }
      }
