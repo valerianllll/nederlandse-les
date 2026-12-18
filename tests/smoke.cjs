@@ -230,7 +230,7 @@ assert.equal(corruptedWords.run('vocabulary.status'),'corrupt');assert.equal(cor
 console.log('PASS: 80 four-language cards mapped to 240 items, manual add/edit/delete, duplicate protection, local persistence across retest/reload, two practice directions, partial results and safe rendering.');
 
 // Preserve all earlier cards and validate each new pack against them.
-assert(lr('smartWords.length')>=977);
+assert(lr('smartWords.length')>=1077);
 const pack4=vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'..','vocabulary-a1-b1-004.js'),'utf8')+';smartWords',{smartWords:[]});
 assert.equal(pack4.length,100);
 const normTerm=s=>s.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replace(/^(de|het|een) /,'');
@@ -239,6 +239,9 @@ for(const w of pack4){assert(!priorKeys.has(normTerm(w.term)),w.term);priorKeys.
 const pack5=vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'..','vocabulary-a1-b1-005.js'),'utf8')+';smartWords',{smartWords:[]});
 assert.equal(pack5.length,100);
 for(const w of pack5){assert(!priorKeys.has(normTerm(w.term)),w.term);priorKeys.add(normTerm(w.term));assert(['nl','ru','uk','en'].every(l=>typeof w.meanings[l]==='string'&&w.meanings[l].trim()));assert(w.examples.length===2&&w.examples.every(Boolean));}
+const pack6=vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'..','vocabulary-a1-b1-006.js'),'utf8')+';smartWords',{smartWords:[]});
+assert.equal(pack6.length,100);
+for(const w of pack6){assert(!priorKeys.has(normTerm(w.term)),w.term);priorKeys.add(normTerm(w.term));assert(['nl','ru','uk','en'].every(l=>typeof w.meanings[l]==='string'&&w.meanings[l].trim()));assert(w.examples.length===2&&w.examples.every(Boolean));}
 const practiceDetails=makeContext(new Map());let pr=practiceDetails.run;
 pr('vocabulary.add({term:"de deur",meanings:{ru:"дверь"},example:"",topic:"",source:{kind:"manual"}});showStudyPractice();beginStudyRound("meaning-nl",studyPracticeTopic,"typing");revealStudyAnswer("de deur")');
 assert(pr('studyPracticePage().includes("de deur")'));assert(!pr('studyPracticePage().includes("vocab-example")'));
@@ -246,7 +249,7 @@ pr('nextStudyCard("difficult")');assert.equal(pr('studyRound.outcomes.join()'),'
 pr('vocabulary.add({term:"huisarts",meanings:{ru:"доктор"},example:"",topic:"",source:{kind:"manual"}})');
 assert(pr('studyReportSaved(studyFromTest({level:0,variant:0,attempt:1},6))'));
 for(const lang of ['nl','ru','uk','en']){pr('setLanguage('+JSON.stringify(lang)+')');assert(pr('studyPracticePage().includes(esc(tr("studyRoundKnown")))'))}
-console.log('PASS: report duplicate by term, actionable toast, confident/difficult outcomes, no-example answer, replay, and at least 977 lookup cards.');
+console.log('PASS: report duplicate by term, actionable toast, confident/difficult outcomes, no-example answer, replay, and at least 1077 lookup cards.');
 
 const oldEntry={id:'legacy',term:'de sleutel',meanings:{ru:'ключ',en:'key',uk:'ключ',nl:'voorwerp om een slot te openen'},example:'Ik zoek mijn sleutel.',topic:'Wonen',family:null,source:{kind:'manual'}};
 const legacyStore=new Map([['nederlandse-les-vocabulary-v1',JSON.stringify({version:1,entries:[oldEntry]})]]);
