@@ -492,3 +492,33 @@ const restoredSrs=makeContext(srsStore);
 assert.equal(restoredSrs.run('studyDueEntries().length'),0);assert(restoredSrs.run('vocabulary.entries.every(e=>e.progress.dueAt>Date.now())'));
 assert.equal(restoredSrs.run('vocabulary.entries.find(e=>e.term==="later").progress.reviewStage'),1);
 console.log('PASS: calendar review intervals 1/3/7/14/30, missed-card reset, same-day stability, legacy migration, due-only rounds including known cards, empty queue, translations and reload.');
+
+// Daily UI changes do not mutate saved review timestamps or affect the scheduler.
+const dailyUI=makeContext(new Map()),du=dailyUI.run;
+du('showDictionary()');
+assert(!du('dictionaryPage().includes("id=\\"study-due-count\\"")'));
+assert(du('dictionaryPage().includes(\'class="primary" data-action="studyManual"\')'));
+du(`let now=Date.now(),tomorrow=studyReviewDay(now,1),later=studyReviewDay(now,7);
+ const freshEntry=vocabulary.add({term:"nieuw woord",meanings:{ru:"новое слово"},topic:"",example:"",source:{kind:"manual"}}).entry;
+ const matureEntry=vocabulary.add({term:"bekend woord",meanings:{ru:"знакомое слово"},topic:"",example:"",source:{kind:"manual"}}).entry;
+ matureEntry.progress={status:"known",streak:3,lastPractised:now,reviewStage:3,dueAt:studyReviewDay(now,-1)};
+ vocabulary.persist();render(false)`);
+assert(du('dictionaryPage().indexOf("study-due-panel")<dictionaryPage().indexOf("vocab-stats")'));
+assert(du('dictionaryPage().includes(\'class="primary" data-action="studyDuePractice"\')'));
+assert(du('dictionaryPage().includes(\'class="secondary" data-action="studyPractice"\')'));
+assert.equal(du('studyDueEntries().length'),2);
+for(const l of ['ru','uk','nl','en']){
+ du('setLanguage('+JSON.stringify(l)+')');
+ assert.equal(du('studyRelativeReviewDate(now-86400000,now)'),du('tr("studyReviewToday")'));
+ assert.equal(du('studyRelativeReviewDate(tomorrow,now)'),du('tr("studyReviewTomorrow")'));
+ assert.equal(du('studyRelativeReviewDate(later,now)'),du('studyFormattedDate(later)'));
+ assert(du('studyDueCardMarkup(freshEntry,now).includes(esc(tr("studyNewAvailable")))'));
+ assert(du('studyDueCardMarkup(matureEntry,now).includes(esc(tr("studyNextReview")+": "+tr("studyReviewToday")))'));
+}
+du('setLanguage("ru");freshEntry.progress={...studyReviewProgress(freshEntry.progress,"confident",now)};matureEntry.progress={...matureEntry.progress,dueAt:later};let beforeUI=JSON.stringify(vocabulary.entries);render(false)');
+assert.equal(du('studyDueEntries().length'),0);
+assert(du('dictionaryPage().includes(\'class="primary" data-action="studyPractice"\')'));
+assert(!du('dictionaryPage().includes(\'data-action="studyDuePractice"\')'));
+assert(du('dictionaryPage().includes("Следующее повторение: завтра")'));
+assert.equal(du('JSON.stringify(vocabulary.entries)'),du('beforeUI'));
+console.log('PASS: daily CTA priority, localized relative dates, new/overdue/complete/empty UI and unchanged schedules.');

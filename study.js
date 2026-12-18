@@ -14,6 +14,10 @@ Object.assign(WORDS,{
  studyDueStart:['Vandaag herhalen','Повторить сегодня','Повторити сьогодні','Review today'],
  studyDueScope:['Te herhalen vandaag','На сегодня','На сьогодні','Due today'],
  studyDueNow:['Tijd om te herhalen','Пора повторить','Час повторити','Ready to review'],
+ studyReviewToday:['vandaag','сегодня','сьогодні','today'],
+ studyReviewTomorrow:['morgen','завтра','завтра','tomorrow'],
+ studyNewAvailable:['Je kunt dit woord nu oefenen','Можно тренировать сейчас','Можна тренувати зараз','Ready to practise now'],
+ studyOpenPractice:['Oefenen','Открыть тренировку','Відкрити тренування','Open practice'],
  studyNextReview:['Volgende herhaling','Следующее повторение','Наступне повторення','Next review'],
  studyDueHint:['Nieuwe kaarten en kaarten waarvan de herhaaldatum is bereikt. Een moeilijk antwoord brengt de kaart sneller terug.','Новые слова и карточки, срок повторения которых подошёл. Сложные слова возвращаются раньше.','Нові слова й картки, термін повторення яких настав. Складні слова повертаються раніше.','New cards and cards whose review date has arrived. Difficult cards come back sooner.'],
  studyDueEmpty:['Alles voor vandaag is herhaald.','На сегодня всё повторено.','На сьогодні все повторено.','You’re all caught up for today.'],
@@ -193,13 +197,19 @@ function studyNextReviewTime(entries=vocabulary.entries,now=Date.now()){
  const future=entries.map(e=>studyCleanProgress(e.progress).dueAt).filter(t=>t>now);
  return future.length?Math.min(...future):null;
 }
+// Presentation only: overdue cards are reviewable today; calendar dates use the device timezone.
+function studyRelativeReviewDate(timestamp,now=Date.now()){
+ if(timestamp<=now||studyReviewDay(timestamp)===studyReviewDay(now))return tr('studyReviewToday');
+ if(studyReviewDay(timestamp)===studyReviewDay(now,1))return tr('studyReviewTomorrow');
+ return studyFormattedDate(timestamp);
+}
 function studyDueEmptyMarkup(){
  const next=studyNextReviewTime();
- return '<p class="hint">'+esc(tr('studyDueEmpty'))+(next?'<br>'+esc(tr('studyNextReview')+': '+studyFormattedDate(next)):'')+'</p>';
+ return '<p class="study-due-complete">'+esc(tr('studyDueEmpty'))+'</p>'+(next?'<p class="hint">'+esc(tr('studyNextReview')+': '+studyRelativeReviewDate(next))+'</p>':'');
 }
-function studyDueCardMarkup(entry){
- const progress=studyCleanProgress(entry.progress),due=progress.dueAt<=Date.now();
- return '<small class="vocab-review-date'+(due?' is-due':'')+'">'+esc(due?tr('studyDueNow'):tr('studyNextReview')+': '+studyFormattedDate(progress.dueAt))+'</small>';
+function studyDueCardMarkup(entry,now=Date.now()){
+ const progress=studyCleanProgress(entry.progress),due=progress.dueAt<=now;
+ return '<small class="vocab-review-date'+(due?' is-due':'')+'">'+esc(progress.status==='new'&&due?tr('studyNewAvailable'):tr('studyNextReview')+': '+studyRelativeReviewDate(progress.dueAt,now))+'</small>';
 }
 function studyStatusName(e){return tr(STUDY_STATUS_LABELS[studyCleanProgress(e.progress).status])}
 const studyNormalize=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');
@@ -569,10 +579,9 @@ function studyFormMarkup(){
 function studySourceFilterMarkup(){
  return '<label class="vocab-field">'+esc(tr('studySourceLabel'))+'<select id="study-source-filter">'+[['all','studySourceAll'],['test','studySourceTest'],['manual','studySourceManual'],['demo','studySourceDemo']].map(([value,label])=>'<option value="'+value+'" '+(studySourceFilter===value?'selected':'')+'>'+esc(tr(label))+'</option>').join('')+'</select></label>';
 }
-function studyDuePanel(){
+function studyDuePanel(n=studyDueEntries().length){
  if(!vocabulary.entries.length)return '';
- const n=studyDueEntries().length;
- return '<section class="study-due-panel"><div class="study-due-copy"><h2>'+esc(tr('studyDueTitle'))+': <strong id="study-due-count">'+n+'</strong></h2>'+(n?'<p class="hint">'+esc(tr('studyDueHint'))+'</p>':studyDueEmptyMarkup())+'</div>'+button(tr('studyDueStart'),'studyDuePractice','primary',n?'':'disabled')+'</section>';
+ return '<section class="study-due-panel '+(n?'has-due':'is-complete')+'" aria-labelledby="study-due-heading"><div class="study-due-copy"><h2 id="study-due-heading">'+esc(tr('studyDueTitle'))+': <strong id="study-due-count">'+n+'</strong></h2>'+(n?'<p class="hint">'+esc(tr('studyDueHint'))+'</p>':studyDueEmptyMarkup())+'</div>'+(n?button(tr('studyDueStart'),'studyDuePractice','primary'):'')+'</section>';
 }
 function studyRefreshDay(){
  if(document.hidden||studyDraft||studyRound||!['dictionary','practice'].includes(view))return;
@@ -580,8 +589,8 @@ function studyRefreshDay(){
 }
 function dictionaryPage(){
  studyRenderedDay=studyReviewDay(Date.now());
- const n=vocabulary.entries.length;
- return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyStatsMarkup()+studyDuePanel()+'<div class="actions"><button type="button" class="'+(n?'secondary':'primary')+'" data-action="studyPractice">'+esc(tr(n?'studyRegularPractice':'studyPractice'))+'</button>'+button(tr('studyManual'),'studyManual')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
+ const n=vocabulary.entries.length,due=studyDueEntries().length;
+ return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyDuePanel(due)+studyStatsMarkup()+'<div class="actions">'+(!n?button(tr('studyManual'),'studyManual','primary'):'')+button(tr('studyOpenPractice'),'studyPractice',n&&!due?'primary':'secondary')+(n?button(tr('studyManual'),'studyManual','secondary'):'')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
 }
 function studyShuffle(items){
  const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}

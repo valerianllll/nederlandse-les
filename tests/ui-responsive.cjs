@@ -57,7 +57,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    }
    // Empty vocabulary, manual entry with editing/search, and both recall directions.
    await page.locator('.hero-links [data-action=studyDictionary]').click();
-   assert(await page.locator('.study-empty').isVisible());assert.equal(await page.locator('.vocab-stat-total strong').innerText(),'0');assert(await page.locator('[data-action=studyExport]').isDisabled());await noOverflow('empty vocabulary');
+   assert(await page.locator('.study-empty').isVisible());assert(await page.locator('[data-action=studyManual].primary').isVisible());assert.equal(await page.locator('.vocab-stat-total strong').innerText(),'0');assert(await page.locator('[data-action=studyExport]').isDisabled());await noOverflow('empty vocabulary');
    await page.locator('[data-action=studyPractice]').click();assert(await page.locator('.study-shell h2').isVisible());
    await page.locator('[data-action=studyBackDictionary]').first().click();
    await page.locator('[data-action=studyManual]').click();
@@ -69,6 +69,11 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    assert.equal(await page.locator('.vocab-entry').count(),1);assert.equal(await page.locator('.vocab-stat-new strong').innerText(),'1');assert(await page.locator('.vocab-status.status-new').isVisible());assert((await page.locator('.vocab-topic-heading').innerText()).includes('Vaste voorzetsels'));await noOverflow('vocabulary add');
    assert.equal(await page.locator('#study-due-count').innerText(),'1');
    assert(await page.locator('.vocab-review-date.is-due').isVisible());
+   assert((await page.locator('.vocab-review-date').innerText()).includes('Можно тренировать сейчас'));
+   assert(await page.locator('.study-due-panel.has-due [data-action=studyDuePractice].primary').isVisible());
+   assert(await page.locator('[data-action=studyPractice].secondary').isVisible());
+   assert((await page.locator('.study-due-panel').boundingBox()).y<(await page.locator('.vocab-entry').boundingBox()).y);
+   await noOverflow('daily queue active');
    await page.locator('[data-action=studyDuePractice]').click();
    assert.equal(await page.locator('#study-practice-topic').inputValue(),'due');
    await noOverflow('daily practice setup');
@@ -103,9 +108,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('[data-action=studyRepeat]').click();assert(await page.locator('[data-action=studyShowAnswer]').isVisible());
    await page.locator('[data-action=studyBackDictionary]').first().click();assert.equal(await page.locator('.vocab-stat-learning strong').innerText(),'1');assert(await page.locator('.vocab-status.status-learning').isVisible());
    assert.equal(await page.locator('#study-due-count').innerText(),'0');
-   assert(await page.locator('[data-action=studyDuePractice]').isDisabled());
+   assert.equal(await page.locator('[data-action=studyDuePractice]').count(),0);assert(await page.locator('[data-action=studyPractice].primary').isVisible());
    assert((await page.locator('.study-due-panel').innerText()).includes('На сегодня всё повторено'));
-   assert((await page.locator('.vocab-review-date').innerText()).includes('Следующее повторение'));
+   assert((await page.locator('.vocab-review-date').innerText()).includes('Следующее повторение: завтра'));
    await noOverflow('daily queue completed');
 
    await page.locator('[data-action=studyPractice]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'all');

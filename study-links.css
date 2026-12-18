@@ -45,3 +45,15 @@
  .study-due-panel{display:grid;grid-template-columns:minmax(0,1fr);padding:13px;gap:9px}
  .study-due-panel button{width:100%}
 }
+/* Give the daily action first priority; when complete, remove the disabled CTA rather than competing. */
+.study-due-panel.has-due{padding:18px 20px;border-color:#94b59c;background:#eaf3e7}
+.study-due-panel.has-due .study-due-copy h2{font-size:clamp(1.2rem,2.4vw,1.45rem)}
+.study-due-panel.has-due button.primary{font-weight:750;padding-inline:20px;min-height:50px}
+.study-due-panel.is-complete{background:#f5f8f2;border-color:#d6e2d2}
+.study-due-panel.is-complete .study-due-copy{gap:4px}
+.study-due-complete{font-weight:650;color:var(--deep);line-height:1.55}
+.vocab-review-date.is-due{background:#edf5e9;padding:5px 9px;border-radius:7px;max-width:100%;width:fit-content}
+@media (max-width:560px){
+ .study-due-panel.has-due{padding:15px}
+ .study-due-panel.has-due button.primary{min-height:52px}
+}
