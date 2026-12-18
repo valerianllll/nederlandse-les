@@ -26,7 +26,9 @@ Object.assign(WORDS,{
  studyExportExample:['Voorbeeld','Пример','Приклад','Example'],
  studyExportStatus:['Status','Статус','Статус','Status'],
  studyRoundAttempts:['Kaarten (met herhalingen)','Карточек (с повторами)','Карток (з повторами)','Cards (including reviews)'],
- studyInDictionary:['In je woordenlijst','В словаре','У словнику','In vocabulary'],
+ studyNextStepPrompt:['Bewaar lastige uitdrukkingen in je woordenlijst en oefen ze.','Сохраните слабые конструкции в словарь и потренируйте их.','Збережіть складні конструкції у словнику й потренуйте їх.','Save the expressions you struggled with and practise them.'],
+ studyNextStepAdd:['Voeg lastige uitdrukkingen toe','Добавить слабые в словарь','Додати складні вирази до словника','Save weak expressions'],
+ studyToastDictionary:['Naar woordenlijst','К словарю','До словника','Vocabulary'],
  studyToastPractice:['Oefenen','Тренировать','Тренувати','Practise'],
  studyBatchTitle:['Woorden en uitdrukkingen om te oefenen','Слова и выражения для практики','Слова й вирази для практики','Words and expressions to practise'],
  studyBatchHint:['Kies wat je wilt onthouden uit je foutenanalyse. Bewaar de keuzes in je eigen woordenlijst en oefen ze meteen.','Выберите полезные выражения из ваших ошибок. Сохраните их в личном словаре и сразу потренируйте.','Оберіть корисні вирази зі своїх помилок. Збережіть їх у власному словнику й одразу потренуйте.','Choose useful expressions from your errors. Save them to your vocabulary and practise straight away.'],
@@ -301,7 +303,8 @@ function studyMeaningMarkup(entry){
  return '<span lang="'+esc(m.language)+'">'+esc(m.text)+'</span>'+(m.language!==lang?' <small class="tag">'+esc(StudyLanguages[m.language])+'</small>':'');
 }
 function studyReportSameTerm(a,b){
- const term=studyNormalize(a),saved=studyNormalize(b);
+ const canonical=t=>{const key=studyNormalize(t);return Object.hasOwn(STUDY_CARD_TERM_ALIASES,key)?STUDY_CARD_TERM_ALIASES[key]:key};
+ const term=canonical(a),saved=canonical(b);
  if(saved===term)return true;
  // A manually saved noun may omit its article. Keep distinct explicit articles separate.
  const bare=t=>t.replace(/^(de|het|een)\s+/,'');
@@ -312,7 +315,7 @@ function studyReportSaved(card){return !!studyReportMatch(card)&&vocabulary.stat
 function studySuggestion(card,key){
  if(!card||!vocabulary)return '';
  const saved=studyReportSaved(card);
- return '<div class="study-suggestion no-print"><div><small>'+esc(tr('studyRelated'))+'</small><b lang="nl">'+esc(card.term)+'</b><p>'+studyMeaningMarkup(card)+'</p></div><button type="button" class="study-add '+(saved?'study-add-saved':'primary')+'" data-study-card="'+esc(key)+'" '+(saved?'disabled':'')+'>'+esc((saved?'✓ ':'＋ ')+tr(saved?'studyInDictionary':'studyAdd'))+'</button></div>';
+ return '<div class="study-suggestion no-print"><div><small>'+esc(tr('studyRelated'))+'</small><b lang="nl">'+esc(card.term)+'</b><p>'+studyMeaningMarkup(card)+'</p></div><button type="button" class="study-add '+(saved?'study-add-saved':'primary')+'" data-study-card="'+esc(key)+'" '+(saved?'disabled':'')+'>'+esc((saved?'✓ ':'+ ')+tr(saved?'studyAlreadySaved':'studyAdd'))+'</button></div>';
 }
 function studyCardForKey(key){
  if(/^demo-[0-3]$/.test(key)&&view==='demo')return studyFromDemo(Number(key.slice(-1)));
@@ -345,9 +348,21 @@ function studyBatchInner(hist){
  const unsaved=rows.filter(r=>!studyReportSaved(r.card)),selected=studyBatchSelected.size;
  return '<p class="hint">'+esc(tr('studyBatchHint'))+'</p><div class="study-batch-list" role="group" aria-label="'+esc(tr('studyBatchTitle'))+'">'+rows.map(({key,card})=>{
   const saved=studyReportSaved(card),topic=studyTopicName(card);
-  return '<label class="study-batch-row'+(saved?' is-saved':'')+'"><input type="checkbox" data-study-batch-key="'+esc(key)+'" '+(saved||studyBatchSelected.has(key)?'checked ':'')+(saved?'disabled':'')+'><span class="study-batch-copy"><strong lang="nl">'+esc(card.term)+'</strong><span>'+studyMeaningMarkup(card)+'</span>'+(topic?'<small>'+esc(topic)+'</small>':'')+'</span>'+(saved?'<span class="tag study-batch-saved">✓ '+esc(tr('studyInDictionary'))+'</span>':'')+'</label>';
+  return '<label class="study-batch-row'+(saved?' is-saved':'')+'"><input type="checkbox" data-study-batch-key="'+esc(key)+'" '+(saved||studyBatchSelected.has(key)?'checked ':'')+(saved?'disabled':'')+'><span class="study-batch-copy"><strong lang="nl">'+esc(card.term)+'</strong><span>'+studyMeaningMarkup(card)+'</span>'+(topic?'<small>'+esc(topic)+'</small>':'')+'</span>'+(saved?'<span class="tag study-batch-saved">✓ '+esc(tr('studyAlreadySaved'))+'</span>':'')+'</label>';
  }).join('')+'</div><p class="hint" id="study-batch-count" aria-live="polite">'+esc(unsaved.length?tr('studyBatchSelected')+': '+selected+'/'+unsaved.length:tr('studyBatchReady'))+'</p><div class="study-batch-actions">'+
  (unsaved.length?'<button type="button" data-study-batch-action="selected" class="secondary" '+(selected?'':'disabled')+'>'+esc(tr('studyBatchAddSelected'))+'</button><button type="button" data-study-batch-action="all" class="secondary">'+esc(tr('studyBatchAddAll'))+'</button><button type="button" data-study-batch-action="practice" class="primary" '+(selected?'':'disabled')+'>'+esc(tr('studyBatchAddPractice'))+'</button>':'<button type="button" data-study-batch-action="practice" class="primary">'+esc(tr('studyToastPractice'))+'</button>')+'</div>';
+}
+// A single early call to action; the batch block farther down still permits individual selection.
+function studyNextStepInner(hist){
+ const rows=studyReportCandidates(hist);
+ if(!rows.length)return '';
+ const remaining=rows.filter(r=>!studyReportSaved(r.card)).length;
+ return '<p>'+esc(tr(remaining?'studyNextStepPrompt':'studyBatchReady'))+'</p><div class="study-next-actions">'+
+ '<button type="button" class="primary" data-study-batch-action="'+(remaining?'all':'practice-all')+'">'+esc(remaining?tr('studyNextStepAdd')+' ('+remaining+')':tr('studyToastPractice'))+'</button>'+button(tr('studyDictionary'),'studyDictionary','secondary')+'</div>';
+}
+function studyNextStep(hist){
+ const inner=studyNextStepInner(hist);
+ return inner?'<section class="study-next-step no-print" id="study-next-step">'+inner+'</section>':'';
 }
 function studyBatchSection(hist){
  return '<section class="panel stack study-batch no-print"><h2>'+esc(tr('studyBatchTitle'))+'</h2><div class="stack" id="study-batch">'+studyBatchInner(hist)+'</div></section>';
@@ -364,9 +379,16 @@ function changeStudyBatchSelection(key,checked){
 function refreshReportStudy(){
  document.querySelectorAll('[data-study-card]').forEach(b=>{
   const c=studyCardForKey(b.dataset.studyCard);if(!c)return;
-  const saved=studyReportSaved(c);b.disabled=saved;b.classList.toggle('primary',!saved);b.classList.toggle('study-add-saved',saved);b.textContent=(saved?'✓ ':'＋ ')+tr(saved?'studyInDictionary':'studyAdd');
+  const saved=studyReportSaved(c);b.disabled=saved;b.classList.toggle('primary',!saved);b.classList.toggle('study-add-saved',saved);b.textContent=(saved?'✓ ':'+ ')+tr(saved?'studyAlreadySaved':'studyAdd');
  });
- const batch=document.getElementById('study-batch');if(view==='result'&&batch)batch.innerHTML=studyBatchInner(state.history);
+ if(view==='result'){
+  const batch=document.getElementById('study-batch');if(batch)batch.innerHTML=studyBatchInner(state.history);
+  const next=document.getElementById('study-next-step');if(next){
+   const focused=next.contains?.(document.activeElement);
+   next.innerHTML=studyNextStepInner(state.history);
+   if(focused)next.querySelector?.('button')?.focus();
+  }
+ }
 }
 function saveReportCards(cards){
  const entries=[];let added=0;
@@ -383,12 +405,12 @@ function saveReportCards(cards){
  refreshReportStudy();
  return {ids:entries.map(e=>e.id),saved,added};
 }
-function notifyStudySaved(already=false,ids=[]){
+function notifyStudySaved(added=0,ids=[],bulk=false){
  const el=document.getElementById('toast');
  if(!el)return;
  studyToastIds=[...ids];
  clearTimeout(toastTimer);
- el.innerHTML='<div class="study-toast-content"><span>'+esc(tr(already?'studyAlreadySaved':'studySaved'))+'</span><div class="study-toast-actions"><button type="button" class="study-toast-action" data-toast-study="practice">'+esc(tr('studyToastPractice'))+'</button><button type="button" class="study-toast-action" data-toast-study="dictionary">'+esc(tr('studyOpenDictionary'))+'</button></div></div>';
+ el.innerHTML='<div class="study-toast-content"><span>'+esc(added?tr('studySaved')+(bulk?': '+added:''):tr('studyAlreadySaved'))+'</span><div class="study-toast-actions"><button type="button" class="study-toast-action" data-toast-study="practice">'+esc(tr('studyToastPractice'))+'</button><button type="button" class="study-toast-action" data-toast-study="dictionary">'+esc(tr('studyToastDictionary'))+'</button></div></div>';
  el.hidden=false;
  const hide=()=>{if(el.contains?.(document.activeElement)){toastTimer=setTimeout(hide,2000);return}el.hidden=true;};
  toastTimer=setTimeout(hide,8000);
@@ -400,17 +422,21 @@ function dismissStudyToast(){
 function saveStudyCard(key){
  const card=studyCardForKey(key);if(!card)return;
  const r=saveReportCards([card]);
- if(r.saved)notifyStudySaved(!r.added,r.ids);else notify(tr('studyStorageWarning'));
+ if(r.saved)notifyStudySaved(r.added,r.ids);else notify(tr('studyStorageWarning'));
 }
 function saveStudyBatch(action){
- if(view!=='result'||!['selected','all','practice'].includes(action))return;
+ if(view!=='result'||!['selected','all','practice','practice-all'].includes(action))return;
  const rows=studyBatchRows();
  const unsaved=rows.filter(r=>!studyReportSaved(r.card));
- const chosen=action==='all'?rows:action==='practice'&&!unsaved.length?rows:unsaved.filter(r=>studyBatchSelected.has(r.key));
+ const chosen=action==='all'||action==='practice-all'?rows:action==='practice'&&!unsaved.length?rows:unsaved.filter(r=>studyBatchSelected.has(r.key));
  if(!chosen.length)return;
  const r=saveReportCards(chosen.map(row=>row.card));
  if(!r.saved){notify(tr('studyStorageWarning'));return;}
- if(action==='practice')openStudySelection(r.ids);else notifyStudySaved(!r.added,r.ids);
+ if(action==='practice'||action==='practice-all'){
+  openStudySelection(r.ids);
+  // A direct start already fulfils the practice action; do not offer to restart the round.
+  if(r.added)notify(tr('studySaved')+': '+r.added);
+ }else notifyStudySaved(r.added,r.ids,true);
 }
 function showDictionary(){
  if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo'].includes(view)?view:'home';studyDraft=null;studyQuery='';studySourceFilter='all';}

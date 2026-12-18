@@ -297,7 +297,7 @@ function resultPage(){
   const retryUsed=hist.some(h=>h.attempt===2);
   let out=`<div class="stack">${printHeading()}<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
-  ${studySummary(sums)}${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
+  ${studySummary(sums)}${studyNextStep(hist)}${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
   for(let i=0;i<4;i++){const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
     for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+scoreBar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
     out+='</div>';

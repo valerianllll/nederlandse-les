@@ -31,7 +31,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    // controls and all report panels independently of the root scroll width.
    const reportContentFits=async phase=>{const bad=await page.evaluate(()=>{
       const w=document.documentElement.clientWidth,app=document.querySelector('#app'),out=[];
-      for(const e of app.querySelectorAll('button,select,.panel,.priority-item,.study-plan-grid article,.study-suggestion')){
+      for(const e of app.querySelectorAll('button,select,.panel,.priority-item,.study-plan-grid article,.study-suggestion,.study-next-step')){
         const r=e.getBoundingClientRect();if(r.width>1&&r.height>1&&(r.left<-1||r.right>w+1))out.push({kind:'control',tag:e.tagName,cls:String(e.className),right:r.right,left:r.left});
       }
       const walker=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
@@ -221,7 +221,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    // Save from the demo without creating a test result. The sample uses a distinct card.
    const sampleCard=page.locator('details.error-item').first();
    if(await sampleCard.getAttribute('open')===null)await sampleCard.locator('summary').first().click();
-   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());assert((await sampleCard.locator('[data-study-card]').innerText()).includes('В словаре'));
+   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());assert((await sampleCard.locator('[data-study-card]').innerText()).includes('Уже в словаре'));
    assert((await page.locator('#toast').innerText()).includes('Сохранено'));await noOverflow('saved toast');
    await page.locator('[data-toast-study="dictionary"]').click();
    assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('vocabulary from report');
@@ -273,7 +273,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    }
 
    await reportCard.click();assert(await reportCard.isDisabled());
-   await noOverflow('real learning report');assert((await page.locator('#toast').innerText()).includes('Перейти к словарю'));
+   await noOverflow('real learning report');assert((await page.locator('#toast').innerText()).includes('К словарю'));
    await page.locator('[data-toast-study="dictionary"]').click();
    assert.equal(await page.locator('.vocab-entry').count(),2);
    assert((await page.locator('.vocab-entry').first().innerText()).includes('de huisarts'));
@@ -297,10 +297,15 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('[data-action=studyBack]').first().click();
    await page.locator('[data-study-batch-key="0-0-1-1"]').check();await page.locator('[data-study-batch-action="selected"]').click();
    assert(await page.locator('[data-study-batch-key="0-0-1-1"]').isDisabled());
-   await page.locator('[data-toast-study="practice"]').click();assert.equal(await page.locator('.practice-prompt').innerText(),'morgen ga ik');
+   await page.locator('[data-toast-study="practice"]').click();assert.equal(await page.locator('.practice-prompt').innerText(),'morgen ga ik naar mijn werk');
    await page.locator('[data-action=studyBackDictionary]').first().click();
    await page.locator('[data-action=studyBack]').first().click();
-   await page.locator('[data-study-batch-action="all"]').click();
+   const countBeforeBulk=await page.locator('[data-study-batch-key]:not(:disabled)').count();
+   const quickAdd=page.locator('#study-next-step [data-study-batch-action="all"]');
+   assert((await quickAdd.innerText()).includes('('+countBeforeBulk+')'));
+   await quickAdd.click();
+   assert((await page.locator('#toast').innerText()).includes('Сохранено: '+countBeforeBulk));
+   assert(await page.locator('#study-next-step [data-study-batch-action="practice-all"]').isVisible());
    assert.equal(await page.locator('[data-study-batch-key]:not(:disabled)').count(),0);
    assert.equal(await page.locator('[data-study-batch-action="selected"]').count(),0);
    const reportCount=await page.locator('[data-study-batch-key]').count();

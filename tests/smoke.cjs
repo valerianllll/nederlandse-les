@@ -204,7 +204,7 @@ assert(learner.el('app').innerHTML.includes('Пока недостаточно �
 assert(learner.el('app').innerHTML.includes('data-study-card="0-0-6-1"'));
 const testStateBeforeCard=lr('JSON.stringify(state)');
 lr('saveStudyCard("0-0-6-1")');
-assert(learner.el('toast').innerHTML.includes('Сохранено'));assert(learner.el('toast').innerHTML.includes('Перейти к словарю'));
+assert(learner.el('toast').innerHTML.includes('Сохранено'));assert(learner.el('toast').innerHTML.includes('К словарю'));
 lr('saveStudyCard("0-0-6-1")');assert(learner.el('toast').innerHTML.includes('Уже в словаре'));
 assert.equal(lr('vocabulary.entries.length'),2);
 assert.equal(lr('vocabulary.entries[0].term'),'de huisarts');
@@ -370,7 +370,7 @@ li('revealFlashcard();nextStudyCard("confident");backFromPractice();leaveDiction
 assert.equal(li('view'),'result');assert.equal(li('vocabulary.entries[0].progress.streak'),1);
 li('changeStudyBatchSelection("0-0-1-1",true);saveStudyBatch("practice")');
 assert.equal(li('view'),'practice');assert.equal(li('studyRound.ids.length'),1);
-assert.equal(li('studyCurrentCard(studyRound).entry.term'),'morgen ga ik');
+assert.equal(li('studyCurrentCard(studyRound).entry.term'),'morgen ga ik naar mijn werk');
 li('backFromPractice();leaveDictionary();saveStudyBatch("all")');
 assert.equal(li('vocabulary.entries.length'),3);
 assert(li('studyReportCandidates().every(r=>studyReportSaved(r.card))'));
@@ -396,3 +396,41 @@ assert.equal(di('vocabulary.status'),'unavailable');
 assert(!di('studyReportSaved(studyReportCandidates()[0].card)'));
 assert(dedupe.el('toast').textContent.includes(di('tr("studyStorageWarning")')));
 console.log('PASS: selective/bulk report saves, four languages, no automatic or mid-test saving, scoped practice, source filters, preserved progress, deduplication and storage failure.');
+
+// Early call to action, explicit new-card count, no duplicate aliases or altered old progress.
+const nextStep=makeContext(new Map()),ns=nextStep.run;
+ns('setLanguage("ru");start();choose(0,4);choose(1,4);choose(2,4);finishTest("stopped")');
+assert(nextStep.el('app').innerHTML.indexOf('id="study-next-step"')<nextStep.el('app').innerHTML.indexOf('id="error-review"'));
+assert(ns('studyNextStepInner().includes(esc(tr("studyNextStepAdd")+" (3)"))'));
+assert.equal(ns('vocabulary.entries.length'),0);
+for(const l of ['ru','uk','nl','en']){
+ ns('setLanguage('+JSON.stringify(l)+')');
+ assert(ns('studyNextStepInner().includes(esc(tr("studyNextStepPrompt")))'));
+ assert(ns('studyNextStepInner().includes(esc(tr("studyDictionary")))'));
+}
+ns('setLanguage("ru");saveStudyCard("0-0-0-1")');
+assert(nextStep.el('toast').innerHTML.includes('Сохранено'));
+assert(!nextStep.el('toast').innerHTML.includes('Сохранено:'));
+assert(ns('studyNextStepInner().includes(esc(tr("studyNextStepAdd")+" (2)"))'));
+ns('saveStudyBatch("all")');
+assert(nextStep.el('toast').innerHTML.includes('Сохранено: 2'));
+assert.equal(ns('studyToastIds.length'),3);
+assert.equal(ns('vocabulary.entries.length'),3);
+assert(ns('studyNextStepInner().includes("practice-all")'));
+assert(ns('studyNextStepInner().includes(esc(tr("studyBatchReady")))'));
+assert(ns('studyBatchInner().includes(esc(tr("studyAlreadySaved")))'));
+ns('saveStudyBatch("practice-all")');
+assert.equal(ns('view'),'practice');assert.equal(ns('studyRound.ids.length'),3);
+ns('backFromPractice();leaveDictionary();start()');
+assert(!nextStep.el('app').innerHTML.includes('id="study-next-step"'));
+ns('finishTest("stopped")');assert(!ns('studyNextStep()'));
+const olderCard=makeContext(new Map()),oc=olderCard.run;
+oc('vocabulary.add({term:"morgen ga ik",meanings:{ru:"мой перевод"},example:"",topic:"",source:{kind:"manual"}});vocabulary.record(vocabulary.entries[0].id,"confident");start();choose(1,4);finishTest("stopped")');
+assert(oc('studyReportSaved(studyReportCandidates()[0].card)'));
+oc('saveStudyBatch("all")');assert.equal(oc('vocabulary.entries.length'),1);
+assert.equal(oc('vocabulary.entries[0].meanings.ru'),'мой перевод');
+assert.equal(oc('vocabulary.entries[0].progress.streak'),1);
+assert.equal(oc('STUDY_CARDS[2][2].term'),'ik heb er twee');
+assert.equal(oc('STUDY_CARDS[3][4].term'),'volgens de planning zou de trein vertrekken');
+assert(oc('Object.entries(STUDY_CARD_TERM_ALIASES).every(([old,current])=>studyReportSameTerm(old,current))'));
+console.log('PASS: early report save/practice, precise newly saved count, localized labels, complete constructs and legacy alias dedupe.');

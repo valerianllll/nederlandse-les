@@ -23,3 +23,13 @@
  .study-toast-content{gap:8px}
  #toast .study-toast-actions{width:100%}
 }
+/* One compact next step before the detailed report. */
+.study-next-step{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:16px 18px;border:1px solid #c7d9c4;background:#f0f6ee;border-radius:14px;min-width:0}
+.study-next-step>p{color:var(--deep);font-weight:650;flex:1 1 270px;line-height:1.55;overflow-wrap:anywhere}
+.study-next-actions{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.study-next-actions button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+@media (max-width:560px){
+ .study-next-step{padding:14px;gap:10px;display:grid;grid-template-columns:minmax(0,1fr)}
+ .study-next-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .study-next-actions button{min-height:48px;width:100%}
+}

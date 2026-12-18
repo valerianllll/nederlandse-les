@@ -1,10 +1,17 @@
 'use strict';
 // Original learning cards keyed by level and item concept. All three parallel forms
 // share the concept; cards teach it without copying a correct option from the test.
+// Old report-card terms remain aliases only for duplicate detection; persisted personal cards are not overwritten.
+const STUDY_CARD_TERM_ALIASES=Object.freeze({
+ 'morgen ga ik':'morgen ga ik naar mijn werk',
+ 'er twee':'ik heb er twee',
+ 'waarmee ik samenwerk':'de organisatie waarmee ik samenwerk',
+ 'volgens de planning zou':'volgens de planning zou de trein vertrekken'
+});
 // Fields: Dutch expression | Dutch explanation | Russian | Ukrainian | English | Dutch example
 const STUDY_CARD_ROWS=[
 `wonen in|ergens je huis hebben|жить в|жити в|to live in|Mijn ouders wonen in een dorp.
-morgen ga ik|de volgende dag vertrek ik|завтра я поеду / пойду|завтра я піду / поїду|tomorrow I will go|Morgen ga ik naar mijn werk.
+morgen ga ik naar mijn werk|ik ga de volgende dag naar mijn werk|завтра я пойду / поеду на работу|завтра я піду / поїду на роботу|tomorrow I will go to work|Morgen ga ik naar de dokter.
 haar kinderen|de kinderen die zij heeft|её дети|її діти|her children|Zij brengt haar kinderen naar school.
 geen koffie|zonder koffie|никакого кофе / без кофе|жодної кави / без кави|no coffee|Ik drink geen koffie, maar wel thee.
 moeten werken|verplicht zijn om te werken|должен работать|мусити працювати|to have to work|Wij moeten morgen werken.
@@ -45,7 +52,7 @@ de technische storing|een probleem waardoor iets technisch niet werkt|техни
 vanaf spoor vijf|van het vijfde spoor|с пятого пути (на станции)|з п’ятої колії (на станції)|from platform five|De trein vertrekt vanaf spoor vijf.`,
 `worden geopend|open gemaakt worden|быть открытым (в пассиве: открывается)|бути відкритим (пасив: відкривається)|to be opened|De bibliotheek wordt volgend jaar geopend.
 de vrouw die hier woont|de vrouw die op deze plek woont|женщина, которая здесь живёт|жінка, яка тут живе|the woman who lives here|De vrouw die hier woont werkt in een ziekenhuis.
-er twee|twee van de eerder genoemde dingen|два из них|два з них|two of them|Ik heb vijf appels en eet er twee.
+ik heb er twee|ik heb twee van de eerder genoemde dingen|у меня их два / две|у мене їх два / дві|I have two of them|Heb je pennen nodig? Ik heb er twee.
 hoewel ik moe ben|ook al ben ik moe|хотя я устал(а)|хоча я втомився / втомилася|although I am tired|Hoewel ik moe ben, ga ik wandelen.
 proberen te oefenen|je best doen om te oefenen|пытаться практиковаться|намагатися практикуватися|to try to practise|Ik probeer elke dag Nederlands te oefenen.
 hoe laat de vergadering begint|op welk tijdstip de vergadering start|во сколько начинается собрание|о котрій годині починається нарада|what time the meeting starts|Weet je hoe laat de vergadering begint?
@@ -65,9 +72,9 @@ bezig zijn met|met iets aan het werk zijn|заниматься чем-либо|�
 het voorstel|een idee dat je aan anderen voorlegt|предложение|пропозиція|the proposal|Eva heeft een voorstel voor het teamoverleg.`,
 `als ik het had geweten|in de denkbeeldige situatie dat ik het wist (verleden)|если бы я это знал(а)|якби я це знав / знала|if I had known|Als ik het had geweten, was ik eerder gekomen.
 worden beoordeeld|een beoordeling krijgen|быть оценённым / рассмотренным|бути оціненим / розглянутим|to be assessed / evaluated|De aanvragen moeten worden beoordeeld.
-waarmee ik samenwerk|met wie of wat ik samenwerk (bij een organisatie)|с которой я сотрудничаю|з якою я співпрацюю|with which I collaborate|De organisatie waarmee ik samenwerk groeit snel.
+de organisatie waarmee ik samenwerk|de organisatie die samen met mij werkt|организация, с которой я сотрудничаю|організація, з якою я співпрацюю|the organisation I work with|De organisatie waarmee ik samenwerk groeit snel.
 hebben kunnen versturen|in staat zijn geweest iets te versturen|смочь отправить (в прошедшем)|змогти надіслати (у минулому)|to have been able to send|Ik heb de documenten op tijd kunnen versturen.
-volgens de planning zou|zoals eerder afgesproken of aangekondigd|по плану должен был / предполагалось, что|за планом мав / передбачалося, що|was scheduled to / was expected to|Volgens de planning zou de trein om tien uur vertrekken.
+volgens de planning zou de trein vertrekken|het was de bedoeling dat de trein zou vertrekken|по плану поезд должен был отправиться|за планом потяг мав вирушити|the train was scheduled to leave|Volgens de planning zou de trein om tien uur vertrekken.
 hoger uitvallen dan verwacht|uiteindelijk hoger zijn dan men dacht|оказаться выше, чем ожидалось|виявитися вищим, ніж очікувалося|to turn out higher than expected|De kosten vielen hoger uit dan verwacht.
 nauwelijks|bijna niet of bijna geen|едва / почти не|ледь / майже не|hardly / scarcely|Ik had nauwelijks tijd om te eten.
 terecht|met een goede reden, gerechtvaardigd|справедливо / обоснованно|справедливо / обґрунтовано|rightly / justifiably|De klant klaagde terecht over de fout.
@@ -88,3 +95,4 @@ const STUDY_CARDS=STUDY_CARD_ROWS.map(level=>level.split('\n').map(line=>{
  const [term,nl,ru,uk,en,example]=line.split('|');
  return {term,meanings:{nl,ru,uk,en},example};
 }));
+
