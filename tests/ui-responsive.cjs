@@ -221,9 +221,9 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    // Save from the demo without creating a test result. The sample uses a distinct card.
    const sampleCard=page.locator('details.error-item').first();
    if(await sampleCard.getAttribute('open')===null)await sampleCard.locator('summary').first().click();
-   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());assert((await sampleCard.locator('[data-study-card]').innerText()).includes('Уже в словаре'));
+   await sampleCard.locator('[data-study-card]').click();assert(await sampleCard.locator('[data-study-card]').isDisabled());assert((await sampleCard.locator('[data-study-card]').innerText()).includes('В словаре'));
    assert((await page.locator('#toast').innerText()).includes('Сохранено'));await noOverflow('saved toast');
-   await page.locator('[data-toast-study]').click();
+   await page.locator('[data-toast-study="dictionary"]').click();
    assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('vocabulary from report');
    // Remove only the local synthetic sample card.
    page.once('dialog',d=>d.accept());await page.locator('.vocab-entry').first().locator('[data-study-delete]').click();
@@ -274,12 +274,40 @@ const screenshots=process.env.TEST_SCREENSHOTS;
 
    await reportCard.click();assert(await reportCard.isDisabled());
    await noOverflow('real learning report');assert((await page.locator('#toast').innerText()).includes('Перейти к словарю'));
-   await page.locator('[data-toast-study]').click();
+   await page.locator('[data-toast-study="dictionary"]').click();
    assert.equal(await page.locator('.vocab-entry').count(),2);
    assert((await page.locator('.vocab-entry').first().innerText()).includes('de huisarts'));
    await noOverflow('saved real error');
+   await page.locator('#study-source-filter').selectOption('test');assert.equal(await page.locator('.vocab-entry').count(),1);
+   await page.locator('#study-source-filter').selectOption('manual');assert.equal(await page.locator('.vocab-entry').count(),1);
+   await page.locator('#study-source-filter').selectOption('all');assert.equal(await page.locator('.vocab-entry').count(),2);
+   await page.locator('[data-action=studyBack]').first().click();
+   assert(await page.locator('#study-batch').isVisible());
+   assert(await page.locator('[data-study-batch-key="0-0-6-1"]').isDisabled());
+   assert(await page.locator('[data-study-batch-action="selected"]').isDisabled());
+   const selectedBatch=page.locator('[data-study-batch-key="0-0-0-1"]');
+   await selectedBatch.check();assert(await page.locator('[data-study-batch-action="practice"]').isEnabled());
+   await noOverflow('report batch selected');await reportContentFits('report batch selected');
+   await page.locator('[data-study-batch-action="practice"]').click();
+   assert.equal(await page.locator('.practice-prompt').innerText(),'wonen in');
+   await page.locator('[data-action=studyShowAnswer]').click();assert((await page.locator('#study-model').innerText()).includes('Mijn ouders wonen in een dorp.'));
+   await page.locator('[data-action=studyConfident]').click();assert.equal(await page.locator('.stat-total strong').innerText(),'1');
+   await page.locator('[data-action=studyBackDictionary]').first().click();
+   assert.equal(await page.locator('.vocab-entry').count(),3);
+   await page.locator('[data-action=studyBack]').first().click();
+   await page.locator('[data-study-batch-key="0-0-1-1"]').check();await page.locator('[data-study-batch-action="selected"]').click();
+   assert(await page.locator('[data-study-batch-key="0-0-1-1"]').isDisabled());
+   await page.locator('[data-toast-study="practice"]').click();assert.equal(await page.locator('.practice-prompt').innerText(),'morgen ga ik');
+   await page.locator('[data-action=studyBackDictionary]').first().click();
+   await page.locator('[data-action=studyBack]').first().click();
+   await page.locator('[data-study-batch-action="all"]').click();
+   assert.equal(await page.locator('[data-study-batch-key]:not(:disabled)').count(),0);
+   assert.equal(await page.locator('[data-study-batch-action="selected"]').count(),0);
+   const reportCount=await page.locator('[data-study-batch-key]').count();
+   await page.locator('[data-toast-study="dictionary"]').click();
+   assert.equal(await page.locator('.vocab-entry').count(),reportCount+1);
    await page.reload(); // On production dictionary URL is preserved; local test can navigate from home.
-   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nederlandse-les-vocabulary-v1')).entries.length),2);
+   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('nederlandse-les-vocabulary-v1')).entries.length),reportCount+1);
    if([320,390,1440].includes(width)){
      for(const l of ['ru','nl','uk','en']){
        await page.goto(URL+(l==='ru'?'':l+'/')+'about/');
@@ -297,7 +325,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
          else{await page.locator('.seo-example-answer summary').click();assert(await page.locator('.seo-example-answer p').first().isVisible());await noOverflow('public practice example '+l)}
          // Public pages link directly to the real app and retain local vocabulary.
          await page.locator('.method-intro a.primary').click();
-         if(kind==='dictionary'){await page.locator('.vocab-entry').first().waitFor({state:'visible'});assert.equal(await page.locator('.vocab-entry').count(),2);await noOverflow('dictionary entry '+l)}
+         if(kind==='dictionary'){await page.locator('.vocab-entry').first().waitFor({state:'visible'});assert.equal(await page.locator('.vocab-entry').count(),reportCount+1);await noOverflow('dictionary entry '+l)}
          else{await page.locator('[data-study-mode]').first().waitFor({state:'visible'});assert.equal(await page.locator('[data-study-mode]').count(),3);await noOverflow('practice entry '+l)}
          assert.equal(await page.locator('html').getAttribute('lang'),l);
        }

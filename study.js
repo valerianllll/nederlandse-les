@@ -26,6 +26,19 @@ Object.assign(WORDS,{
  studyExportExample:['Voorbeeld','Пример','Приклад','Example'],
  studyExportStatus:['Status','Статус','Статус','Status'],
  studyRoundAttempts:['Kaarten (met herhalingen)','Карточек (с повторами)','Карток (з повторами)','Cards (including reviews)'],
+ studyInDictionary:['In je woordenlijst','В словаре','У словнику','In vocabulary'],
+ studyToastPractice:['Oefenen','Тренировать','Тренувати','Practise'],
+ studyBatchTitle:['Woorden en uitdrukkingen om te oefenen','Слова и выражения для практики','Слова й вирази для практики','Words and expressions to practise'],
+ studyBatchHint:['Kies wat je wilt onthouden uit je foutenanalyse. Bewaar de keuzes in je eigen woordenlijst en oefen ze meteen.','Выберите полезные выражения из ваших ошибок. Сохраните их в личном словаре и сразу потренируйте.','Оберіть корисні вирази зі своїх помилок. Збережіть їх у власному словнику й одразу потренуйте.','Choose useful expressions from your errors. Save them to your vocabulary and practise straight away.'],
+ studyBatchEmpty:['Geen uitdrukkingen uit beantwoorde fouten om te bewaren. Je kunt zelf woorden aan je woordenlijst toevoegen.','Нет выражений из допущенных ошибок для сохранения. Вы можете добавить слова вручную.','Немає виразів із допущених помилок для збереження. Ви можете додати слова вручну.','No expressions from answered errors to save. You can add words manually.'],
+ studyBatchSelected:['Geselecteerd','Выбрано','Вибрано','Selected'],
+ studyBatchAddSelected:['Selectie toevoegen','Добавить выбранные','Додати вибрані','Add selected'],
+ studyBatchAddAll:['Alle aandachtspunten toevoegen','Добавить все слабые','Додати всі слабкі','Add all weak items'],
+ studyBatchAddPractice:['Toevoegen en oefenen','Добавить и тренировать','Додати й тренувати','Add and practise'],
+ studyBatchScope:['Woorden uit je rapport','Слова из отчёта','Слова зі звіту','Words from your report'],
+ studyBatchReady:['Deze uitdrukkingen staan al in je woordenlijst.','Эти выражения уже в вашем словаре.','Ці вирази вже у вашому словнику.','These expressions are already in your vocabulary.'],
+ studySourceLabel:['Herkomst','Источник','Джерело','Source'],
+ studySourceAll:['Alle bronnen','Все источники','Усі джерела','All sources'],
  studyAlreadySaved:['Al in je woordenlijst','Уже в словаре','Уже у словнику','Already in your vocabulary'],
  studyOpenDictionary:['Naar woordenlijst','Перейти к словарю','Перейти до словника','Go to vocabulary'],
  studyConfident:['Ik wist het','Ответил(а) уверенно','Відповів(-ла) впевнено','I knew it'],
@@ -48,7 +61,7 @@ Object.assign(WORDS,{
  studyExample:['Voorbeeldzin (optioneel)','Пример (необязательно)','Приклад (необов’язково)','Example sentence (optional)'],
  studyTopic:['Onderwerp (optioneel)','Тема (необязательно)','Тема (необов’язково)','Topic (optional)'],
  studySourceManual:['Zelf toegevoegd','Добавлено вручную','Додано вручну','Added manually'],
- studySourceTest:['Uit je foutenanalyse','Из разбора ошибки','Із розбору помилки','From your error review'],
+ studySourceTest:['Uit een testfout','Из ошибки теста','Із помилки тесту','From a test error'],
  studySourceDemo:['Uit het voorbeeldrapport','Из примера отчёта','Із прикладу звіту','From the sample report'],
  studyEdit:['Bewerken','Редактировать','Редагувати','Edit'],
  studyDelete:['Verwijderen','Удалить','Видалити','Delete'],
@@ -196,6 +209,7 @@ class LocalVocabulary{
  remove(id){const i=this.entries.findIndex(e=>e.id===id);if(i<0)return null;this.entries.splice(i,1);return {saved:this.persist()}}
 }
 let vocabulary=null,studyReturn='home',studyDraft=null,studyQuery='',studyRound=null,studyPracticeTopic='all',studyPracticeMode='flashcards';
+let studySourceFilter='all',studyPracticeIds=[],studyBatchState=null,studyBatchSelected=new Set(),studyToastIds=[];
 function setupVocabulary(){
  try{vocabulary=new LocalVocabulary(localStorage);vocabulary.load()}
  catch{vocabulary=new LocalVocabulary({getItem(){throw Error()},setItem(){throw Error()}});vocabulary.status='unavailable'}
@@ -237,7 +251,7 @@ function studyTopicGroups(entries=vocabulary.entries){
  return [...groups.values()].sort((a,b)=>a.key==='none'?1:b.key==='none'?-1:a.label.localeCompare(b.label,lang));
 }
 function studyScopeEntries(topic=studyPracticeTopic){
- return topic==='all'?vocabulary.entries:vocabulary.entries.filter(e=>studyTopicKey(e)===topic);
+ return topic==='all'?vocabulary.entries:topic==='selection'?vocabulary.entries.filter(e=>studyPracticeIds.includes(e.id)):vocabulary.entries.filter(e=>studyTopicKey(e)===topic);
 }
 function studyCounts(entries=vocabulary.entries){
  const count={total:entries.length,new:0,learning:0,known:0};
@@ -286,48 +300,120 @@ function studyMeaningMarkup(entry){
  const m=studyMeaning(entry,lang);
  return '<span lang="'+esc(m.language)+'">'+esc(m.text)+'</span>'+(m.language!==lang?' <small class="tag">'+esc(StudyLanguages[m.language])+'</small>':'');
 }
-function studyReportMatch(card){
- const term=studyNormalize(card.term);
- return vocabulary.entries.find(entry=>{
-  const saved=studyNormalize(entry.term);
-  if(saved===term)return true;
-  // A manually saved noun may omit its article. Keep distinct explicit articles separate.
-  const bare=t=>t.replace(/^(de|het|een)\s+/,'');
-  return bare(saved)===bare(term)&&(bare(saved)===saved||bare(term)===term);
- });
+function studyReportSameTerm(a,b){
+ const term=studyNormalize(a),saved=studyNormalize(b);
+ if(saved===term)return true;
+ // A manually saved noun may omit its article. Keep distinct explicit articles separate.
+ const bare=t=>t.replace(/^(de|het|een)\s+/,'');
+ return bare(saved)===bare(term)&&(bare(saved)===saved||bare(term)===term);
 }
+function studyReportMatch(card){return vocabulary.entries.find(entry=>studyReportSameTerm(card.term,entry.term))}
 function studyReportSaved(card){return !!studyReportMatch(card)&&vocabulary.status!=='unavailable'}
 function studySuggestion(card,key){
  if(!card||!vocabulary)return '';
  const saved=studyReportSaved(card);
- return '<div class="study-suggestion no-print"><div><small>'+esc(tr('studyRelated'))+'</small><b lang="nl">'+esc(card.term)+'</b><p>'+studyMeaningMarkup(card)+'</p></div><button type="button" class="study-add '+(saved?'study-add-saved':'primary')+'" data-study-card="'+esc(key)+'" '+(saved?'disabled':'')+'>'+esc((saved?'✓ ':'＋ ')+tr(saved?'studyAlreadySaved':'studyAdd'))+'</button></div>';
+ return '<div class="study-suggestion no-print"><div><small>'+esc(tr('studyRelated'))+'</small><b lang="nl">'+esc(card.term)+'</b><p>'+studyMeaningMarkup(card)+'</p></div><button type="button" class="study-add '+(saved?'study-add-saved':'primary')+'" data-study-card="'+esc(key)+'" '+(saved?'disabled':'')+'>'+esc((saved?'✓ ':'＋ ')+tr(saved?'studyInDictionary':'studyAdd'))+'</button></div>';
 }
 function studyCardForKey(key){
  if(/^demo-[0-3]$/.test(key)&&view==='demo')return studyFromDemo(Number(key.slice(-1)));
  if(view!=='result'||!/^([0-3])-([0-2])-([0-9]|1[0-9])-([12])$/.test(key))return null;
  const [level,variant,j,attempt]=key.split('-').map(Number);
  const h=state?.history?.find(x=>x.level===level&&x.variant===variant&&x.attempt===attempt);
- if(!h||h.answers[j]===null||h.answers[j]===bank(level,variant)[j].k)return null;
+ if(!h||h.answers[j]===null||h.answers[j]===undefined||h.answers[j]===bank(level,variant)[j].k)return null;
  return studyFromTest(h,j);
 }
-function notifyStudySaved(already=false){
+// The list mirrors the actual error review, with repeated units collapsed across attempts.
+function studyReportCandidates(hist=state?.history||[]){
+ const rows=[];
+ for(const h of hist)bank(h.level,h.variant).forEach((q,j)=>{
+  const a=h.answers[j];if(a===null||a===undefined||a===q.k)return;
+  const card=studyFromTest(h,j);if(!card||rows.some(r=>studyReportSameTerm(r.card.term,card.term)))return;
+  rows.push({key:reportKey(h.level,h.variant,j)+'-'+h.attempt,card});
+ });
+ return rows;
+}
+function studyBatchRows(hist){
+ if(studyBatchState!==state){studyBatchState=state;studyBatchSelected.clear()}
+ const rows=studyReportCandidates(hist);
+ const keys=new Set(rows.filter(r=>!studyReportSaved(r.card)).map(r=>r.key));
+ for(const k of studyBatchSelected)if(!keys.has(k))studyBatchSelected.delete(k);
+ return rows;
+}
+function studyBatchInner(hist){
+ const rows=studyBatchRows(hist);
+ if(!rows.length)return '<p class="hint">'+esc(tr('studyBatchEmpty'))+'</p>'+button(tr('studyOpenDictionary'),'studyDictionary','secondary');
+ const unsaved=rows.filter(r=>!studyReportSaved(r.card)),selected=studyBatchSelected.size;
+ return '<p class="hint">'+esc(tr('studyBatchHint'))+'</p><div class="study-batch-list" role="group" aria-label="'+esc(tr('studyBatchTitle'))+'">'+rows.map(({key,card})=>{
+  const saved=studyReportSaved(card),topic=studyTopicName(card);
+  return '<label class="study-batch-row'+(saved?' is-saved':'')+'"><input type="checkbox" data-study-batch-key="'+esc(key)+'" '+(saved||studyBatchSelected.has(key)?'checked ':'')+(saved?'disabled':'')+'><span class="study-batch-copy"><strong lang="nl">'+esc(card.term)+'</strong><span>'+studyMeaningMarkup(card)+'</span>'+(topic?'<small>'+esc(topic)+'</small>':'')+'</span>'+(saved?'<span class="tag study-batch-saved">✓ '+esc(tr('studyInDictionary'))+'</span>':'')+'</label>';
+ }).join('')+'</div><p class="hint" id="study-batch-count" aria-live="polite">'+esc(unsaved.length?tr('studyBatchSelected')+': '+selected+'/'+unsaved.length:tr('studyBatchReady'))+'</p><div class="study-batch-actions">'+
+ (unsaved.length?'<button type="button" data-study-batch-action="selected" class="secondary" '+(selected?'':'disabled')+'>'+esc(tr('studyBatchAddSelected'))+'</button><button type="button" data-study-batch-action="all" class="secondary">'+esc(tr('studyBatchAddAll'))+'</button><button type="button" data-study-batch-action="practice" class="primary" '+(selected?'':'disabled')+'>'+esc(tr('studyBatchAddPractice'))+'</button>':'<button type="button" data-study-batch-action="practice" class="primary">'+esc(tr('studyToastPractice'))+'</button>')+'</div>';
+}
+function studyBatchSection(hist){
+ return '<section class="panel stack study-batch no-print"><h2>'+esc(tr('studyBatchTitle'))+'</h2><div class="stack" id="study-batch">'+studyBatchInner(hist)+'</div></section>';
+}
+function changeStudyBatchSelection(key,checked){
+ if(view!=='result')return;
+ const rows=studyBatchRows(),row=rows.find(r=>r.key===key);
+ if(!row||studyReportSaved(row.card))return;
+ if(checked)studyBatchSelected.add(key);else studyBatchSelected.delete(key);
+ const count=document.getElementById('study-batch-count');
+ if(count)count.textContent=tr('studyBatchSelected')+': '+studyBatchSelected.size+'/'+rows.filter(r=>!studyReportSaved(r.card)).length;
+ document.querySelectorAll('[data-study-batch-action="selected"],[data-study-batch-action="practice"]').forEach(b=>b.disabled=!studyBatchSelected.size);
+}
+function refreshReportStudy(){
+ document.querySelectorAll('[data-study-card]').forEach(b=>{
+  const c=studyCardForKey(b.dataset.studyCard);if(!c)return;
+  const saved=studyReportSaved(c);b.disabled=saved;b.classList.toggle('primary',!saved);b.classList.toggle('study-add-saved',saved);b.textContent=(saved?'✓ ':'＋ ')+tr(saved?'studyInDictionary':'studyAdd');
+ });
+ const batch=document.getElementById('study-batch');if(view==='result'&&batch)batch.innerHTML=studyBatchInner(state.history);
+}
+function saveReportCards(cards){
+ const entries=[];let added=0;
+ for(const card of cards){
+  let entry=studyReportMatch(card);
+  if(!entry){
+   entry=studyCleanEntry({...card,id:crypto.randomUUID(),progress:studyDefaultProgress()});
+   if(!entry)continue;
+   vocabulary.entries.unshift(entry);added++;
+  }
+  if(!entries.some(e=>e.id===entry.id))entries.push(entry);
+ }
+ const saved=entries.length>0&&(!added&&vocabulary.status==='ok'||vocabulary.persist());
+ refreshReportStudy();
+ return {ids:entries.map(e=>e.id),saved,added};
+}
+function notifyStudySaved(already=false,ids=[]){
  const el=document.getElementById('toast');
  if(!el)return;
+ studyToastIds=[...ids];
  clearTimeout(toastTimer);
- el.innerHTML='<div class="study-toast-content"><span>'+esc(tr(already?'studyAlreadySaved':'studySaved'))+'</span><button type="button" class="study-toast-action" data-toast-study="1">'+esc(tr('studyOpenDictionary'))+'</button></div>';
+ el.innerHTML='<div class="study-toast-content"><span>'+esc(tr(already?'studyAlreadySaved':'studySaved'))+'</span><div class="study-toast-actions"><button type="button" class="study-toast-action" data-toast-study="practice">'+esc(tr('studyToastPractice'))+'</button><button type="button" class="study-toast-action" data-toast-study="dictionary">'+esc(tr('studyOpenDictionary'))+'</button></div></div>';
  el.hidden=false;
  const hide=()=>{if(el.contains?.(document.activeElement)){toastTimer=setTimeout(hide,2000);return}el.hidden=true;};
  toastTimer=setTimeout(hide,8000);
 }
+function dismissStudyToast(){
+ const el=document.getElementById('toast');
+ if(el?.querySelector?.('.study-toast-content')){clearTimeout(toastTimer);el.hidden=true;}
+}
 function saveStudyCard(key){
  const card=studyCardForKey(key);if(!card)return;
- const existing=studyReportMatch(card);
- const r=existing?{duplicate:true,saved:vocabulary.status!=='unavailable'||vocabulary.persist()}:vocabulary.add(card);
- document.querySelectorAll('[data-study-card]').forEach(b=>{const c=studyCardForKey(b.dataset.studyCard);if(c&&studyReportSaved(c)){b.disabled=true;b.classList.remove('primary');b.classList.add('study-add-saved');b.textContent='✓ '+tr('studyAlreadySaved')}});
- if(r.saved)notifyStudySaved(!!r.duplicate);else notify(tr('studyStorageWarning'));
+ const r=saveReportCards([card]);
+ if(r.saved)notifyStudySaved(!r.added,r.ids);else notify(tr('studyStorageWarning'));
+}
+function saveStudyBatch(action){
+ if(view!=='result'||!['selected','all','practice'].includes(action))return;
+ const rows=studyBatchRows();
+ const unsaved=rows.filter(r=>!studyReportSaved(r.card));
+ const chosen=action==='all'?rows:action==='practice'&&!unsaved.length?rows:unsaved.filter(r=>studyBatchSelected.has(r.key));
+ if(!chosen.length)return;
+ const r=saveReportCards(chosen.map(row=>row.card));
+ if(!r.saved){notify(tr('studyStorageWarning'));return;}
+ if(action==='practice')openStudySelection(r.ids);else notifyStudySaved(!r.added,r.ids);
 }
 function showDictionary(){
- if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo'].includes(view)?view:'home';studyDraft=null;studyQuery='';}
+ if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo'].includes(view)?view:'home';studyDraft=null;studyQuery='';studySourceFilter='all';}
  accountTime();changeView('dictionary');syncLocaleUrl();
 }
 function leaveDictionary(){
@@ -335,7 +421,17 @@ function leaveDictionary(){
  const target=studyReturn==='result'&&state?.screen==='result'?'result':studyReturn==='demo'?'demo':'home';
  changeView(target);syncLocaleUrl();
 }
-function showStudyPractice(topic='all'){studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||studyScopeEntries(topic).length?topic:'all';changeView('practice');syncLocaleUrl()}
+function showStudyPractice(topic='all'){
+ if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo'].includes(view)?view:'home';studyQuery='';studySourceFilter='all';}
+ if(topic!=='selection')studyPracticeIds=[];
+ studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||topic==='selection'||studyScopeEntries(topic).length?topic:'all';
+ changeView('practice');syncLocaleUrl();
+}
+function openStudySelection(ids){
+ studyPracticeIds=[...new Set(ids)];
+ showStudyPractice('selection');
+ if(studyScopeEntries('selection').length)beginStudyRound('nl-meaning','selection','flashcards');
+}
 function changeStudyPracticeTopic(topic){if(topic!=='all'&&!studyScopeEntries(topic).length)return;studyPracticeTopic=topic;render(false);document.getElementById('study-practice-topic')?.focus()}
 const STUDY_MODES={flashcards:['studyFlashcards','studyFlashcardsDesc'],choices:['studyChoices','studyChoicesDesc'],typing:['studyTyping','studyTypingDesc']};
 function changeStudyMode(mode){if(studyRound||!Object.hasOwn(STUDY_MODES,mode))return;studyPracticeMode=mode;render(false);document.querySelector('[data-study-mode="'+mode+'"]')?.focus()}
@@ -383,7 +479,7 @@ function studyEntryMarkup(e){
  return '<article class="vocab-entry"><div class="vocab-entry-main"><div class="vocab-entry-heading"><h3 lang="nl">'+esc(e.term)+'</h3><span class="vocab-status status-'+status+'">'+esc(studyStatusName(e))+'</span></div><p class="vocab-meaning">'+studyMeaningMarkup(e)+'</p>'+studyExampleMarkup(e)+studyContextMarkup(e)+'</div><div class="vocab-entry-actions"><button type="button" data-study-edit="'+esc(e.id)+'" class="ghost">'+esc(tr('studyEdit'))+'</button><button type="button" data-study-delete="'+esc(e.id)+'" class="ghost vocab-delete">'+esc(tr('studyDelete'))+'</button></div></article>';
 }
 function studyEntriesMarkup(){
- const q=studyNormalize(studyQuery),entries=vocabulary.entries.filter(e=>!q||[e.term,...Object.values(e.meanings),e.example,studyTopicName(e),studyStatusName(e)].some(t=>studyNormalize(t).includes(q)));
+ const q=studyNormalize(studyQuery),entries=vocabulary.entries.filter(e=>(studySourceFilter==='all'||e.source.kind===studySourceFilter)&&(!q||[e.term,...Object.values(e.meanings),e.example,studyTopicName(e),studyStatusName(e)].some(t=>studyNormalize(t).includes(q))));
  if(!entries.length)return '<p class="hint">'+esc(tr('studyNoMatches'))+'</p>';
  return studyTopicGroups(entries).map(g=>'<section class="vocab-topic-group"><div class="vocab-topic-heading"><h3>'+esc(g.label)+' <small>('+g.entries.length+')</small></h3><button type="button" data-study-topic="'+esc(g.key)+'" class="secondary">'+esc(tr('studyPracticeTopic'))+'</button></div><div class="vocab-list">'+g.entries.map(studyEntryMarkup).join('')+'</div></section>').join('');
 }
@@ -393,21 +489,24 @@ function studyFormMarkup(){
  const field=(k,label,attrs='')=>'<label class="vocab-field">'+esc(tr(label))+'<input '+attrs+' name="'+k+'" value="'+esc(d[k])+'"></label>';
  return '<form id="study-form" class="vocab-form stack"><h2>'+esc(tr(d.id?'studyEdit':'studyManual'))+'</h2>'+field('term','studyTerm','id="study-term" lang="nl" required')+'<div id="smart-results" class="actions" aria-live="polite"></div><div class="vocab-form-grid"><label class="vocab-field">'+esc(tr('studyMeaningLang'))+'<select name="meaningLang">'+Object.entries(StudyLanguages).map(([l,name])=>'<option value="'+l+'" '+(d.meaningLang===l?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>'+field('meaning','studyMeaning','required')+'</div>'+field('example','studyExample','lang="nl"')+field('topic','studyTopic')+'<div class="actions"><button type="submit" class="primary">'+esc(tr('studySave'))+'</button>'+button(tr('studyCancel'),'studyCancel','ghost')+'</div></form>';
 }
+function studySourceFilterMarkup(){
+ return '<label class="vocab-field">'+esc(tr('studySourceLabel'))+'<select id="study-source-filter">'+[['all','studySourceAll'],['test','studySourceTest'],['manual','studySourceManual'],['demo','studySourceDemo']].map(([value,label])=>'<option value="'+value+'" '+(studySourceFilter===value?'selected':'')+'>'+esc(tr(label))+'</option>').join('')+'</select></label>';
+}
 function dictionaryPage(){
  const n=vocabulary.entries.length;
- return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyStatsMarkup()+'<div class="actions"><button type="button" class="primary" data-action="studyPractice">'+esc(tr('studyPractice'))+'</button>'+button(tr('studyManual'),'studyManual')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
+ return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyStatsMarkup()+'<div class="actions"><button type="button" class="primary" data-action="studyPractice">'+esc(tr('studyPractice'))+'</button>'+button(tr('studyManual'),'studyManual')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
 }
 function studyShuffle(items){
  const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
  return copy;
 }
-function studyRoundIds(entries){
+function studyRoundIds(entries,includeAllKnown=false){
  const groups={new:[],learning:[],known:[]};
  for(const e of studyShuffle(entries))groups[studyCleanProgress(e.progress).status].push(e);
  groups.learning.sort((a,b)=>a.progress.streak-b.progress.streak||a.progress.lastPractised-b.progress.lastPractised);
  groups.known.sort((a,b)=>a.progress.lastPractised-b.progress.lastPractised);
  // When other cards need attention, review a rotating quarter of known words (at least one).
- const knownCount=groups.new.length||groups.learning.length?Math.max(1,Math.ceil(groups.known.length/4)):groups.known.length;
+ const knownCount=!includeAllKnown&&(groups.new.length||groups.learning.length)?Math.max(1,Math.ceil(groups.known.length/4)):groups.known.length;
  return [...groups.new,...groups.learning,...groups.known.slice(0,knownCount)].map(e=>e.id);
 }
 // Choices use only existing translations in the prompt's exact language.
@@ -468,7 +567,7 @@ function beginStudyRound(direction,topic=studyPracticeTopic,mode=studyPracticeMo
  if(!['nl-meaning','meaning-nl'].includes(direction)||!Object.hasOwn(STUDY_MODES,mode))return;
  const entries=studyScopeEntries(topic);if(!entries.length)return;
  studyPracticeTopic=topic;studyPracticeMode=mode;
- const ids=studyRoundIds(entries);
+ const ids=studyRoundIds(entries,topic==='selection');
  studyRound={direction,topic,mode,ids,index:0,card:null,revealed:false,typed:'',unknown:false,choiceIndex:null,automatic:null,outcomes:[],repeated:[],recorded:false};render(true);
  if(mode==='typing')document.getElementById('study-answer')?.focus();
 }
@@ -537,12 +636,15 @@ function studyPracticePage(){
  if(!n)return '<div class="stack study-shell">'+back+body+'<h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+button(tr('studyBackDictionary'),'studyBackDictionary','primary')+'</section></div>';
  if(!studyRound){
   const groups=studyTopicGroups();
-  if(studyPracticeTopic!=='all'&&!groups.some(g=>g.key===studyPracticeTopic))studyPracticeTopic='all';
-  const options=[{key:'all',label:tr('studyAllTopics'),entries:vocabulary.entries},...groups];
+  const selection=studyScopeEntries('selection');
+  if(studyPracticeTopic==='selection'&&!selection.length)return '<div class="stack study-shell">'+back+body+'<p>'+esc(tr('studyTopicEmpty'))+'</p>'+button(tr('studyBackDictionary'),'studyBackDictionary','primary')+'</section></div>';
+  if(studyPracticeTopic!=='all'&&studyPracticeTopic!=='selection'&&!groups.some(g=>g.key===studyPracticeTopic))studyPracticeTopic='all';
+  const options=[{key:'all',label:tr('studyAllTopics'),entries:vocabulary.entries},...(selection.length?[{key:'selection',label:tr('studyBatchScope'),entries:selection}]:[]),...groups];
   const scoped=studyScopeEntries().length;
   return '<div class="stack study-shell">'+back+body+'<label class="vocab-field">'+esc(tr('studyPracticeScope'))+'<select id="study-practice-topic">'+options.map(g=>'<option value="'+esc(g.key)+'" '+(g.key===studyPracticeTopic?'selected':'')+'>'+esc(g.label)+' ('+g.entries.length+')</option>').join('')+'</select></label><p class="hint">'+esc(tr('studySmartHint'))+'</p><h2 class="practice-setup-title">'+esc(tr('studyModes'))+'</h2><div class="practice-modes" role="group" aria-label="'+esc(tr('studyModes'))+'">'+Object.entries(STUDY_MODES).map(([mode,[title,desc]])=>'<button type="button" data-study-mode="'+mode+'" class="practice-mode" aria-pressed="'+(mode===studyPracticeMode)+'"><strong>'+esc(tr(title))+'</strong><span>'+esc(tr(desc))+'</span></button>').join('')+'</div><h2 class="practice-setup-title">'+esc(tr('studyDirections'))+'</h2>'+(scoped===1?'<p class="hint">'+esc(tr('studyOne'))+'</p>':'')+'<div class="practice-directions"><button class="primary" type="button" data-study-direction="nl-meaning">'+esc(tr('studyNlMeaning'))+'</button><button type="button" data-study-direction="meaning-nl">'+esc(tr('studyMeaningNl'))+'</button></div></section></div>';
  }
  const r=studyRound;
+ if(r.topic==='selection')body+='<p class="hint">'+esc(tr('studyBatchScope'))+'</p>';
  if(r.index>=r.ids.length)return '<div class="stack study-shell">'+back+body+studyRoundSummary(r)+'</section></div>';
  const card=studyCurrentCard(r);if(!card){studyRound=null;return studyPracticePage()}
  const {entry,forward,question,qLang,answer,aLang,meaningLang,mode}=card;

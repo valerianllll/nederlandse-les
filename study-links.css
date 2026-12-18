@@ -1,0 +1,25 @@
+/* Report-to-vocabulary: keep the existing diagnostic palette and large mobile targets. */
+.study-batch-list{display:grid;gap:7px}
+.study-batch-row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;border:1px solid #d5e0d3;border-radius:12px;background:#fafbf8;cursor:pointer;min-width:0}
+.study-batch-row:has(input:checked):not(.is-saved){background:#eff6ed;border-color:#94b59c}
+.study-batch-row.is-saved{background:#f6f7f3;cursor:default}
+.study-batch-row input[type=checkbox]{flex:0 0 22px;width:22px;height:22px;accent-color:var(--green);margin:0}
+.study-batch-copy{display:grid;flex:1;min-width:0;gap:2px;overflow-wrap:anywhere;line-height:1.45}
+.study-batch-copy strong{color:var(--deep);font-size:1.03rem}
+.study-batch-copy small{color:var(--muted);font-size:.8rem}
+.study-batch-saved{flex-shrink:0;white-space:normal;max-width:40%;text-align:center}
+.study-batch-actions,.study-toast-actions{display:flex;gap:8px;flex-wrap:wrap}
+.study-batch-actions button{min-height:48px;flex:1 1 155px;white-space:normal}
+.study-dictionary-filters{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.study-dictionary-filters select{width:100%;min-height:44px}
+#toast .study-toast-actions{max-width:100%}
+#toast .study-toast-actions button{flex:1 1 auto}
+@media (max-width:560px){
+ .study-batch-row{gap:9px;padding:11px 10px}
+ .study-batch-copy{font-size:.92rem}
+ .study-batch-saved{font-size:.7rem;max-width:35%;padding:4px 6px}
+ .study-batch-actions{display:grid;grid-template-columns:1fr}
+ .study-dictionary-filters{grid-template-columns:1fr}
+ .study-toast-content{gap:8px}
+ #toast .study-toast-actions{width:100%}
+}
