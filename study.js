@@ -209,7 +209,7 @@ function studyDueEmptyMarkup(){
 }
 function studyDueCardMarkup(entry,now=Date.now()){
  const progress=studyCleanProgress(entry.progress),due=progress.dueAt<=now;
- return '<small class="vocab-review-date'+(due?' is-due':'')+'">'+esc(progress.status==='new'&&due?tr('studyNewAvailable'):tr('studyNextReview')+': '+studyRelativeReviewDate(progress.dueAt,now))+'</small>';
+ return '<small class="vocab-review-date'+(due?' is-due':progress.status==='known'?' known-review':'')+'">'+esc(due?tr('studyNewAvailable'):tr('studyNextReview')+': '+studyRelativeReviewDate(progress.dueAt,now))+'</small>';
 }
 function studyStatusName(e){return tr(STUDY_STATUS_LABELS[studyCleanProgress(e.progress).status])}
 const studyNormalize=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');
@@ -514,6 +514,12 @@ function showStudyPractice(topic='all'){
  studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||topic==='due'||topic==='selection'||studyScopeEntries(topic).length?topic:'all';
  changeView('practice');syncLocaleUrl();
 }
+function startStudyDuePractice(){
+ if(view!=='dictionary')return;
+ if(!studyDueEntries().length){render(false);return;}
+ showStudyPractice('due');
+ beginStudyRound('nl-meaning','due','flashcards');
+}
 function openStudySelection(ids){
  studyPracticeIds=[...new Set(ids)];
  showStudyPractice('selection');
@@ -590,7 +596,7 @@ function studyRefreshDay(){
 function dictionaryPage(){
  studyRenderedDay=studyReviewDay(Date.now());
  const n=vocabulary.entries.length,due=studyDueEntries().length;
- return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyDuePanel(due)+studyStatsMarkup()+'<div class="actions">'+(!n?button(tr('studyManual'),'studyManual','primary'):'')+button(tr('studyOpenPractice'),'studyPractice',n&&!due?'primary':'secondary')+(n?button(tr('studyManual'),'studyManual','secondary'):'')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
+ return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyDuePanel(due)+studyStatsMarkup()+'<div class="actions">'+(!n?button(tr('studyManual'),'studyManual','primary'):'')+button(tr('studyOpenPractice'),'studyPractice','secondary')+(n?button(tr('studyManual'),'studyManual','secondary'):'')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
 }
 function studyShuffle(items){
  const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
