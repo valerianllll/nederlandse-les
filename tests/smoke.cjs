@@ -434,3 +434,61 @@ assert.equal(oc('STUDY_CARDS[2][2].term'),'ik heb er twee');
 assert.equal(oc('STUDY_CARDS[3][4].term'),'volgens de planning zou de trein vertrekken');
 assert(oc('Object.entries(STUDY_CARD_TERM_ALIASES).every(([old,current])=>studyReportSameTerm(old,current))'));
 console.log('PASS: early report save/practice, precise newly saved count, localized labels, complete constructs and legacy alias dedupe.');
+
+// Interval review: dates use local calendar days, with an independent stage and
+// no interval inflation for extra same-day practice.
+const srsStore=new Map(),srs=makeContext(srsStore),sr=srs.run;
+sr('let t=new Date(2026,11,18,14,30).getTime(),p=studyDefaultProgress()');
+assert.equal(sr('p.dueAt'),0);
+sr('p=studyReviewProgress(p,"confident",t)');
+assert.equal(sr('p.reviewStage'),1);
+assert.equal(sr('p.dueAt'),sr('studyReviewDay(t,1)'));
+sr('let firstDue=p.dueAt;p=studyReviewProgress(p,"confident",t+15000);p=studyReviewProgress(p,"confident",t+30000)');
+assert.equal(sr('p.status'),'known');assert.equal(sr('p.reviewStage'),1);assert.equal(sr('p.dueAt'),sr('firstDue'));
+for(const [stage,days] of [[2,3],[3,7],[4,14],[5,30],[5,30]]){
+ sr('t=p.dueAt+3600000;p=studyReviewProgress(p,"confident",t)');
+ assert.equal(sr('p.reviewStage'),stage);assert.equal(sr('p.dueAt'),sr('studyReviewDay(t,'+days+')'));
+}
+sr('p=studyReviewProgress(p,"difficult",t+60000)');
+assert.equal(sr('p.status'),'learning');assert.equal(sr('p.reviewStage'),0);assert.equal(sr('p.dueAt'),sr('studyReviewDay(t,1)'));
+sr('p=studyReviewProgress(p,"confident",t+120000)');assert.equal(sr('p.reviewStage'),0);assert.equal(sr('p.dueAt'),sr('studyReviewDay(t,1)'));
+sr('t=p.dueAt+3600000;p=studyReviewProgress(p,"confident",t)');
+assert.equal(sr('p.reviewStage'),1);assert.equal(sr('p.dueAt'),sr('studyReviewDay(t,1)'));
+// Old entries retain their status and prior last-practised time while obtaining a schedule.
+sr('let legacyDate=Date.now()-20*86400000,legacy=studyCleanProgress({status:"known",streak:3,lastPractised:legacyDate})');
+assert.equal(sr('legacy.status'),'known');assert.equal(sr('legacy.streak'),3);
+assert.equal(sr('legacy.lastPractised'),sr('legacyDate'));assert.equal(sr('legacy.dueAt'),sr('studyReviewDay(legacyDate,7)'));
+assert(sr('studyCleanProgress({status:"learning",streak:1,lastPractised:legacyDate,reviewStage:900,dueAt:-5}).dueAt===studyReviewDay(legacyDate,1)'));
+sr(`let cards=[["nieuw",studyDefaultProgress()],["oud",legacy],["later",studyReviewProgress(studyDefaultProgress(),"confident",Date.now())],
+ ["bekend",{...legacy,dueAt:studyReviewDay(Date.now(),-1)}]];
+ for (const [term,progress] of cards) {
+  const x=vocabulary.add({term,meanings:{ru:"значение "+term},example:"",topic:"",source:{kind:"manual"}});
+  x.entry.progress=progress;
+ }
+ vocabulary.persist();showDictionary();`);
+assert.equal(sr('studyDueEntries().length'),3);
+assert.equal(sr('studyScopeEntries("due").map(e=>e.term).sort().join()'),'bekend,nieuw,oud');
+assert(srs.el('app').innerHTML.includes('id="study-due-count">3'));
+for(const l of ['ru','uk','nl','en']){
+ sr('setLanguage('+JSON.stringify(l)+')');
+ assert(srs.el('app').innerHTML.includes(sr('esc(tr("studyDueTitle"))')));
+ assert(srs.el('app').innerHTML.includes(sr('esc(tr("studyNextReview"))')));
+}
+sr('setLanguage("ru");showStudyPractice("due");beginStudyRound("nl-meaning","due","flashcards")');
+assert.equal(sr('studyRound.ids.length'),3); // includes every due known card
+assert(sr('studyRound.ids.every(id=>vocabulary.entries.find(e=>e.id===id).term!=="later")'));
+sr('let failed=studyRound.ids[0];revealFlashcard();nextStudyCard("difficult")');
+assert.equal(sr('studyRound.ids.filter(id=>id===failed).length'),2);
+sr('while(studyRound.index<studyRound.ids.length){revealFlashcard();nextStudyCard("confident")}');
+assert.equal(sr('studyDueEntries().length'),0);
+assert(srs.el('app').innerHTML.includes('На сегодня всё повторено.'));
+assert(!srs.el('app').innerHTML.includes('data-action="studyRepeat"'));
+sr('backFromPractice()');assert(srs.el('app').innerHTML.includes('id="study-due-count">0'));
+assert(srs.el('app').innerHTML.includes('Следующее повторение'));
+sr('showStudyPractice("due")');assert(sr('studyPracticePage().includes(esc(tr("studyDueEmpty")))'));
+assert(!sr('studyPracticePage().includes("data-study-direction=")'));
+sr('showStudyPractice("all");beginStudyRound("nl-meaning","all","flashcards")');assert(sr('studyRound.ids.length>0'));
+const restoredSrs=makeContext(srsStore);
+assert.equal(restoredSrs.run('studyDueEntries().length'),0);assert(restoredSrs.run('vocabulary.entries.every(e=>e.progress.dueAt>Date.now())'));
+assert.equal(restoredSrs.run('vocabulary.entries.find(e=>e.term==="later").progress.reviewStage'),1);
+console.log('PASS: calendar review intervals 1/3/7/14/30, missed-card reset, same-day stability, legacy migration, due-only rounds including known cards, empty queue, translations and reload.');

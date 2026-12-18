@@ -10,6 +10,15 @@ Object.assign(WORDS,{
  studyStatusNew:['Nieuw','Новое','Нове','New'],
  studyStatusLearning:['Aan het leren','Учу','Вчу','Learning'],
  studyStatusKnown:['Ken ik','Знаю','Знаю','Known'],
+ studyDueTitle:['Vandaag herhalen','К повторению сегодня','До повторення сьогодні','Due today'],
+ studyDueStart:['Vandaag herhalen','Повторить сегодня','Повторити сьогодні','Review today'],
+ studyDueScope:['Te herhalen vandaag','На сегодня','На сьогодні','Due today'],
+ studyDueNow:['Tijd om te herhalen','Пора повторить','Час повторити','Ready to review'],
+ studyNextReview:['Volgende herhaling','Следующее повторение','Наступне повторення','Next review'],
+ studyDueHint:['Nieuwe kaarten en kaarten waarvan de herhaaldatum is bereikt. Een moeilijk antwoord brengt de kaart sneller terug.','Новые слова и карточки, срок повторения которых подошёл. Сложные слова возвращаются раньше.','Нові слова й картки, термін повторення яких настав. Складні слова повертаються раніше.','New cards and cards whose review date has arrived. Difficult cards come back sooner.'],
+ studyDueEmpty:['Alles voor vandaag is herhaald.','На сегодня всё повторено.','На сьогодні все повторено.','You’re all caught up for today.'],
+ studyDueScheduleHint:['Bij een goed antwoord op een geplande herhaling wordt de pauze langer. Extra oefenen vóór de datum stelt de herhaling niet uit.','Уверенный ответ в день повторения увеличивает интервал. Дополнительная тренировка раньше срока не отодвигает дату.','Впевнена відповідь у день повторення збільшує інтервал. Додаткова практика раніше терміну не відкладає дату.','A confident answer at a scheduled review increases the interval. Extra practice before the date does not postpone it.'],
+ studyRegularPractice:['Vrij oefenen','Обычная тренировка','Звичайне тренування','Free practice'],
  studyStatusHint:['Na drie zelfverzekerde antwoorden op rij ken je het woord. Een lastig antwoord zet het terug bij de leerwoorden.','Три уверенных ответа подряд — статус «Знаю». Сложный ответ возвращает слово в «Учу».','Три впевнені відповіді поспіль — статус «Знаю». Складна відповідь повертає слово до «Вчу».','Three confident answers in a row mark a word as known. A difficult answer returns it to learning.'],
  studyTopicLabel:['Onderwerp','Тема','Тема','Topic'],
  studyNoTopic:['Zonder onderwerp','Без темы','Без теми','No topic'],
@@ -141,13 +150,56 @@ const StudyLanguages={nl:'Nederlands',ru:'Русский',uk:'Українськ
 const STUDY_KEY='nederlandse-les-vocabulary-v1';
 const STUDY_STATUS_LABELS={new:'studyStatusNew',learning:'studyStatusLearning',known:'studyStatusKnown'};
 const STUDY_KNOWN_STREAK=3;
-function studyDefaultProgress(){return {status:'new',streak:0,lastPractised:0}}
+// Calendar-day spacing: no hourly formula, account or remote storage.
+// Stage 0 is unlearned/relearning; stages 1–5 represent 1, 3, 7, 14 and 30 days.
+const STUDY_INTERVALS=Object.freeze([1,1,3,7,14,30]);
+function studyReviewDay(now,days=0){
+ const date=new Date(now);date.setHours(0,0,0,0);date.setDate(date.getDate()+days);return date.getTime();
+}
+function studyValidTime(t){return Number.isFinite(t)&&t>=0&&t<8.63e15}
+function studyDefaultProgress(){return {status:'new',streak:0,lastPractised:0,reviewStage:0,dueAt:0}}
 function studyCleanProgress(raw){
  if(!raw||!Object.hasOwn(STUDY_STATUS_LABELS,raw.status))return studyDefaultProgress();
  const streak=Number.isInteger(raw.streak)?Math.max(0,Math.min(STUDY_KNOWN_STREAK,raw.streak)):0;
- const lastPractised=Number.isFinite(raw.lastPractised)&&raw.lastPractised>=0?raw.lastPractised:0;
+ const lastPractised=studyValidTime(raw.lastPractised)?raw.lastPractised:0;
  if(raw.status==='new')return studyDefaultProgress();
- return {status:streak>=STUDY_KNOWN_STREAK?'known':'learning',streak,lastPractised};
+ // Legacy status/streak survive migration. Derive a first review date from the existing
+ // last-practised timestamp only once; subsequent reads preserve the stored schedule.
+ const hasSchedule=Number.isInteger(raw.reviewStage)&&raw.reviewStage>=0&&raw.reviewStage<STUDY_INTERVALS.length&&studyValidTime(raw.dueAt)&&raw.dueAt>0;
+ const reviewStage=hasSchedule?raw.reviewStage:streak;
+ const dueAt=hasSchedule?raw.dueAt:lastPractised?studyReviewDay(lastPractised,STUDY_INTERVALS[reviewStage]):0;
+ return {status:streak>=STUDY_KNOWN_STREAK?'known':'learning',streak,lastPractised,reviewStage,dueAt};
+}
+function studyReviewProgress(raw,outcome,now=Date.now()){
+ const previous=studyCleanProgress(raw);
+ const streak=outcome==='confident'?Math.min(STUDY_KNOWN_STREAK,previous.streak+1):0;
+ let reviewStage=previous.reviewStage,dueAt=previous.dueAt;
+ if(outcome==='difficult'){reviewStage=0;dueAt=studyReviewDay(now,1);}
+ else if(dueAt<=now){
+  reviewStage=Math.min(STUDY_INTERVALS.length-1,reviewStage+1);
+  dueAt=studyReviewDay(now,STUDY_INTERVALS[reviewStage]);
+ }
+ // Successful early practice (including a retry immediately after a mistake)
+ // never advances the interval or postpones a scheduled review.
+ return {status:streak>=STUDY_KNOWN_STREAK?'known':'learning',streak,lastPractised:now,reviewStage,dueAt};
+}
+function studyDueEntries(entries=vocabulary.entries,now=Date.now()){
+ return entries.filter(e=>studyCleanProgress(e.progress).dueAt<=now);
+}
+function studyFormattedDate(timestamp){
+ return new Intl.DateTimeFormat(lang,{day:'numeric',month:'short',year:'numeric'}).format(new Date(timestamp));
+}
+function studyNextReviewTime(entries=vocabulary.entries,now=Date.now()){
+ const future=entries.map(e=>studyCleanProgress(e.progress).dueAt).filter(t=>t>now);
+ return future.length?Math.min(...future):null;
+}
+function studyDueEmptyMarkup(){
+ const next=studyNextReviewTime();
+ return '<p class="hint">'+esc(tr('studyDueEmpty'))+(next?'<br>'+esc(tr('studyNextReview')+': '+studyFormattedDate(next)):'')+'</p>';
+}
+function studyDueCardMarkup(entry){
+ const progress=studyCleanProgress(entry.progress),due=progress.dueAt<=Date.now();
+ return '<small class="vocab-review-date'+(due?' is-due':'')+'">'+esc(due?tr('studyDueNow'):tr('studyNextReview')+': '+studyFormattedDate(progress.dueAt))+'</small>';
 }
 function studyStatusName(e){return tr(STUDY_STATUS_LABELS[studyCleanProgress(e.progress).status])}
 const studyNormalize=s=>String(s??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('nl');
@@ -203,14 +255,13 @@ class LocalVocabulary{
  record(id,outcome){
   const entry=this.entries.find(e=>e.id===id);
   if(!entry||!['confident','difficult'].includes(outcome))return null;
-  const previous=studyCleanProgress(entry.progress);
-  const streak=outcome==='confident'?Math.min(STUDY_KNOWN_STREAK,previous.streak+1):0;
-  entry.progress={status:streak>=STUDY_KNOWN_STREAK?'known':'learning',streak,lastPractised:Date.now()};
+  entry.progress=studyReviewProgress(entry.progress,outcome);
   return {entry,saved:this.persist()};
  }
  remove(id){const i=this.entries.findIndex(e=>e.id===id);if(i<0)return null;this.entries.splice(i,1);return {saved:this.persist()}}
 }
 let vocabulary=null,studyReturn='home',studyDraft=null,studyQuery='',studyRound=null,studyPracticeTopic='all',studyPracticeMode='flashcards';
+let studyRenderedDay=null;
 let studySourceFilter='all',studyPracticeIds=[],studyBatchState=null,studyBatchSelected=new Set(),studyToastIds=[];
 function setupVocabulary(){
  try{vocabulary=new LocalVocabulary(localStorage);vocabulary.load()}
@@ -253,7 +304,7 @@ function studyTopicGroups(entries=vocabulary.entries){
  return [...groups.values()].sort((a,b)=>a.key==='none'?1:b.key==='none'?-1:a.label.localeCompare(b.label,lang));
 }
 function studyScopeEntries(topic=studyPracticeTopic){
- return topic==='all'?vocabulary.entries:topic==='selection'?vocabulary.entries.filter(e=>studyPracticeIds.includes(e.id)):vocabulary.entries.filter(e=>studyTopicKey(e)===topic);
+ return topic==='all'?vocabulary.entries:topic==='due'?studyDueEntries():topic==='selection'?vocabulary.entries.filter(e=>studyPracticeIds.includes(e.id)):vocabulary.entries.filter(e=>studyTopicKey(e)===topic);
 }
 function studyCounts(entries=vocabulary.entries){
  const count={total:entries.length,new:0,learning:0,known:0};
@@ -450,7 +501,7 @@ function leaveDictionary(){
 function showStudyPractice(topic='all'){
  if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo'].includes(view)?view:'home';studyQuery='';studySourceFilter='all';}
  if(topic!=='selection')studyPracticeIds=[];
- studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||topic==='selection'||studyScopeEntries(topic).length?topic:'all';
+ studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||topic==='due'||topic==='selection'||studyScopeEntries(topic).length?topic:'all';
  changeView('practice');syncLocaleUrl();
 }
 function openStudySelection(ids){
@@ -458,7 +509,7 @@ function openStudySelection(ids){
  showStudyPractice('selection');
  if(studyScopeEntries('selection').length)beginStudyRound('nl-meaning','selection','flashcards');
 }
-function changeStudyPracticeTopic(topic){if(topic!=='all'&&!studyScopeEntries(topic).length)return;studyPracticeTopic=topic;render(false);document.getElementById('study-practice-topic')?.focus()}
+function changeStudyPracticeTopic(topic){if(topic!=='all'&&topic!=='due'&&!studyScopeEntries(topic).length)return;studyPracticeTopic=topic;render(false);document.getElementById('study-practice-topic')?.focus()}
 const STUDY_MODES={flashcards:['studyFlashcards','studyFlashcardsDesc'],choices:['studyChoices','studyChoicesDesc'],typing:['studyTyping','studyTypingDesc']};
 function changeStudyMode(mode){if(studyRound||!Object.hasOwn(STUDY_MODES,mode))return;studyPracticeMode=mode;render(false);document.querySelector('[data-study-mode="'+mode+'"]')?.focus()}
 function backFromPractice(){studyRound=null;changeView('dictionary');syncLocaleUrl()}
@@ -502,7 +553,7 @@ function removeStudyEntry(id){
 }
 function studyEntryMarkup(e){
  const status=studyCleanProgress(e.progress).status;
- return '<article class="vocab-entry"><div class="vocab-entry-main"><div class="vocab-entry-heading"><h3 lang="nl">'+esc(e.term)+'</h3><span class="vocab-status status-'+status+'">'+esc(studyStatusName(e))+'</span></div><p class="vocab-meaning">'+studyMeaningMarkup(e)+'</p>'+studyExampleMarkup(e)+studyContextMarkup(e)+'</div><div class="vocab-entry-actions"><button type="button" data-study-edit="'+esc(e.id)+'" class="ghost">'+esc(tr('studyEdit'))+'</button><button type="button" data-study-delete="'+esc(e.id)+'" class="ghost vocab-delete">'+esc(tr('studyDelete'))+'</button></div></article>';
+ return '<article class="vocab-entry"><div class="vocab-entry-main"><div class="vocab-entry-heading"><h3 lang="nl">'+esc(e.term)+'</h3><span class="vocab-status status-'+status+'">'+esc(studyStatusName(e))+'</span></div><p class="vocab-meaning">'+studyMeaningMarkup(e)+'</p>'+studyExampleMarkup(e)+studyContextMarkup(e)+studyDueCardMarkup(e)+'</div><div class="vocab-entry-actions"><button type="button" data-study-edit="'+esc(e.id)+'" class="ghost">'+esc(tr('studyEdit'))+'</button><button type="button" data-study-delete="'+esc(e.id)+'" class="ghost vocab-delete">'+esc(tr('studyDelete'))+'</button></div></article>';
 }
 function studyEntriesMarkup(){
  const q=studyNormalize(studyQuery),entries=vocabulary.entries.filter(e=>(studySourceFilter==='all'||e.source.kind===studySourceFilter)&&(!q||[e.term,...Object.values(e.meanings),e.example,studyTopicName(e),studyStatusName(e)].some(t=>studyNormalize(t).includes(q))));
@@ -518,9 +569,19 @@ function studyFormMarkup(){
 function studySourceFilterMarkup(){
  return '<label class="vocab-field">'+esc(tr('studySourceLabel'))+'<select id="study-source-filter">'+[['all','studySourceAll'],['test','studySourceTest'],['manual','studySourceManual'],['demo','studySourceDemo']].map(([value,label])=>'<option value="'+value+'" '+(studySourceFilter===value?'selected':'')+'>'+esc(tr(label))+'</option>').join('')+'</select></label>';
 }
+function studyDuePanel(){
+ if(!vocabulary.entries.length)return '';
+ const n=studyDueEntries().length;
+ return '<section class="study-due-panel"><div class="study-due-copy"><h2>'+esc(tr('studyDueTitle'))+': <strong id="study-due-count">'+n+'</strong></h2>'+(n?'<p class="hint">'+esc(tr('studyDueHint'))+'</p>':studyDueEmptyMarkup())+'</div>'+button(tr('studyDueStart'),'studyDuePractice','primary',n?'':'disabled')+'</section>';
+}
+function studyRefreshDay(){
+ if(document.hidden||studyDraft||studyRound||!['dictionary','practice'].includes(view))return;
+ if(studyRenderedDay!==studyReviewDay(Date.now()))render(false);
+}
 function dictionaryPage(){
+ studyRenderedDay=studyReviewDay(Date.now());
  const n=vocabulary.entries.length;
- return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyStatsMarkup()+'<div class="actions"><button type="button" class="primary" data-action="studyPractice">'+esc(tr('studyPractice'))+'</button>'+button(tr('studyManual'),'studyManual')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
+ return '<div class="stack study-shell"><nav class="study-top-actions">'+button('← '+tr(studyReturn==='home'?'studyBackHome':'studyBackReport'),'studyBack','ghost')+'</nav><section class="panel stack study-dictionary-head"><h1>'+esc(tr('studyDictionary'))+'</h1><p class="hint">'+esc(tr('studyLocal'))+'</p>'+studyStorageNote()+studyStatsMarkup()+studyDuePanel()+'<div class="actions"><button type="button" class="'+(n?'secondary':'primary')+'" data-action="studyPractice">'+esc(tr(n?'studyRegularPractice':'studyPractice'))+'</button>'+button(tr('studyManual'),'studyManual')+button(tr('studyExport'),'studyExport','ghost',n?'':'disabled')+'</div></section>'+ (studyDraft?'<section class="panel">'+studyFormMarkup()+'</section>':'')+(n?'<section class="panel stack"><div class="section-head"><h2>'+esc(tr('studyEntries'))+' · '+n+'</h2></div><div class="study-dictionary-filters"><label class="vocab-field">'+esc(tr('studySearch'))+'<input type="search" id="study-search" value="'+esc(studyQuery)+'"></label>'+studySourceFilterMarkup()+'</div><div class="vocab-list" id="study-entries">'+studyEntriesMarkup()+'</div></section>':'<section class="panel stack study-empty"><h2>'+esc(tr('studyEmptyTitle'))+'</h2><p>'+esc(tr('studyEmpty'))+'</p>'+(state?.screen==='result'?button(tr('studyBackReport'),'studyOpenResult'):button(tr('studyBackHome'),'studyBack'))+'</section>')+'</div>';
 }
 function studyShuffle(items){
  const copy=[...items];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
@@ -593,7 +654,7 @@ function beginStudyRound(direction,topic=studyPracticeTopic,mode=studyPracticeMo
  if(!['nl-meaning','meaning-nl'].includes(direction)||!Object.hasOwn(STUDY_MODES,mode))return;
  const entries=studyScopeEntries(topic);if(!entries.length)return;
  studyPracticeTopic=topic;studyPracticeMode=mode;
- const ids=studyRoundIds(entries,topic==='selection');
+ const ids=studyRoundIds(entries,topic==='selection'||topic==='due');
  studyRound={direction,topic,mode,ids,index:0,card:null,revealed:false,typed:'',unknown:false,choiceIndex:null,automatic:null,outcomes:[],repeated:[],recorded:false};render(true);
  if(mode==='typing')document.getElementById('study-answer')?.focus();
 }
@@ -647,7 +708,8 @@ function repeatStudyRound(){
 function studyRoundSummary(r){
  const confident=r.outcomes.filter(x=>x==='confident').length;
  const difficult=r.outcomes.filter(x=>x==='difficult').length;
- return '<h2>'+esc(tr('studyDone'))+'</h2><div class="study-round-stats">'+[[r.repeated.length?'studyRoundAttempts':'studyRoundTotal',r.outcomes.length,'total'],['studyRoundKnown',confident,'confident'],['studyRoundLearning',difficult,'difficult']].map(([label,n,kind])=>'<div class="study-round-stat stat-'+kind+'"><strong>'+n+'</strong><span>'+esc(tr(label))+'</span></div>').join('')+'</div><div class="actions study-round-actions">'+button(tr('studyAgain'),'studyRepeat','primary')+button(tr('studyBackDictionary'),'studyBackDictionary')+'</div>';
+ const dueDone=r.topic==='due'&&!studyDueEntries().length;
+ return '<h2>'+esc(tr('studyDone'))+'</h2><div class="study-round-stats">'+[[r.repeated.length?'studyRoundAttempts':'studyRoundTotal',r.outcomes.length,'total'],['studyRoundKnown',confident,'confident'],['studyRoundLearning',difficult,'difficult']].map(([label,n,kind])=>'<div class="study-round-stat stat-'+kind+'"><strong>'+n+'</strong><span>'+esc(tr(label))+'</span></div>').join('')+'</div>'+(dueDone?studyDueEmptyMarkup():'')+'<div class="actions study-round-actions">'+(dueDone?button(tr('studyRegularPractice'),'studyPractice','secondary'):button(tr('studyAgain'),'studyRepeat','primary'))+button(tr('studyBackDictionary'),'studyBackDictionary',dueDone?'primary':'')+'</div>';
 }
 function studyChoiceMarkup(card,r){
  return '<div class="study-choices" role="group" aria-label="'+esc(tr('studyChoices'))+'">'+card.options.map((o,i)=>{
@@ -656,6 +718,7 @@ function studyChoiceMarkup(card,r){
  }).join('')+'</div>';
 }
 function studyPracticePage(){
+ studyRenderedDay=studyReviewDay(Date.now());
  const back='<nav class="study-top-actions">'+button('← '+tr('studyBackDictionary'),'studyBackDictionary','ghost')+'</nav>';
  let body='<section class="panel stack practice-panel"><h1>'+esc(tr('studyPractice'))+'</h1>';
  const n=vocabulary.entries.length;
@@ -664,13 +727,15 @@ function studyPracticePage(){
   const groups=studyTopicGroups();
   const selection=studyScopeEntries('selection');
   if(studyPracticeTopic==='selection'&&!selection.length)return '<div class="stack study-shell">'+back+body+'<p>'+esc(tr('studyTopicEmpty'))+'</p>'+button(tr('studyBackDictionary'),'studyBackDictionary','primary')+'</section></div>';
-  if(studyPracticeTopic!=='all'&&studyPracticeTopic!=='selection'&&!groups.some(g=>g.key===studyPracticeTopic))studyPracticeTopic='all';
-  const options=[{key:'all',label:tr('studyAllTopics'),entries:vocabulary.entries},...(selection.length?[{key:'selection',label:tr('studyBatchScope'),entries:selection}]:[]),...groups];
+  if(studyPracticeTopic!=='all'&&studyPracticeTopic!=='due'&&studyPracticeTopic!=='selection'&&!groups.some(g=>g.key===studyPracticeTopic))studyPracticeTopic='all';
+  const options=[{key:'all',label:tr('studyAllTopics'),entries:vocabulary.entries},{key:'due',label:tr('studyDueScope'),entries:studyDueEntries()},...(selection.length?[{key:'selection',label:tr('studyBatchScope'),entries:selection}]:[]),...groups];
   const scoped=studyScopeEntries().length;
-  return '<div class="stack study-shell">'+back+body+'<label class="vocab-field">'+esc(tr('studyPracticeScope'))+'<select id="study-practice-topic">'+options.map(g=>'<option value="'+esc(g.key)+'" '+(g.key===studyPracticeTopic?'selected':'')+'>'+esc(g.label)+' ('+g.entries.length+')</option>').join('')+'</select></label><p class="hint">'+esc(tr('studySmartHint'))+'</p><h2 class="practice-setup-title">'+esc(tr('studyModes'))+'</h2><div class="practice-modes" role="group" aria-label="'+esc(tr('studyModes'))+'">'+Object.entries(STUDY_MODES).map(([mode,[title,desc]])=>'<button type="button" data-study-mode="'+mode+'" class="practice-mode" aria-pressed="'+(mode===studyPracticeMode)+'"><strong>'+esc(tr(title))+'</strong><span>'+esc(tr(desc))+'</span></button>').join('')+'</div><h2 class="practice-setup-title">'+esc(tr('studyDirections'))+'</h2>'+(scoped===1?'<p class="hint">'+esc(tr('studyOne'))+'</p>':'')+'<div class="practice-directions"><button class="primary" type="button" data-study-direction="nl-meaning">'+esc(tr('studyNlMeaning'))+'</button><button type="button" data-study-direction="meaning-nl">'+esc(tr('studyMeaningNl'))+'</button></div></section></div>';
+  const scopePicker='<label class="vocab-field">'+esc(tr('studyPracticeScope'))+'<select id="study-practice-topic">'+options.map(g=>'<option value="'+esc(g.key)+'" '+(g.key===studyPracticeTopic?'selected':'')+'>'+esc(g.label)+' ('+g.entries.length+')</option>').join('')+'</select></label>';
+  if(studyPracticeTopic==='due'&&!scoped)return '<div class="stack study-shell">'+back+body+scopePicker+studyDueEmptyMarkup()+button(tr('studyRegularPractice'),'studyPractice','secondary')+'</section></div>';
+  return '<div class="stack study-shell">'+back+body+scopePicker+'<p class="hint">'+esc(tr(studyPracticeTopic==='due'?'studyDueHint':'studySmartHint'))+'</p>'+(studyPracticeTopic==='due'?'<p class="hint">'+esc(tr('studyDueScheduleHint'))+'</p>':'')+'<h2 class="practice-setup-title">'+esc(tr('studyModes'))+'</h2><div class="practice-modes" role="group" aria-label="'+esc(tr('studyModes'))+'">'+Object.entries(STUDY_MODES).map(([mode,[title,desc]])=>'<button type="button" data-study-mode="'+mode+'" class="practice-mode" aria-pressed="'+(mode===studyPracticeMode)+'"><strong>'+esc(tr(title))+'</strong><span>'+esc(tr(desc))+'</span></button>').join('')+'</div><h2 class="practice-setup-title">'+esc(tr('studyDirections'))+'</h2>'+(scoped===1?'<p class="hint">'+esc(tr('studyOne'))+'</p>':'')+'<div class="practice-directions"><button class="primary" type="button" data-study-direction="nl-meaning">'+esc(tr('studyNlMeaning'))+'</button><button type="button" data-study-direction="meaning-nl">'+esc(tr('studyMeaningNl'))+'</button></div></section></div>';
  }
  const r=studyRound;
- if(r.topic==='selection')body+='<p class="hint">'+esc(tr('studyBatchScope'))+'</p>';
+ if(r.topic==='selection'||r.topic==='due')body+='<p class="hint">'+esc(tr(r.topic==='due'?'studyDueTitle':'studyBatchScope'))+'</p>';
  if(r.index>=r.ids.length)return '<div class="stack study-shell">'+back+body+studyRoundSummary(r)+'</section></div>';
  const card=studyCurrentCard(r);if(!card){studyRound=null;return studyPracticePage()}
  const {entry,forward,question,qLang,answer,aLang,meaningLang,mode}=card;

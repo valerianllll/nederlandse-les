@@ -67,6 +67,12 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('input[name=topic]').fill('Vaste voorzetsels');
    await page.locator('#study-form button[type=submit]').click();
    assert.equal(await page.locator('.vocab-entry').count(),1);assert.equal(await page.locator('.vocab-stat-new strong').innerText(),'1');assert(await page.locator('.vocab-status.status-new').isVisible());assert((await page.locator('.vocab-topic-heading').innerText()).includes('Vaste voorzetsels'));await noOverflow('vocabulary add');
+   assert.equal(await page.locator('#study-due-count').innerText(),'1');
+   assert(await page.locator('.vocab-review-date.is-due').isVisible());
+   await page.locator('[data-action=studyDuePractice]').click();
+   assert.equal(await page.locator('#study-practice-topic').inputValue(),'due');
+   await noOverflow('daily practice setup');
+   await page.locator('[data-action=studyBackDictionary]').first().click();
    const csvPromise=page.waitForEvent('download');await page.locator('[data-action=studyExport]').click();const csvDownload=await csvPromise;
    assert(csvDownload.suggestedFilename().endsWith('.csv'));const csvPath=await csvDownload.path();const csv=require('node:fs').readFileSync(csvPath,'utf8');assert(csv.includes('wachten op'));assert(csv.includes('ждать'));assert(csv.includes('Ik wacht op de bus.'));assert(csv.includes('Новое'));
    if(width<=540){
@@ -96,6 +102,12 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    assert.equal(await page.locator('.stat-total strong').innerText(),'1');assert.equal(await page.locator('.stat-confident strong').innerText(),'1');assert.equal(await page.locator('.stat-difficult strong').innerText(),'0');await noOverflow('practice results');
    await page.locator('[data-action=studyRepeat]').click();assert(await page.locator('[data-action=studyShowAnswer]').isVisible());
    await page.locator('[data-action=studyBackDictionary]').first().click();assert.equal(await page.locator('.vocab-stat-learning strong').innerText(),'1');assert(await page.locator('.vocab-status.status-learning').isVisible());
+   assert.equal(await page.locator('#study-due-count').innerText(),'0');
+   assert(await page.locator('[data-action=studyDuePractice]').isDisabled());
+   assert((await page.locator('.study-due-panel').innerText()).includes('На сегодня всё повторено'));
+   assert((await page.locator('.vocab-review-date').innerText()).includes('Следующее повторение'));
+   await noOverflow('daily queue completed');
+
    await page.locator('[data-action=studyPractice]').click();assert.equal(await page.locator('#study-practice-topic').inputValue(),'all');
    await page.locator('[data-study-direction="meaning-nl"]').click();
    assert((await page.locator('.practice-prompt').innerText()).includes('ждать кого-либо'));

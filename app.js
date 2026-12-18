@@ -394,7 +394,7 @@ function render(scroll){
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }
-const actions={studyDictionary:showDictionary,studyManual:()=>beginStudyEdit(),studyCancel:()=>{studyDraft=null;render(false)},studyBack:leaveDictionary,studyOpenResult:()=>{studyDraft=null;studyReturn='result';if(state?.screen==='result'){changeView('result');syncLocaleUrl()}},studyPractice:showStudyPractice,studyExport:downloadStudyCSV,studyBackDictionary:backFromPractice,studyShowAnswer:revealFlashcard,studyReveal:()=>revealStudyAnswer(document.getElementById('study-answer')?.value??'',true),studyNext:()=>nextStudyCard('difficult'),studyConfident:()=>nextStudyCard('confident'),studyDifficult:()=>nextStudyCard('difficult'),studyRepeat:repeatStudyRound,studyPlanJump:()=>document.getElementById('study-plan')?.scrollIntoView(),toggleAudio,toggleErrors,demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
+const actions={studyDictionary:showDictionary,studyManual:()=>beginStudyEdit(),studyCancel:()=>{studyDraft=null;render(false)},studyBack:leaveDictionary,studyOpenResult:()=>{studyDraft=null;studyReturn='result';if(state?.screen==='result'){changeView('result');syncLocaleUrl()}},studyPractice:showStudyPractice,studyDuePractice:()=>showStudyPractice('due'),studyExport:downloadStudyCSV,studyBackDictionary:backFromPractice,studyShowAnswer:revealFlashcard,studyReveal:()=>revealStudyAnswer(document.getElementById('study-answer')?.value??'',true),studyNext:()=>nextStudyCard('difficult'),studyConfident:()=>nextStudyCard('confident'),studyDifficult:()=>nextStudyCard('difficult'),studyRepeat:repeatStudyRound,studyPlanJump:()=>document.getElementById('study-plan')?.scrollIntoView(),toggleAudio,toggleErrors,demo:showDemo,reviewAll:()=>document.getElementById("error-review")?.scrollIntoView(),copyResult,sendAnalytics,start,resume,pause,previous,next,retry,end:()=>finishTest('stopped'),pdf,share,refresh:()=>location.reload(),
   replay:()=>{const a=document.querySelector('audio');if(a){try{a.currentTime=0;a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}catch{document.getElementById('audio-error').hidden=false}}},
   reloadAudio:()=>{const a=document.querySelector('audio');if(a){document.getElementById('audio-error').hidden=true;a.load();a.play().catch(()=>{document.getElementById('audio-error').hidden=false})}}
 };
@@ -423,11 +423,11 @@ compactLayout?.addEventListener?.('change',e=>{
   const menu=document.getElementById('test-menu');if(menu)menu.open=false;
 });
 document.getElementById('home-link').addEventListener('click',e=>{e.preventDefault();pause()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){accountTime();tickAt=null;save()}else if(view==='test'){tickAt=Date.now()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){accountTime();tickAt=null;save()}else if(view==='test'){tickAt=Date.now()}else studyRefreshDay()});
 window.addEventListener('pagehide',()=>{accountTime();tickAt=null;save()});
 window.addEventListener('pageshow',()=>{if(view==='test'&&!document.hidden)tickAt=Date.now()});
 window.addEventListener('beforeprint',()=>{if(!printedDetails.length)openPrint()});
 window.addEventListener('afterprint',closePrint);
 window.addEventListener('error',e=>{if(e.error){console.error(e.error);notify(tr('technical'));save()}});
-load();setupVocabulary();if(typeof location.search==='string'){const route=new URLSearchParams(location.search);if(route.get('demo')==='1')view='demo';else if(route.get('dictionary')==='1'){view='dictionary';studyReturn=state?.screen==='result'?'result':'home'}else if(route.get('practice')==='1'){view='practice';studyReturn=state?.screen==='result'?'result':'home'}}render(false);setInterval(tick,1000);
+load();setupVocabulary();if(typeof location.search==='string'){const route=new URLSearchParams(location.search);if(route.get('demo')==='1')view='demo';else if(route.get('dictionary')==='1'){view='dictionary';studyReturn=state?.screen==='result'?'result':'home'}else if(route.get('practice')==='1'){view='practice';studyReturn=state?.screen==='result'?'result':'home'}}render(false);setInterval(tick,1000);setInterval(studyRefreshDay,60000);
 
