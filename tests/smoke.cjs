@@ -6,7 +6,7 @@ function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected r
  const doc={hidden:false,getElementById:el,documentElement:{dataset:{}},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
- const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
+ const ctx=vm.createContext({document:doc,window,localStorage,console,Date,URLSearchParams,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
  for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','choice-glossary.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','study-lexicon.js',...vocabularyPacks,'demo.js','video-lessons-data.js','video-lessons.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
@@ -553,10 +553,18 @@ for(const l of ['ru','uk','nl','en']){
  for(const title of JSON.parse(vr('JSON.stringify(VIDEO_SECTIONS.map(s=>esc(tr(s[0]))))')))assert(videoTest.el('app').innerHTML.includes(title));
 }
 vr(`setLanguage("ru");
- const sampleLesson={id:"test-fixture",published:true,level:"A2",topic:"work",grammar:["past"],minutes:25,youtube:"AAAAAAAAAAA",title:"Testfixture",description:{ru:"Тестовый макет"},background:"Testcontext.",warmup:["Wat doe je?"],vocabulary:[{term:"de werkplek",meanings:{nl:"plaats waar je werkt",ru:"рабочее место",uk:"робоче місце",en:"workplace"},example:"Dit is mijn werkplek."}],questions:[{type:"multi",prompt:"Kies twee.",options:["A","B","C"],correct:[0,2],explanation:{ru:"Пояснение"}}],review:[{type:"choice",prompt:"Kies.",options:["A","B"],correct:[1]}],grammarExercises:[{type:"input",prompt:"Vul in.",answers:["gewerkt"]}],sentences:[{type:"model",prompt:"ik / thuis / werk",answers:["Ik werk thuis."]}],repeat:[{start:1,end:3,text:"Dag."}],discussion:["Waar werk je?"],transcriptAllowed:false,transcript:"GEHEIME TEKST"};
+ const sampleLesson={id:"test-fixture",published:true,level:"A2",topic:"work",grammar:["past"],minutes:25,start:135,end:330,youtube:"AAAAAAAAAAA",title:"Testfixture",description:{ru:"Тестовый макет"},background:"Testcontext.",warmup:["Wat doe je?"],vocabulary:[{term:"de werkplek",meanings:{nl:"plaats waar je werkt",ru:"рабочее место",uk:"робоче місце",en:"workplace"},example:"Dit is mijn werkplek."}],questions:[{type:"multi",prompt:"Kies twee.",options:["A","B","C"],correct:[0,2],explanation:{ru:"Пояснение"}}],review:[{type:"choice",prompt:"Kies.",options:["A","B"],correct:[1]}],grammarExercises:[{type:"input",prompt:"Vul in.",answers:["gewerkt"]}],sentences:[{type:"model",prompt:"ik / thuis / werk",answers:["Ik werk thuis."]}],repeat:[{start:146,end:148,text:"Dag."}],discussion:["Waar werk je?"],transcriptAllowed:false,transcript:"GEHEIME TEKST"};
  VIDEO_LESSONS.push(sampleLesson,{...sampleLesson,id:"not-published",published:false},{...sampleLesson,id:"bad-url",youtube:"\\\"bad"});
  showVideoLibrary();`);
 assert.equal(vr('videoCatalog().length'),1);assert.equal(vr('videoFilterList().length'),1);
+assert.equal(vr('videoClipDuration(sampleLesson)'),195);
+assert(vr('videoClipLabel(sampleLesson).endsWith("3:15")'));
+assert(vr('videoEmbedURL(sampleLesson).includes("start=135&end=330")'));
+assert(vr('videoEmbedURL(sampleLesson,sampleLesson.repeat[0]).includes("start=146&end=148")'));
+assert.equal(vr('videoEmbedURL(sampleLesson,{start:0,end:3})'),'');
+vr('videoFilters.duration="short"');assert.equal(vr('videoFilterList().length'),0);
+vr('videoFilters.duration="long"');assert.equal(vr('videoFilterList().length'),0);
+vr('videoFilters.duration="all"');
 vr('videoFilters.level="B2"');assert.equal(vr('videoFilterList().length'),0);
 vr('videoFilters={...VIDEO_FILTERS,topic:"work",grammar:"past",duration:"medium"}');assert.equal(vr('videoFilterList().length'),1);
 vr('showVideoLesson("not-published")');assert.equal(vr('videoActive'),'');
