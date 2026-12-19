@@ -21,12 +21,13 @@ console.log('PASS: all 288 lexical answer options have contextual meanings in al
  const session={access_token:'test',refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+3600};
  const requests=[];
  const context=vm.createContext({document:doc,console,Date,Intl,URLSearchParams,sessionStorage:{getItem:()=>JSON.stringify(session),setItem(){},removeItem(){}},
-  fetch:async(url,options)=>{requests.push({url,options});const payload=url.includes('/rpc/')?true:url.includes('nl_question_feedback')?[{submitted_at:'2026-12-15T20:00:00Z',level:0,variant:1,question_index:1,reason:1,language:'ru'}]:[];return {ok:true,json:async()=>payload};}});
+  fetch:async(url,options)=>{requests.push({url,options});const payload=url.includes('/rpc/')?true:url.includes('nl_question_feedback')?[{submitted_at:'2026-12-15T20:00:00Z',level:0,variant:1,question_index:1,reason:1,language:'ru'}]:url.includes('nl_video_submissions')?[{submission_id:'test',submitted_at:'2026-12-19T10:00:00Z',lesson_title:'Testles',learner_name:'Testalias <script>',language:'ru',answers:[{section:'discussion',prompt:'Waarom?',answer:'Mijn antwoord <img>',kind:'open',auto_correct:null}],reviewed_at:null}]:[];return {ok:true,json:async()=>payload};}});
  for(const f of ['data.js','explanations.js','variants.js','learning.js','analytics-config.js','analytics-model.js','analytics-admin.js'])vm.runInContext(src(f),context);
  await new Promise(resolve=>setTimeout(resolve,30));
  assert.equal(el('login-panel').hidden,true);assert.equal(el('dashboard').hidden,false);
  assert.equal(el('feedback-count').textContent,'1');assert(el('feedback-data').innerHTML.includes('Несколько возможных правильных ответов'));
  assert(el('feedback-data').innerHTML.includes('Вариант 2'));assert(requests.some(r=>r.url.includes('/rest/v1/nl_question_feedback?')&&r.options.headers.Authorization==='Bearer test'));
+ assert.equal(el('video-review-count').textContent,'1');assert(el('video-review-data').innerHTML.includes('Testalias &lt;script&gt;'));assert(el('video-review-data').innerHTML.includes('Mijn antwoord &lt;img&gt;'));assert(requests.some(r=>r.url.includes('/rest/v1/nl_video_submissions?')&&r.options.headers.Authorization==='Bearer test'));
  // Verify dashboard still shows existing analytics and a safe empty data state.
  assert(el('overview').innerHTML.length>100);
  console.log('PASS: authenticated dashboard feedback render, protected request, grouped question/reason and preserved analytics overview.');

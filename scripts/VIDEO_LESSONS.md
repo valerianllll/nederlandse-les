@@ -28,3 +28,7 @@ After content review, increment the video-lessons-data.js cache version in
 scripts/build_pages.py and tests/site-meta.cjs and regenerate pages. Run the
 smoke, metadata, and learning tests; check playback manually for each approved
 video (captions, embed availability, and accurate clip boundaries).
+
+Layout: one automatically loaded privacy-enhanced YouTube embed, playback still started by the learner; collapsible lesson sections. Repeat clips are temporarily hidden because YouTube's approximate seek did not reliably isolate the requested phrase. Preserve their timing metadata for future authorized, accurately clipped audio.
+
+Optional teacher submissions are separate from anonymous placement-test analytics. A learner supplies a recognizable name or alias and explicitly submits a snapshot of answered tasks. New submissions are independent; only approved administrators can read them or mark them reviewed. No signup and no student contact details required.

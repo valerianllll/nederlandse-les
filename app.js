@@ -409,7 +409,7 @@ app.addEventListener('submit',e=>{
   else if(e.target.id==='study-answer-form'&&view==='practice'){e.preventDefault();revealStudyAnswer(e.target.elements.namedItem('answer')?.value??'')}
 });
 app.addEventListener('input',e=>{
-  if(view==='videos'&&e.target.matches('textarea')&&videoEventInput(e.target))return;
+  if(view==='videos'&&e.target.matches('textarea,input[data-video-name]')&&videoEventInput(e.target))return;
   if(view==='dictionary'&&e.target.id==='study-search'){studyQuery=e.target.value;const list=document.getElementById('study-entries');if(list)list.innerHTML=studyEntriesMarkup()}
   else if(view==='dictionary'&&studyDraft&&e.target.form?.id==='study-form'&&e.target.name!=='meaningLang')readStudyDraft(e.target.form);
   else if(view==='practice'&&studyRound&&e.target.id==='study-answer')studyRound.typed=e.target.value;

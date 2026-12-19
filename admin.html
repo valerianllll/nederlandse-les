@@ -15,7 +15,7 @@
   <script defer src="learning.js?v=1"></script>
   <script defer src="analytics-config.js?v=1"></script>
   <script defer src="analytics-model.js?v=1"></script>
-  <script defer src="analytics-admin.js?v=2"></script>
+  <script defer src="analytics-admin.js?v=3"></script>
 </head>
 <body class="admin-body">
 <header class="header"><div class="topbar">
@@ -26,7 +26,7 @@
   <section id="login-panel" class="panel login-panel stack">
     <span class="tag">Доступ администратора</span>
     <h1>Аналитика тестирования</h1>
-    <p>Войди, чтобы посмотреть обезличенные результаты учеников.</p>
+    <p>Войди, чтобы посмотреть анонимные результаты теста и работы учеников по видеоурокам.</p>
     <form id="login-form" class="stack">
       <label for="login-email">Электронная почта</label>
       <input type="email" id="login-email" autocomplete="username" required placeholder="email@example.com">
@@ -47,6 +47,12 @@
       <div class="date-fields"><label for="date-from">С даты<input type="date" id="date-from"></label><label for="date-to">По дату<input type="date" id="date-to"></label><button type="button" id="apply-dates">Применить</button></div>
     </section>
     <div id="data-status" class="notice" role="status" hidden></div>
+    <section class="panel stack" id="video-review-panel">
+      <div class="section-head"><div><h2>Видеоуроки · работы учеников <span id="video-review-count" class="tag">0</span></h2><p class="hint">Отправленные учеником ответы. Имя или псевдоним указывает сам ученик; это не подтверждённая личность.</p></div></div>
+      <label for="video-review-filter">Показать<select id="video-review-filter"><option value="all">Все работы</option><option value="new">Ожидают проверки</option><option value="reviewed">Проверенные</option></select></label>
+      <p class="hint" id="video-review-status" role="status" hidden></p>
+      <div id="video-review-data"></div>
+    </section>
     <div id="overview"></div>
     <section class="panel stack" id="feedback-panel">
       <div class="section-head"><div><h2>Сообщения о заданиях <span id="feedback-count" class="tag">0</span></h2><p class="hint">Добровольные анонимные сообщения. Учитывается выбранный период.</p></div></div>
@@ -67,3 +73,4 @@
 <footer class="footer">Nederlandse Les · Analytics</footer>
 </body>
 </html>
+

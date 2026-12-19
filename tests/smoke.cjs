@@ -544,7 +544,7 @@ assert.equal(vr('videoCatalog().length'),1);
 assert.equal(vr('videoCatalog()[0].level'),'A2');
 assert.equal(vr('videoClipDuration(videoCatalog()[0])'),74);
 vr('showVideoLesson("studie-of-stage-in-het-buitenland")');
-assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,11);
+assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,10);
 assert(vr('videoLesson().vocabulary.length===16&&videoLesson().questions.length===7&&videoLesson().repeat.every(c=>!!videoEmbedURL(videoLesson(),c))'));
 assert(vr('videoLesson().transcriptAllowed&&videoLesson().transcript.length>400'));
 assert(videoTest.el('app').innerHTML.includes('Rijksoverheid'));
@@ -557,10 +557,10 @@ assert(videoTest.el('app').innerHTML.includes('Первые видеоуроки
 assert.equal((videoTest.el('app').innerHTML.match(/data-video-filter=/g)||[]).length,4);
 for(const l of ['ru','uk','nl','en']){
  vr('setLanguage('+JSON.stringify(l)+');showVideoLesson("preview")');
- assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,11);
+ assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,10);
  assert(videoTest.el('app').innerHTML.includes(vr('esc(tr("videoPreviewNote"))')));
  assert(!videoTest.el('app').innerHTML.includes('<iframe'));
- for(const title of JSON.parse(vr('JSON.stringify(VIDEO_SECTIONS.map(s=>esc(tr(s[0]))))')))assert(videoTest.el('app').innerHTML.includes(title));
+ for(const title of JSON.parse(vr('JSON.stringify(VIDEO_VISIBLE_SECTIONS.map(i=>esc(tr(VIDEO_SECTIONS[i][0]))))')))assert(videoTest.el('app').innerHTML.includes(title));
 }
 vr(`setLanguage("ru");
  const sampleLesson={id:"test-fixture",published:true,level:"A2",topic:"work",grammar:["past"],minutes:25,start:135,end:330,youtube:"AAAAAAAAAAA",title:"Testfixture",description:{ru:"Тестовый макет"},background:"Testcontext.",warmup:["Wat doe je?"],vocabulary:[{term:"de werkplek",meanings:{nl:"plaats waar je werkt",ru:"рабочее место",uk:"робоче місце",en:"workplace"},example:"Dit is mijn werkplek."}],questions:[{type:"multi",prompt:"Kies twee.",options:["A","B","C"],correct:[0,2],explanation:{ru:"Пояснение"}}],review:[{type:"choice",prompt:"Kies.",options:["A","B"],correct:[1]}],grammarExercises:[{type:"input",prompt:"Vul in.",answers:["gewerkt"]}],sentences:[{type:"model",prompt:"ik / thuis / werk",answers:["Ik werk thuis."]}],repeat:[{start:146,end:148,text:"Dag."}],discussion:["Waar werk je?"],transcriptAllowed:false,transcript:"GEHEIME TEKST"};
@@ -578,8 +578,8 @@ vr('videoFilters.duration="all"');
 vr('videoFilters.level="B2"');assert.equal(vr('videoFilterList().length'),0);
 vr('videoFilters={...VIDEO_FILTERS,topic:"work",grammar:"past",duration:"medium"}');assert.equal(vr('videoFilterList().length'),1);
 vr('showVideoLesson("not-published")');assert.equal(vr('videoActive'),'');
-vr('showVideoLesson("test-fixture")');assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,11);
-assert(!videoTest.el('app').innerHTML.includes('GEHEIME TEKST'));assert(!videoTest.el('app').innerHTML.includes('<iframe'));
+vr('showVideoLesson("test-fixture")');assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,10);
+assert(!videoTest.el('app').innerHTML.includes('GEHEIME TEKST'));assert(videoTest.el('app').innerHTML.includes('<iframe'));assert(!videoTest.el('app').innerHTML.includes('id="video-section-7"'));
 assert(vr('videoGrade(sampleLesson.questions[0],[2,0])'));assert(!vr('videoGrade(sampleLesson.questions[0],[0])'));
 assert(vr('videoGrade(sampleLesson.grammarExercises[0]," GEWERKT. ")'));assert(!vr('videoGrade(sampleLesson.grammarExercises[0],"werken")'));
 vr('videoItemState("0-0").answer=[0,2];videoCheckQuestion("0-0","check");videoItemState("2-0").answer="gewerkt";videoCheckQuestion("2-0","check")');
@@ -590,4 +590,8 @@ vr('videoSaveWord(0);videoSaveWord(0)');assert.equal(vr('vocabulary.entries.leng
 vr('setupVocabulary();showDictionary()');assert.equal(vr('vocabulary.entries[0].source.kind'),'video');assert(videoTest.el('app').innerHTML.includes('Из видеоурока'));
 vr('leaveDictionary()');assert.equal(vr('view'),'videos');assert.equal(vr('videoActive'),'test-fixture');assert.equal(vr('JSON.stringify(state)'),vr('beforeVideo'));
 vr('sampleLesson.transcriptAllowed=true');assert(vr('videoLessonPage(sampleLesson).includes("GEHEIME TEKST")'));
-console.log('PASS: empty multilingual video catalogue, 11 sections, review-only publishing, all filters, answer grading/reveal/reset, local progress, opt-in player, transcript permission, deduplicated video words and preserved test.');
+vr('videoItemState("warm-0").answer="Mijn antwoord";videoItemState("discussion-0").answer="Ik werk thuis.";videoItemState("3-0").answer="Ik werk thuis.";videoProgress[videoActive]._learnerName="Testalias"');
+const videoPayload=JSON.parse(vr('JSON.stringify(videoSubmissionDraft(sampleLesson))'));
+assert.equal(videoPayload.learner_name,'Testalias');assert.equal(videoPayload.answers.length,4);assert(videoPayload.answers.some(a=>a.key==='warm-0'&&a.auto_correct===null));assert(videoPayload.answers.some(a=>a.key==='0-0'&&a.auto_correct===true));assert(videoPayload.answers.some(a=>a.key==='3-0'&&a.kind==='model'));
+assert(vr('videoEmbedURL(sampleLesson).includes("autoplay=0")'));
+console.log('PASS: collapsible video library, sticky single player, grading, teacher submission snapshot, transcript permission and preserved test.');

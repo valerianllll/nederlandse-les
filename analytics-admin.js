@@ -4,7 +4,7 @@ const cfg=NL_ANALYTICS_CONFIG,by=id=>document.getElementById(id);
 const loginPanel=by('login-panel'),dashboard=by('dashboard'),loginStatus=by('login-status'),dataStatus=by('data-status');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='nl-admin-session-v1';
-let session=null,rows=[],feedbackRows=[],loaded=false,requestSeq=0,currentRange='all',dateFrom='',dateTo='',loading=false,search='',order='errors';
+let session=null,rows=[],feedbackRows=[],videoRows=[],loaded=false,requestSeq=0,currentRange='all',dateFrom='',dateTo='',loading=false,search='',order='errors';
 const fmt=n=>n===null||n===undefined||!Number.isFinite(n)?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n);
 const fmtPct=n=>n===null||n===undefined?'—':fmt(n)+'%';
 const fmtTime=n=>n===null?'—':Math.floor(n/60)+' мин '+Math.round(n%60)+' с';
@@ -26,7 +26,7 @@ async function ensureToken(){if(!session)throw Error('Необходимо во�
   return session.access_token;
 }
 async function access(){const token=await ensureToken();return await api('/rest/v1/rpc/nl_analytics_access',{method:'POST',token,body:{}})===true}
-function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];by('feedback-data').innerHTML='';by('feedback-count').textContent='0';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
+function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
 function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false;by('logout').hidden=false;by('login-password').value='';status(loginStatus,'')}
 async function openDashboard(){if(await access()){showDashboard();await load()}else{storeSession(null);showLogin('У этого аккаунта нет доступа к аналитике. Войди с разрешённым email.');}}
 async function signIn(e){e?.preventDefault();if(!configured()){status(loginStatus,'База данных ещё не подключена.',true);return}
@@ -110,6 +110,28 @@ async function loadFeedback(token,lo,hi,seq){
     if(seq!==requestSeq)return;feedbackRows=collected;renderFeedback();status(by('feedback-status'),'');
   }catch(e){if(seq!==requestSeq)return;status(by('feedback-status'),'Не удалось загрузить сообщения. Нажми «Обновить», чтобы повторить.',true)}
 }
+const videoSectionNames={background:'Контекст',listening:'Аудирование',vocabulary:'Лексика',grammar:'Грамматика',sentences:'Составление предложений',discussion:'Обсуждение'};
+function renderVideoReviews(){
+ const filter=by('video-review-filter').value,list=videoRows.filter(r=>filter==='all'||(filter==='reviewed'?!!r.reviewed_at:!r.reviewed_at));
+ by('video-review-count').textContent=String(videoRows.length);const target=by('video-review-data');
+ if(!list.length){target.innerHTML=empty('Пока нет работ по выбранному фильтру.');return}
+ target.innerHTML='<div class="feedback-admin-list">'+list.map(r=>{
+ const answers=Array.isArray(r.answers)?r.answers.filter(a=>a&&typeof a==='object'):[],written=answers.filter(a=>['open','model','input'].includes(a.kind));
+ return '<details class="feedback-admin-item"><summary><div><small>'+esc(new Date(r.submitted_at).toLocaleString('ru-RU'))+' · '+esc(r.lesson_title)+'</small><b>'+esc(r.learner_name)+'</b><small>'+answers.length+' ответов · '+written.length+' письменных</small></div><span class="tag">'+(r.reviewed_at?'Проверено':'К проверке')+'</span></summary><div class="feedback-admin-body">'+answers.map(a=>'<article style="border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere"><small>'+esc(videoSectionNames[a.section]||a.section)+(a.auto_correct===true?' · Автопроверка: верно':a.auto_correct===false?' · Автопроверка: не совпало':' · Ручная проверка')+'</small><p lang="nl"><b>'+esc(a.prompt)+'</b></p><p style="white-space:pre-wrap" lang="nl">'+esc(a.answer)+'</p></article>').join('')+'<button type="button" class="secondary" data-video-reviewed="'+esc(r.submission_id)+'">'+(r.reviewed_at?'Вернуть к проверке':'Отметить проверенным')+'</button></div></details>';
+ }).join('')+'</div>';
+}
+async function loadVideoReviews(token,lo,hi,seq){
+ status(by('video-review-status'),'Загружаем работы…');let collected=[],offset=0;
+ try{const params=new URLSearchParams({select:'submission_id,submitted_at,lesson_title,learner_name,language,answers,reviewed_at',order:'submitted_at.desc,submission_id.desc',limit:'100'});if(lo)params.append('submitted_at','gte.'+lo);params.append('submitted_at','lt.'+hi);
+ for(;;){params.set('offset',String(offset));const page=await api('/rest/v1/nl_video_submissions?'+params,{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid response');collected.push(...page);if(page.length<100)break;offset+=page.length}
+ if(seq!==requestSeq)return;videoRows=collected;renderVideoReviews();status(by('video-review-status'),'');
+ }catch{if(seq===requestSeq)status(by('video-review-status'),'Не удалось загрузить работы. Нажми «Обновить».',true)}
+}
+async function markVideoReviewed(id,btn){
+ const r=videoRows.find(x=>x.submission_id===id);if(!r)return;btn.disabled=true;const reviewed=r.reviewed_at?null:new Date().toISOString(),seq=requestSeq;
+ try{const token=await ensureToken();await api('/rest/v1/nl_video_submissions?submission_id=eq.'+encodeURIComponent(id),{method:'PATCH',token,body:{reviewed_at:reviewed}});if(seq===requestSeq){r.reviewed_at=reviewed;renderVideoReviews()}}
+ catch{if(seq===requestSeq)status(by('video-review-status'),'Статус не сохранён. Попробуй ещё раз.',true);btn.disabled=false}
+}
 async function load(){
   const seq=++requestSeq;loading=true;by('refresh').disabled=true;by('export').disabled=true;status(dataStatus,'Загружаем результаты…');
   try{
@@ -124,7 +146,7 @@ async function load(){
     let collected=[],offset=0;
     for(;;){params.set('offset',String(offset));const page=await api('/rest/v1/nl_test_results?'+params.toString(),{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid response');collected.push(...page);if(page.length<500)break;offset+=page.length;}
     if(seq!==requestSeq)return;
-    rows=collected;loaded=true;await loadFeedback(token,lo,hi,seq);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
+    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
   }catch(e){if(seq!==requestSeq)return;
     if(e.status===401||e.status===403){storeSession(null);showLogin('Сессия истекла или доступ ограничен. Войди снова.')}
     else {status(dataStatus,'Не удалось загрузить данные. Попробуй обновить страницу.',true);if(!loaded){rows=[];renderOverview();renderDetails()}}
@@ -133,6 +155,7 @@ async function load(){
 function csvCell(value){let v=String(value??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
 function exportCSV(){if(!loaded||!rows.length)return;const m=NLAnalyticsModel.aggregate(rows,filters());const data=[['Уровень','Вариант','№','Тема','Задание','Ответов','Верно','Ошибок','Не знаю','% ошибок'],...questionRows(m).map(x=>[L[x.level],x.variant+1,x.index+1,x.topic,x.question,x.total,x.correct,x.errors,x.unknown,NLAnalyticsModel.round(x.errorRate)])];const text='\ufeff'+data.map(r=>r.map(csvCell).join(';')).join('\r\n'),url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Nederlandse_Les_analytics_'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
 by('login-form').addEventListener('submit',signIn);by('signup').addEventListener('click',signUp);by('logout').addEventListener('click',logout);
+by('video-review-filter').addEventListener('change',renderVideoReviews);by('video-review-data').addEventListener('click',e=>{const b=e.target.closest('button[data-video-reviewed]');if(b&&!b.disabled)markVideoReviewed(b.dataset.videoReviewed,b)});
 by('refresh').addEventListener('click',load);by('export').addEventListener('click',exportCSV);
 by('range').addEventListener('change',e=>{currentRange=e.target.value;by('date-from').value='';by('date-to').value='';load()});
 by('apply-dates').addEventListener('click',()=>{dateFrom=by('date-from').value;dateTo=by('date-to').value;if(dateFrom&&dateTo&&dateFrom>dateTo){status(dataStatus,'Начальная дата должна быть не позже конечной.',true);return}currentRange='custom';by('range').value='custom';load()});
