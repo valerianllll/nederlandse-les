@@ -1,0 +1,42 @@
+/* Video library uses the existing NT2 palette, type and controls. */
+.video-shell{max-width:1020px;margin:0 auto;min-width:0}
+.video-heading{padding:10px 0 4px;display:grid;gap:12px;max-width:830px}
+.video-heading h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.04;letter-spacing:-.05em;color:var(--deep);margin:0}
+.video-heading p:not(.eyebrow){font-size:1.02rem;line-height:1.65;color:var(--muted);max-width:70ch}
+.video-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.video-filters select{width:100%;min-width:0;font:inherit;min-height:44px}
+.video-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.video-empty{text-align:center;align-items:center;padding:clamp(24px,6vw,48px)}
+.video-empty p{max-width:55ch}
+.video-play-mark{display:grid;place-items:center;width:58px;height:58px;border:1px solid #c7d9c4;background:#eaf3e7;color:var(--green);border-radius:16px;font-size:1.4rem}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.video-card{min-width:0;align-content:start}
+.video-card-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem}
+.video-card h2{overflow-wrap:anywhere}
+.video-lesson-nav{display:flex;gap:8px;flex-wrap:wrap;background:#f0f5ef;border:1px solid var(--line);border-radius:16px;padding:12px}
+.video-lesson-nav button{background:white;color:var(--deep);border:1px solid var(--line);padding:8px 12px;min-height:42px;font-size:.86rem}
+.video-section{scroll-margin-top:90px;min-width:0}
+.video-section h2{color:var(--deep)}
+.video-section .hint{max-width:75ch}
+.video-placeholder{display:grid;place-content:center;justify-items:center;gap:14px;background:#eff4ed;border:1px solid #d5e4d3;border-radius:13px;text-align:center;padding:20px;min-height:148px;color:var(--green)}
+.video-placeholder>span{font-size:2rem}
+.video-placeholder small{max-width:44ch;line-height:1.5;color:var(--muted)}
+.video-player-wrap{width:100%;max-width:770px}
+.video-player-wrap iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;background:#142b23}
+.video-word,.video-exercise{padding:16px 0;border-top:1px solid var(--line);min-width:0}
+.video-word{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.video-word>div{flex:1 1 270px;min-width:0;overflow-wrap:anywhere}
+.video-word h3,.video-exercise h3{line-height:1.5;overflow-wrap:anywhere}
+.video-word p{margin:5px 0}
+.video-word button{max-width:100%;white-space:normal}
+.video-choice{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:12px;border-radius:10px;cursor:pointer;min-height:48px;line-height:1.5;overflow-wrap:anywhere}
+.video-choice:has(input:checked){background:#edf5e9;border-color:var(--green)}
+.video-choice input{width:20px;height:20px;flex:none;accent-color:var(--green)}
+.video-exercise textarea{display:block;width:100%;min-height:74px;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;font:inherit;color:var(--ink);background:white}
+.video-feedback{padding:12px;border-radius:10px;background:#f2f5ef;border-left:3px solid #b5caba;overflow-wrap:anywhere}
+.video-feedback.good{background:#e8f4e9;border-color:#629675}
+.video-feedback.retry{background:#faf4e5;border-color:#b9a572}
+.video-transcript p{white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere;margin-top:12px}
+.video-transcript summary{cursor:pointer;color:var(--deep);font-weight:650}
+@media(max-width:850px){.video-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.video-section{padding:16px}.video-filters{gap:10px}.video-heading{padding:4px 0}.video-heading h1{font-size:2.2rem}.video-lesson-nav{padding:10px;gap:6px}.video-lesson-nav button{font-size:.8rem;padding:7px 10px}.video-word button,.video-exercise .actions button{width:100%}.video-empty{padding:24px 16px}.video-placeholder{padding:15px}.video-card{padding:16px}}

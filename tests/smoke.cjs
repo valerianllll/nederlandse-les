@@ -7,7 +7,7 @@ function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected r
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
- for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','choice-glossary.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','study-lexicon.js',...vocabularyPacks,'demo.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
+ for(const f of ['data.js','translations.js','explanations.js','variants.js','learning.js','choice-glossary.js','analytics-config.js','analytics-client.js','analytics-model.js','study-cards.js','study.js','study-lexicon.js',...vocabularyPacks,'demo.js','video-lessons-data.js','video-lessons.js','app.js'])vm.runInContext(f==='analytics-config.js'&&analytics?"const NL_ANALYTICS_CONFIG={url:'https://example.supabase.co',key:'sb_publishable_test'}":fs.readFileSync(require('node:path').join(__dirname,'..',f),'utf8'),ctx,{filename:f});
  return {ctx,el,run:s=>vm.runInContext(s,ctx)};
 }
 let {run,el}=makeContext();
@@ -537,3 +537,39 @@ du('actions.studyPractice()');
 assert.equal(du('studyPracticeTopic'),'all');
 assert.equal(du('studyRound'),null);
 console.log('PASS: daily CTA priority, localized relative dates, new/overdue/complete/empty UI and unchanged schedules.');
+
+// No unapproved public lessons. Exercise the full renderer with an isolated synthetic fixture.
+const videoTestStorage=new Map(), videoTest=makeContext(videoTestStorage),vr=videoTest.run;
+assert.equal(vr('videoCatalog().length'),0);
+vr('start();choose(0,0);pause();let beforeVideo=JSON.stringify(state);showVideoLibrary()');
+assert.equal(vr('view'),'videos');assert.equal(vr('JSON.stringify(state)'),vr('beforeVideo'));
+assert(videoTest.el('app').innerHTML.includes('Первые видеоуроки готовятся'));
+assert.equal((videoTest.el('app').innerHTML.match(/data-video-filter=/g)||[]).length,4);
+for(const l of ['ru','uk','nl','en']){
+ vr('setLanguage('+JSON.stringify(l)+');showVideoLesson("preview")');
+ assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,11);
+ assert(videoTest.el('app').innerHTML.includes(vr('esc(tr("videoPreviewNote"))')));
+ assert(!videoTest.el('app').innerHTML.includes('<iframe'));
+ for(const title of JSON.parse(vr('JSON.stringify(VIDEO_SECTIONS.map(s=>esc(tr(s[0]))))')))assert(videoTest.el('app').innerHTML.includes(title));
+}
+vr(`setLanguage("ru");
+ const sampleLesson={id:"test-fixture",published:true,level:"A2",topic:"work",grammar:["past"],minutes:25,youtube:"AAAAAAAAAAA",title:"Testfixture",description:{ru:"Тестовый макет"},background:"Testcontext.",warmup:["Wat doe je?"],vocabulary:[{term:"de werkplek",meanings:{nl:"plaats waar je werkt",ru:"рабочее место",uk:"робоче місце",en:"workplace"},example:"Dit is mijn werkplek."}],questions:[{type:"multi",prompt:"Kies twee.",options:["A","B","C"],correct:[0,2],explanation:{ru:"Пояснение"}}],review:[{type:"choice",prompt:"Kies.",options:["A","B"],correct:[1]}],grammarExercises:[{type:"input",prompt:"Vul in.",answers:["gewerkt"]}],sentences:[{type:"model",prompt:"ik / thuis / werk",answers:["Ik werk thuis."]}],repeat:[{start:1,end:3,text:"Dag."}],discussion:["Waar werk je?"],transcriptAllowed:false,transcript:"GEHEIME TEKST"};
+ VIDEO_LESSONS.push(sampleLesson,{...sampleLesson,id:"not-published",published:false},{...sampleLesson,id:"bad-url",youtube:"\\\"bad"});
+ showVideoLibrary();`);
+assert.equal(vr('videoCatalog().length'),1);assert.equal(vr('videoFilterList().length'),1);
+vr('videoFilters.level="B2"');assert.equal(vr('videoFilterList().length'),0);
+vr('videoFilters={...VIDEO_FILTERS,topic:"work",grammar:"past",duration:"medium"}');assert.equal(vr('videoFilterList().length'),1);
+vr('showVideoLesson("not-published")');assert.equal(vr('videoActive'),'');
+vr('showVideoLesson("test-fixture")');assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,11);
+assert(!videoTest.el('app').innerHTML.includes('GEHEIME TEKST'));assert(!videoTest.el('app').innerHTML.includes('<iframe'));
+assert(vr('videoGrade(sampleLesson.questions[0],[2,0])'));assert(!vr('videoGrade(sampleLesson.questions[0],[0])'));
+assert(vr('videoGrade(sampleLesson.grammarExercises[0]," GEWERKT. ")'));assert(!vr('videoGrade(sampleLesson.grammarExercises[0],"werken")'));
+vr('videoItemState("0-0").answer=[0,2];videoCheckQuestion("0-0","check");videoItemState("2-0").answer="gewerkt";videoCheckQuestion("2-0","check")');
+assert(vr('videoProgressText(sampleLesson).endsWith("2 / 4")'));assert(vr('videoLessonPage(sampleLesson).includes("Верно!")'));
+vr('videoCheckQuestion("2-0","retry");videoCheckQuestion("3-0","reveal")');assert(vr('videoProgressText(sampleLesson).endsWith("2 / 4")'));
+vr('videoLoad()');assert(vr('videoItemState("0-0").checked'));assert(vr('videoItemState("3-0").revealed'));
+vr('videoSaveWord(0);videoSaveWord(0)');assert.equal(vr('vocabulary.entries.length'),1);assert.equal(vr('vocabulary.entries[0].source.kind'),'video');
+vr('setupVocabulary();showDictionary()');assert.equal(vr('vocabulary.entries[0].source.kind'),'video');assert(videoTest.el('app').innerHTML.includes('Из видеоурока'));
+vr('leaveDictionary()');assert.equal(vr('view'),'videos');assert.equal(vr('videoActive'),'test-fixture');assert.equal(vr('JSON.stringify(state)'),vr('beforeVideo'));
+vr('sampleLesson.transcriptAllowed=true');assert(vr('videoLessonPage(sampleLesson).includes("GEHEIME TEKST")'));
+console.log('PASS: empty multilingual video catalogue, 11 sections, review-only publishing, all filters, answer grading/reveal/reset, local progress, opt-in player, transcript permission, deduplicated video words and preserved test.');
