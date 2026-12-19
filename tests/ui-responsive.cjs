@@ -59,7 +59,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    await page.locator('[data-video-answer="0-0"][value="1"]').check();
    await page.locator('[data-video-check="0-0"]').click();
    assert((await page.locator('#video-q-0-0 .video-feedback').innerText()).includes('Верно!'));
-   await page.locator('#video-section-9 > summary').click();assert(await page.locator('.video-transcript summary').isVisible());
+   await page.locator('#video-section-9 > summary').click();assert(await page.locator('.video-transcript p').first().isVisible());assert((await page.locator('.video-transcript p').first().innerText()).includes('Wil je in het buitenland'));assert.equal(await page.locator('.video-transcript summary').count(),0);
    await page.locator('#video-section-8 > summary').click();await page.locator('[data-video-note="discussion-0"]').fill('Ik wil in België studeren.');
    await page.locator('#video-learner-name').fill('Testalias');assert.equal(await page.locator('#video-learner-name').inputValue(),'Testalias');
    assert.equal(await page.locator('.video-player-wrap iframe').count(),1);

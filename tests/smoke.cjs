@@ -546,7 +546,7 @@ assert.equal(vr('videoClipDuration(videoCatalog()[0])'),74);
 vr('showVideoLesson("studie-of-stage-in-het-buitenland")');
 assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,10);
 assert(vr('videoLesson().vocabulary.length===16&&videoLesson().questions.length===7&&videoLesson().repeat.every(c=>!!videoEmbedURL(videoLesson(),c))'));
-assert(vr('videoLesson().transcriptAllowed&&videoLesson().transcript.length>400'));
+assert(vr('videoLesson().transcriptAllowed&&videoLesson().transcript.length>400'));assert(vr('videoTranscriptMarkup(videoLesson()).includes("Wil je in het buitenland")'));assert(!vr('videoTranscriptMarkup(videoLesson()).includes("<details")'));
 assert(videoTest.el('app').innerHTML.includes('Rijksoverheid'));
 assert(videoTest.el('app').innerHTML.includes('без субтитров'));
 assert(vr('videoExerciseLists(videoLesson()).flat().every(q=>q.explanation&&LANGS.every(l=>q.explanation[l])&&(q.type==="model"||q.type==="input"?q.answers.length>0:q.correct.length>0&&q.correct.every(i=>i>=0&&i<q.options.length)))'));
@@ -589,7 +589,7 @@ vr('videoLoad()');assert(vr('videoItemState("0-0").checked'));assert(vr('videoIt
 vr('videoSaveWord(0);videoSaveWord(0)');assert.equal(vr('vocabulary.entries.length'),1);assert.equal(vr('vocabulary.entries[0].source.kind'),'video');
 vr('setupVocabulary();showDictionary()');assert.equal(vr('vocabulary.entries[0].source.kind'),'video');assert(videoTest.el('app').innerHTML.includes('Из видеоурока'));
 vr('leaveDictionary()');assert.equal(vr('view'),'videos');assert.equal(vr('videoActive'),'test-fixture');assert.equal(vr('JSON.stringify(state)'),vr('beforeVideo'));
-vr('sampleLesson.transcriptAllowed=true');assert(vr('videoLessonPage(sampleLesson).includes("GEHEIME TEKST")'));
+vr('sampleLesson.transcriptSummary="Zelfstandige samenvatting."');assert(vr('videoTranscriptMarkup(sampleLesson).includes("Zelfstandige samenvatting.")'));assert(!vr('videoTranscriptMarkup(sampleLesson).includes("GEHEIME TEKST")'));vr('sampleLesson.transcriptAllowed=true');assert(vr('videoLessonPage(sampleLesson).includes("GEHEIME TEKST")'));
 vr('videoItemState("warm-0").answer="Mijn antwoord";videoItemState("discussion-0").answer="Ik werk thuis.";videoItemState("3-0").answer="Ik werk thuis.";videoProgress[videoActive]._learnerName="Testalias"');
 const videoPayload=JSON.parse(vr('JSON.stringify(videoSubmissionDraft(sampleLesson))'));
 assert.equal(videoPayload.learner_name,'Testalias');assert.equal(videoPayload.answers.length,4);assert(videoPayload.answers.some(a=>a.key==='warm-0'&&a.auto_correct===null));assert(videoPayload.answers.some(a=>a.key==='0-0'&&a.auto_correct===true));assert(videoPayload.answers.some(a=>a.key==='3-0'&&a.kind==='model'));

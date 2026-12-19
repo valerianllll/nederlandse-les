@@ -36,8 +36,8 @@
 .video-feedback{padding:12px;border-radius:10px;background:#f2f5ef;border-left:3px solid #b5caba;overflow-wrap:anywhere}
 .video-feedback.good{background:#e8f4e9;border-color:#629675}
 .video-feedback.retry{background:#faf4e5;border-color:#b9a572}
-.video-transcript p{white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere;margin-top:12px}
-.video-transcript summary{cursor:pointer;color:var(--deep);font-weight:650}
+.video-transcript{background:#f5f8f2;border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0}
+.video-transcript p{white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere;margin:0}
 @media(max-width:850px){.video-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.video-section{padding:16px}.video-filters{gap:10px}.video-heading{padding:4px 0}.video-heading h1{font-size:2.2rem}.video-lesson-nav{padding:10px;gap:6px}.video-lesson-nav button{font-size:.8rem;padding:7px 10px}.video-word button,.video-exercise .actions button{width:100%}.video-empty{padding:24px 16px}.video-placeholder{padding:15px}.video-card{padding:16px}}
 /* One persistent player; native details keep each exercise block compact. */

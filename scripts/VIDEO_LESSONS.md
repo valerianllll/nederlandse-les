@@ -19,7 +19,7 @@ Record:
   * model: {type:"model", prompt, answers:[model sentences], explanation:{nl,ru,uk,en}}
 - repeat: [{start: integer seconds within the main video range, end: integer seconds within that range, text: optional authorized short phrase}]
 - discussion: Dutch open questions
-- transcriptAllowed: boolean; transcript: authorized Dutch text or empty.
+- transcriptAllowed: boolean; transcript: authorized Dutch text or empty. Include a verified full transcript inside the lesson whenever authorized (from captions, publisher transcript, or an authorized transcription). Otherwise prepare an original Dutch learning summary in transcriptSummary, clearly labeled as a paraphrase; do not copy unavailable or unlicensed transcripts. The Text section opens the reading directly, with no second reveal or external visit required.
 - publisher and sourceUrl for attribution; in the first lesson, Rijksoverheid.nl has a CC0 text policy (https://www.rijksoverheid.nl/service/copyright). The video is embedded, not rehosted. Verify rights and attribution separately for future lessons.
 
 Do not change published exercise ordering without versioning the lesson ID: local
