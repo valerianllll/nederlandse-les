@@ -540,7 +540,17 @@ console.log('PASS: daily CTA priority, localized relative dates, new/overdue/com
 
 // No unapproved public lessons. Exercise the full renderer with an isolated synthetic fixture.
 const videoTestStorage=new Map(), videoTest=makeContext(videoTestStorage),vr=videoTest.run;
-assert.equal(vr('videoCatalog().length'),0);
+assert.equal(vr('videoCatalog().length'),1);
+assert.equal(vr('videoCatalog()[0].level'),'A2');
+assert.equal(vr('videoClipDuration(videoCatalog()[0])'),74);
+vr('showVideoLesson("studie-of-stage-in-het-buitenland")');
+assert.equal((videoTest.el('app').innerHTML.match(/id="video-section-\d+"/g)||[]).length,11);
+assert(vr('videoLesson().vocabulary.length===16&&videoLesson().questions.length===7&&videoLesson().repeat.every(c=>!!videoEmbedURL(videoLesson(),c))'));
+assert(vr('videoLesson().transcriptAllowed&&videoLesson().transcript.length>400'));
+assert(videoTest.el('app').innerHTML.includes('Rijksoverheid'));
+assert(videoTest.el('app').innerHTML.includes('без субтитров'));
+assert(vr('videoExerciseLists(videoLesson()).flat().every(q=>q.explanation&&LANGS.every(l=>q.explanation[l])&&(q.type==="model"||q.type==="input"?q.answers.length>0:q.correct.length>0&&q.correct.every(i=>i>=0&&i<q.options.length)))'));
+vr('VIDEO_LESSONS.length=0;showVideoLibrary()');
 vr('start();choose(0,0);pause();let beforeVideo=JSON.stringify(state);showVideoLibrary()');
 assert.equal(vr('view'),'videos');assert.equal(vr('JSON.stringify(state)'),vr('beforeVideo'));
 assert(videoTest.el('app').innerHTML.includes('Первые видеоуроки готовятся'));

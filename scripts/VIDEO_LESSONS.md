@@ -1,5 +1,5 @@
 # Video lessons
-The public catalog is deliberately empty until a teacher approves a lesson.
+Keep the library limited to teacher-approved videos. Present links and precise time ranges to the teacher for approval before writing tasks. Choose natural Dutch speech with no burned-in/on-screen subtitles; optional player captions are desirable and the first listening pass must be without captions. The first approved pilot is late A2 (Rijksoverheid, 0:00–1:14).
 Add one record to VIDEO_LESSONS in video-lessons-data.js for each reviewed lesson.
 Use an embeddable, legitimately published YouTube video; do not download/rehost it.
 Use transcriptAllowed only with permission to reproduce the transcript. Otherwise
@@ -20,6 +20,7 @@ Record:
 - repeat: [{start: integer seconds within the main video range, end: integer seconds within that range, text: optional authorized short phrase}]
 - discussion: Dutch open questions
 - transcriptAllowed: boolean; transcript: authorized Dutch text or empty.
+- publisher and sourceUrl for attribution; in the first lesson, Rijksoverheid.nl has a CC0 text policy (https://www.rijksoverheid.nl/service/copyright). The video is embedded, not rehosted. Verify rights and attribution separately for future lessons.
 
 Do not change published exercise ordering without versioning the lesson ID: local
 answers are keyed by lesson ID and exercise position.
