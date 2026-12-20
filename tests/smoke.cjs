@@ -540,7 +540,8 @@ console.log('PASS: daily CTA priority, localized relative dates, new/overdue/com
 
 // No unapproved public lessons. Exercise the full renderer with an isolated synthetic fixture.
 const videoTestStorage=new Map(), videoTest=makeContext(videoTestStorage),vr=videoTest.run;
-assert.equal(vr('videoCatalog().length'),1);
+assert(vr('videoCatalog().some(x=>x.id==="studie-of-stage-in-het-buitenland")'));
+assert(vr('videoCatalog().every(x=>videoExerciseLists(x).flat().every(q=>q.explanation&&LANGS.every(l=>q.explanation[l])&&(q.type==="model"||q.type==="input"?q.answers.length>0:q.correct.length>0&&q.correct.every(i=>i>=0&&i<q.options.length))))'));
 assert.equal(vr('videoCatalog()[0].level'),'A2');
 assert.equal(vr('videoClipDuration(videoCatalog()[0])'),74);
 vr('showVideoLesson("studie-of-stage-in-het-buitenland")');
