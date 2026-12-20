@@ -144,10 +144,24 @@ function storageNotice(){return '<p id="save-status" class="notice '+(!storageOK
 function demoFeedback(){
   return `<div class="hero-visual demo-report"><div class="demo-header"><span class="demo-mark" aria-hidden="true">✓</span><div><span class="demo-caption">${esc(tr('sampleLabel'))}</span><h2>${esc(tr('sampleReport'))}</h2></div></div><div class="demo-question"><span class="tag">${esc(tr('sampleTopic'))}</span><p lang="nl" class="demo-sentence">Ik wacht … de bus.</p><div class="demo-pair"><div><small>${esc(tr('your'))}</small><b class="incorrect" lang="nl">× naar</b></div><div><small>${esc(tr('correct'))}</small><b class="correct" lang="nl">✓ op</b></div></div><p class="demo-rule">${esc(tr('sampleRule'))}</p><div class="demo-example"><small>${esc(tr('sampleExample'))}</small><p lang="nl">We wachten op de trein.</p></div></div><p class="demo-footer">${esc(tr('sampleCaption'))}</p></div>`;
 }
+
+/* A home-only seasonal greeting, using the visitor's local date. */
+function winterGreeting(now=new Date()){
+  const m=now.getMonth(),d=now.getDate();
+  if(!((m===11&&d>=15)||(m===0&&d<=10)))return '';
+  const wishes={
+    nl:'Veel plezier met Nederlands in het nieuwe jaar!',
+    ru:'Счастливых праздников и успехов в изучении нидерландского!',
+    uk:'Щасливих свят та успіхів у вивченні нідерландської!',
+    en:'Happy holidays and a wonderful year of learning Dutch!'
+  };
+  return `<aside class="winter-greeting"><span class="winter-art" aria-hidden="true"><i class="winter-tree winter-tree-small"></i><i class="winter-tree winter-tree-main"></i><i class="winter-star">✦</i><i class="winter-flake">❄</i></span><div class="winter-wishes"><strong lang="nl">Fijne feestdagen!</strong><p>${esc(wishes[lang]||wishes.nl)}</p></div><span class="winter-sparkles" aria-hidden="true">✧&nbsp; ❄ &nbsp;✦</span></aside>`;
+}
 function home(){
   const resumeLabel=state?.screen==='result'?'view':'resume';
   return `<div class="stack">
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
+  ${winterGreeting()}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
   <ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }${button(tr('studyDictionary'),'studyDictionary','hero-demo')}${button(tr('videoLibrary'),'videoLibrary','hero-demo')}<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
   ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}

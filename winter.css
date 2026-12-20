@@ -1,0 +1,32 @@
+/* Seasonal details. This sheet only affects the home greeting and its adjacent hero. */
+.winter-greeting {
+  display:flex; align-items:center; gap:18px; min-height:84px;
+  padding:12px 24px; border:1px solid #d5e4d7; border-radius:20px;
+  background:#edf3eb; color:#153f33; position:relative; overflow:hidden;
+}
+.winter-art { flex:0 0 64px; width:64px; height:56px; position:relative; pointer-events:none; }
+.winter-art i { position:absolute; display:block; font-style:normal; }
+.winter-tree { background:#43715b; clip-path:polygon(50% 0,77% 35%,68% 35%,91% 65%,79% 65%,100% 91%,57% 91%,57% 100%,43% 100%,43% 91%,0 91%,21% 65%,9% 65%,32% 35%,23% 35%); }
+.winter-tree-main { width:32px; height:45px; left:23px; bottom:2px; background:#24654f; }
+.winter-tree-small { width:24px; height:34px; left:4px; bottom:3px; background:#94ad91; }
+.winter-star { font-size:17px; color:#a58241; line-height:1; top:0; left:31px; }
+.winter-flake { font-size:17px; color:#7f9b8b; left:0; top:0; line-height:1; }
+.winter-wishes { min-width:0; flex:1; }
+.winter-wishes strong { display:block; font-size:1.12rem; font-weight:750; letter-spacing:-.02em; line-height:1.25; }
+.winter-wishes p { color:#52695d; font-size:.87rem; line-height:1.45; margin-top:3px; }
+.winter-sparkles { align-self:center; font-size:1.4rem; letter-spacing:4px; color:#9a834e; white-space:nowrap; pointer-events:none; }
+.winter-greeting + .hero { border-top-color:#b9cbb7; }
+.winter-greeting + .hero .demo-report { position:relative; overflow:hidden; }
+.winter-greeting + .hero .demo-report:after {
+  content:"✧  ❄"; position:absolute; right:12px; top:8px;
+  color:#d5e9be; font-size:16px; line-height:1; letter-spacing:3px;
+  opacity:.65; pointer-events:none;
+}
+@media(max-width:850px) { .winter-greeting + .hero .demo-report:after { display:none; } }
+@media(max-width:540px) {
+  .winter-greeting { gap:11px; min-height:74px; padding:10px 12px; border-radius:15px; }
+  .winter-art { flex-basis:50px; width:50px; height:50px; transform:scale(.88); transform-origin:left center; }
+  .winter-wishes strong { font-size:1rem; }
+  .winter-wishes p { font-size:.78rem; }
+  .winter-sparkles { display:none; }
+}
