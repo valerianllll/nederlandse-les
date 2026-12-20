@@ -88,9 +88,9 @@ let videoActive='',videoFilters={...VIDEO_FILTERS},videoProgress=Object.create(n
 const videoLocal=x=>typeof x==='string'?x:x?.[lang]??x?.nl??'';
 const videoLabel=x=>x[LANGS.indexOf(lang)];
 const videoValidId=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,79}$/.test(x);
-function videoValidRange(x){return !!x&&Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=0&&x.end>x.start}
-function videoClipDuration(x){return x.end-x.start}
-function videoClipTime(seconds){return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
+function videoValidRange(x){return !!x&&Number.isInteger(x.start)&&x.start>=0&&(x.end===null||(Number.isInteger(x.end)&&x.end>x.start))}
+function videoClipDuration(x){return x.end===null?NaN:x.end-x.start}
+function videoClipTime(seconds){return Number.isFinite(seconds)?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'—'}
 function videoClipLabel(x){return tr('videoDuration')+': '+videoClipTime(videoClipDuration(x))}
 function videoCatalog(){return VIDEO_LESSONS.filter(x=>x?.published===true&&videoValidId(x.id)&&L.includes(x.level)&&Object.hasOwn(VIDEO_TOPICS,x.topic)&&typeof x.youtube==='string'&&/^[A-Za-z0-9_-]{11}$/.test(x.youtube)&&videoValidRange(x))}
 function videoLesson(){return videoCatalog().find(x=>x.id===videoActive)}
@@ -108,8 +108,9 @@ function videoSection(i,content){const [title,desc]=VIDEO_SECTIONS[i];return '<d
 function videoPreviewPage(){return '<div class="stack video-shell"><nav>'+button('← '+tr('videoBack'),'videoLibrary','ghost')+'</nav><section class="video-heading"><h1>'+esc(tr('videoPreviewTitle'))+'</h1><p>'+esc(tr('videoPreviewNote'))+'</p></section>'+videoNav()+VIDEO_VISIBLE_SECTIONS.map(i=>videoSection(i,i===2?'<div class="video-placeholder"><span aria-hidden="true">▶</span>'+esc(tr('videoWatch'))+'</div>':'')).join('')+'</div>'}
 function videoPlayer(x){const url=videoEmbedURL(x);return '<div class="video-player-wrap" id="video-player-main"><iframe title="'+esc(x.title)+'" src="'+esc(url)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'}
 function videoEmbedURL(x,clip=x,autoplay=false){
- if(!videoValidRange(x)||!videoValidRange(clip)||clip.start<x.start||clip.end>x.end||!/^[A-Za-z0-9_-]{11}$/.test(x.youtube))return '';
- const params=new URLSearchParams({autoplay:autoplay?'1':'0',rel:'0',playsinline:'1',cc_load_policy:'0',start:String(clip.start),end:String(clip.end)});
+ if(!videoValidRange(x)||!videoValidRange(clip)||clip.start<x.start||(x.end!==null&&(clip.end===null||clip.end>x.end))||!/^[A-Za-z0-9_-]{11}$/.test(x.youtube))return '';
+ const params=new URLSearchParams({autoplay:autoplay?'1':'0',rel:'0',playsinline:'1',cc_load_policy:'0',start:String(clip.start)});
+ if(clip.end!==null)params.set('end',String(clip.end));
  return 'https://www.youtube-nocookie.com/embed/'+x.youtube+'?'+params.toString()
 }
 function videoSidebar(x){return '<aside class="video-sticky panel stack"><div class="video-player-heading"><b>'+esc(tr('videoWatch'))+'</b><span class="tag">'+videoClipTime(videoClipDuration(x))+'</span></div>'+videoPlayer(x)+'<div class="video-player-links"><a href="https://www.youtube.com/watch?v='+x.youtube+'&amp;t='+x.start+'s" target="_blank" rel="noopener noreferrer">'+esc(tr('videoExternal'))+' ↗</a><button type="button" class="ghost" data-video-submit-jump>'+esc(tr('videoSendTitle'))+'</button></div><p class="hint video-player-note">'+esc(tr('videoVideoNotice'))+'</p></aside>'}
