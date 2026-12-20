@@ -79,3 +79,719 @@ const VIDEO_LESSONS=[{
  transcriptAllowed:true,
  transcript:"Wil je in het buitenland studeren of stage lopen? In deze video vind je een aantal belangrijke zaken die je moet weten en regelen.\n\nAls je stage wilt lopen in het buitenland, moet je zelf een stageplek zoeken. Doe dit online of vraag je opleiding om je te helpen.\n\nWil je een studie doen in het buitenland? Kies dan eerst een opleiding. Op de website van de opleiding vind je hoe en wanneer je je moet aanmelden en of je aan toelatingseisen moet voldoen, zoals het spreken van de taal.\n\nSoms kun je ook studiefinanciering of een ov-vergoeding krijgen als je in het buitenland studeert. Check ruim van tevoren of je paspoort of identiteitskaart geldig is en of je een visum nodig hebt.\n\nControleer ook of je Nederlandse zorgverzekering geldig blijft.\n\nWelke andere zaken je moet weten en regelen, verschilt per situatie. Ook heb je misschien recht op vergoedingen. Maak een overzicht voor jouw situatie op rijksoverheid.nl/studereninhetbuitenland of bel 1400. Zo heb je alle regelzaken duidelijk op een rij.\n\nDe Rijksoverheid. Voor Nederland"
 }];
+
+// Independent A2 lesson; source description verified, audio not verified.
+VIDEO_LESSONS.push({
+  "id": "buren-en-kennismaken",
+  "published": true,
+  "level": "A2",
+  "topic": "daily",
+  "grammar": [
+    "past",
+    "order",
+    "prepositions",
+    "other"
+  ],
+  "start": 0,
+  "end": null,
+  "youtube": "l1XxSAL7nW4",
+  "title": "Buren en kennismaken",
+  "description": {
+    "nl": "40–60 minuten oefenen · Een buurtcamping in Amsterdam.",
+    "ru": "40–60 минут практики · Кемпинг для соседей в Амстердаме.",
+    "uk": "40–60 хвилин практики · Кемпінг для сусідів в Амстердамі.",
+    "en": "40–60 minutes of practice · A neighbourhood campsite in Amsterdam."
+  },
+  "publisher": "AT5",
+  "sourceUrl": "https://www.youtube.com/watch?v=l1XxSAL7nW4",
+  "background": {
+    "nl": "Bekijk de reportage. De vragen gaan over het algemene onderwerp en de informatie in de beschrijving van AT5. Gebruik die beschrijving als een stem moeilijk te verstaan is. De woorden en oefeningen helpen je ook buiten de video.",
+    "ru": "Посмотри репортаж. Вопросы основаны на общей теме и описании AT5. Если речь неразборчива, используй описание. Лексика пригодится и вне видео.",
+    "uk": "Переглянь репортаж. Запитання спираються на загальну тему й опис AT5. Якщо мовлення нерозбірливе, скористайся описом. Лексика стане в пригоді й поза відео.",
+    "en": "Watch the report. Questions cover the main topic and AT5's description. Use the description if a voice is unclear. The vocabulary is useful beyond the video."
+  },
+  "warmup": [
+    "Ken je je buren goed?",
+    "Waar ontmoet je nieuwe mensen?",
+    "Wat doe je graag samen met anderen?",
+    "Heb je ooit gekampeerd?",
+    "Wat verwacht je van een buurtcamping?"
+  ],
+  "vocabulary": [
+    {
+      "term": "de buurtbewoner",
+      "meanings": {
+        "nl": "iemand die in de buurt woont",
+        "ru": "житель района",
+        "uk": "мешканець району",
+        "en": "local resident"
+      },
+      "example": "De buurtbewoners organiseren een feest."
+    },
+    {
+      "term": "elkaar ontmoeten",
+      "meanings": {
+        "nl": "samenkomen en contact hebben",
+        "ru": "встречаться друг с другом",
+        "uk": "зустрічатися одне з одним",
+        "en": "meet each other"
+      },
+      "example": "We ontmoeten elkaar in het park."
+    },
+    {
+      "term": "bedoeld zijn voor",
+      "meanings": {
+        "nl": "gemaakt of georganiseerd zijn voor",
+        "ru": "предназначаться для",
+        "uk": "бути призначеним для",
+        "en": "be intended for"
+      },
+      "example": "Deze cursus is bedoeld voor beginners."
+    },
+    {
+      "term": "ontstaan",
+      "meanings": {
+        "nl": "beginnen te bestaan",
+        "ru": "возникать",
+        "uk": "виникати",
+        "en": "come into being"
+      },
+      "example": "Zo is onze vriendschap ontstaan."
+    },
+    {
+      "term": "het doel",
+      "meanings": {
+        "nl": "wat je wilt bereiken",
+        "ru": "цель",
+        "uk": "мета",
+        "en": "goal"
+      },
+      "example": "Mijn doel is beter Nederlands spreken."
+    },
+    {
+      "term": "plaats zijn voor",
+      "meanings": {
+        "nl": "genoeg ruimte hebben voor",
+        "ru": "иметься место для",
+        "uk": "бути місцю для",
+        "en": "have room for"
+      },
+      "example": "Er is plaats voor zes personen."
+    },
+    {
+      "term": "voornamelijk",
+      "meanings": {
+        "nl": "vooral",
+        "ru": "преимущественно",
+        "uk": "переважно",
+        "en": "mainly"
+      },
+      "example": "Hier wonen voornamelijk gezinnen."
+    },
+    {
+      "term": "door elkaar",
+      "meanings": {
+        "nl": "gemengd",
+        "ru": "вперемешку",
+        "uk": "упереміш",
+        "en": "mixed together"
+      },
+      "example": "De kaarten liggen door elkaar."
+    },
+    {
+      "term": "dicht bij elkaar",
+      "meanings": {
+        "nl": "niet ver van elkaar",
+        "ru": "близко друг к другу",
+        "uk": "близько одне до одного",
+        "en": "close to each other"
+      },
+      "example": "Wij wonen dicht bij elkaar."
+    },
+    {
+      "term": "blijken te",
+      "meanings": {
+        "nl": "naar later duidelijk wordt",
+        "ru": "как выясняется",
+        "uk": "як з'ясовується",
+        "en": "turn out to"
+      },
+      "example": "Ze blijken dezelfde hobby te hebben."
+    },
+    {
+      "term": "wennen aan",
+      "meanings": {
+        "nl": "iets langzaam normaal gaan vinden",
+        "ru": "привыкать к",
+        "uk": "звикати до",
+        "en": "get used to"
+      },
+      "example": "Ik moet wennen aan mijn nieuwe werk."
+    },
+    {
+      "term": "kamperen",
+      "meanings": {
+        "nl": "op een camping verblijven",
+        "ru": "отдыхать в палатке или кемпинге",
+        "uk": "відпочивати в кемпінгу",
+        "en": "camp"
+      },
+      "example": "Wij gaan in de zomer kamperen."
+    },
+    {
+      "term": "de tent",
+      "meanings": {
+        "nl": "een tijdelijk verblijf van doek",
+        "ru": "палатка",
+        "uk": "намет",
+        "en": "tent"
+      },
+      "example": "We zetten de tent op."
+    },
+    {
+      "term": "de eerste keer",
+      "meanings": {
+        "nl": "iets nog niet eerder gedaan hebben",
+        "ru": "первый раз",
+        "uk": "перший раз",
+        "en": "the first time"
+      },
+      "example": "Dit is de eerste keer dat ik hier ben."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Wat is het hoofdonderwerp?",
+      "options": [
+        "Een nieuwe zwemschool",
+        "Een camping waar buren contact maken",
+        "Een reis naar het buitenland"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het gaat om contact tussen buurtbewoners.",
+        "ru": "Речь о знакомстве жителей района.",
+        "uk": "Йдеться про знайомство мешканців району.",
+        "en": "The topic is contact between neighbours."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "In welke stad speelt het verhaal?",
+      "options": [
+        "Amsterdam",
+        "Utrecht",
+        "Rotterdam"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Het Marineterrein ligt in Amsterdam.",
+        "ru": "Место находится в Амстердаме.",
+        "uk": "Місце розташоване в Амстердамі.",
+        "en": "The location is in Amsterdam."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Voor wie is de camping vooral georganiseerd?",
+      "options": [
+        "Voor toeristen uit het buitenland",
+        "Voor studenten van één school",
+        "Voor mensen uit de buurt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De doelgroep bestaat uit buurtbewoners.",
+        "ru": "Целевая группа — местные жители.",
+        "uk": "Цільова група — місцеві мешканці.",
+        "en": "The target group is local residents."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat wil de organisatie bereiken?",
+      "options": [
+        "Dat buren elkaar leren kennen",
+        "Dat iedereen leert zwemmen",
+        "Dat mensen verhuizen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Het initiatief brengt buren samen.",
+        "ru": "Инициатива объединяет соседей.",
+        "uk": "Ініціатива об'єднує сусідів.",
+        "en": "The initiative brings neighbours together."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Kennen alle deelnemers elkaar al?",
+      "options": [
+        "Ja",
+        "Nee"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Een deel kent elkaar nog niet.",
+        "ru": "Часть участников ещё не знакома.",
+        "uk": "Частина учасників ще не знайома.",
+        "en": "Some participants do not know each other yet."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wonen sommige onbekende deelnemers toch vlak bij elkaar?",
+      "options": [
+        "Ja",
+        "Nee"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ze kunnen buren zijn zonder elkaar te kennen.",
+        "ru": "Они могут быть соседями, не будучи знакомыми.",
+        "uk": "Вони можуть бути сусідами, не знаючи одне одного.",
+        "en": "They can be neighbours without knowing each other."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Is de camping alleen voor mensen met dezelfde culturele achtergrond?",
+      "options": [
+        "Ja",
+        "Nee"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Er komen mensen met verschillende achtergronden.",
+        "ru": "Приходят люди разного происхождения.",
+        "uk": "Приходять люди різного походження.",
+        "en": "People from different backgrounds attend."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "input",
+      "prompt": "Deze activiteit is … voor kinderen.",
+      "answers": [
+        "bedoeld"
+      ],
+      "explanation": {
+        "nl": "gemaakt of georganiseerd zijn voor",
+        "ru": "предназначаться для",
+        "uk": "бути призначеним для",
+        "en": "be intended for"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik moet nog … aan mijn nieuwe huis.",
+      "answers": [
+        "wennen"
+      ],
+      "explanation": {
+        "nl": "iets langzaam normaal gaan vinden",
+        "ru": "привыкать к",
+        "uk": "звикати до",
+        "en": "get used to"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Er is … voor vier personen.",
+      "answers": [
+        "plaats"
+      ],
+      "explanation": {
+        "nl": "genoeg ruimte hebben voor",
+        "ru": "иметься место для",
+        "uk": "бути місцю для",
+        "en": "have room for"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Mijn … is om mijn diploma te halen.",
+      "answers": [
+        "doel"
+      ],
+      "explanation": {
+        "nl": "wat je wilt bereiken",
+        "ru": "цель",
+        "uk": "мета",
+        "en": "goal"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We slapen vannacht in een … .",
+      "answers": [
+        "tent"
+      ],
+      "explanation": {
+        "nl": "een tijdelijk verblijf van doek",
+        "ru": "палатка",
+        "uk": "намет",
+        "en": "tent"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De papieren liggen … elkaar.",
+      "answers": [
+        "door"
+      ],
+      "explanation": {
+        "nl": "gemengd",
+        "ru": "вперемешку",
+        "uk": "упереміш",
+        "en": "mixed together"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Wij wonen dicht … elkaar.",
+      "answers": [
+        "bij"
+      ],
+      "explanation": {
+        "nl": "niet ver van elkaar",
+        "ru": "близко друг к другу",
+        "uk": "близько одне до одного",
+        "en": "close to each other"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De meeste bezoekers zijn ouders. Er komen … ouders.",
+      "answers": [
+        "voornamelijk",
+        "vooral"
+      ],
+      "explanation": {
+        "nl": "vooral",
+        "ru": "преимущественно",
+        "uk": "переважно",
+        "en": "mainly"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "In de zomer gaan we op een camping … .",
+      "answers": [
+        "kamperen"
+      ],
+      "explanation": {
+        "nl": "op een camping verblijven",
+        "ru": "отдыхать в палатке или кемпинге",
+        "uk": "відпочивати в кемпінгу",
+        "en": "camp"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Onze vriendschap is op school … .",
+      "answers": [
+        "ontstaan"
+      ],
+      "explanation": {
+        "nl": "beginnen te bestaan",
+        "ru": "возникать",
+        "uk": "виникати",
+        "en": "come into being"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We kennen … al tien jaar.",
+      "answers": [
+        "elkaar"
+      ],
+      "explanation": {
+        "nl": "samenkomen en contact hebben",
+        "ru": "встречаться друг с другом",
+        "uk": "зустрічатися одне з одним",
+        "en": "meet each other"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Dit is mijn … keer in Nederland.",
+      "answers": [
+        "eerste"
+      ],
+      "explanation": {
+        "nl": "iets nog niet eerder gedaan hebben",
+        "ru": "первый раз",
+        "uk": "перший раз",
+        "en": "the first time"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Een persoon die in jouw wijk woont, is een … .",
+      "answers": [
+        "buurtbewoner"
+      ],
+      "explanation": {
+        "nl": "iemand die in de buurt woont",
+        "ru": "житель района",
+        "uk": "мешканець району",
+        "en": "local resident"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ze … dezelfde docent te hebben. (blijken)",
+      "answers": [
+        "blijken"
+      ],
+      "explanation": {
+        "nl": "naar later duidelijk wordt",
+        "ru": "как выясняется",
+        "uk": "як з'ясовується",
+        "en": "turn out to"
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "input",
+      "prompt": "Wij helpen … . (elkaar / onszelf)",
+      "answers": [
+        "elkaar"
+      ],
+      "explanation": {
+        "nl": "Elkaar gebruik je bij een wederzijdse handeling.",
+        "ru": "Elkaar обозначает взаимное действие.",
+        "uk": "Elkaar позначає взаємну дію.",
+        "en": "Elkaar expresses a reciprocal action."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik moet wennen … het weer.",
+      "answers": [
+        "aan"
+      ],
+      "explanation": {
+        "nl": "De vaste combinatie is wennen aan.",
+        "ru": "Устойчивое сочетание wennen aan.",
+        "uk": "Стале сполучення wennen aan.",
+        "en": "The fixed combination is wennen aan."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De les is bedoeld … beginners.",
+      "answers": [
+        "voor"
+      ],
+      "explanation": {
+        "nl": "Bedoeld zijn voor geeft de doelgroep aan.",
+        "ru": "Voor указывает на целевую группу.",
+        "uk": "Voor указує на цільову групу.",
+        "en": "Voor introduces the target group."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Er is plaats … tien mensen.",
+      "answers": [
+        "voor"
+      ],
+      "explanation": {
+        "nl": "Plaats voor betekent ruimte voor.",
+        "ru": "Plaats voor — место для.",
+        "uk": "Plaats voor — місце для.",
+        "en": "Plaats voor means room for."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Gisteren … ik mijn nieuwe buurman ontmoet.",
+      "answers": [
+        "heb"
+      ],
+      "explanation": {
+        "nl": "Ontmoeten krijgt hebben in het perfectum.",
+        "ru": "В перфекте ontmoeten употребляется с hebben.",
+        "uk": "У перфекті ontmoeten вживається з hebben.",
+        "en": "Ontmoeten takes hebben in the perfect tense."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Onze club … vorig jaar ontstaan.",
+      "answers": [
+        "is"
+      ],
+      "explanation": {
+        "nl": "Ontstaan krijgt zijn in het perfectum.",
+        "ru": "В перфекте ontstaan употребляется с zijn.",
+        "uk": "У перфекті ontstaan вживається з zijn.",
+        "en": "Ontstaan takes zijn in the perfect tense."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Wij hebben elkaar gisteren leren … .",
+      "answers": [
+        "kennen"
+      ],
+      "explanation": {
+        "nl": "Leren kennen betekent kennismaken.",
+        "ru": "Leren kennen — познакомиться.",
+        "uk": "Leren kennen — познайомитися.",
+        "en": "Leren kennen means get to know."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Morgen … ik mijn buren. (ontmoeten)",
+      "answers": [
+        "ontmoet"
+      ],
+      "explanation": {
+        "nl": "Na morgen volgt de persoonsvorm.",
+        "ru": "После morgen стоит личная форма глагола.",
+        "uk": "Після morgen стоїть особова форма дієслова.",
+        "en": "The finite verb follows morgen."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "wij / elkaar / in het park / ontmoeten",
+      "answers": [
+        "Wij ontmoeten elkaar in het park."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "morgen / ik / mijn buren / bezoeken",
+      "answers": [
+        "Morgen bezoek ik mijn buren."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "de activiteit / bedoeld zijn / voor / buurtbewoners",
+      "answers": [
+        "De activiteit is bedoeld voor buurtbewoners."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "ik / moeten / wennen aan / mijn nieuwe buurt",
+      "answers": [
+        "Ik moet wennen aan mijn nieuwe buurt."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "er / zijn / plaats / voor / vijf tenten",
+      "answers": [
+        "Er is plaats voor vijf tenten."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "gisteren / wij / elkaar / helpen (perfectum)",
+      "answers": [
+        "Gisteren hebben wij elkaar geholpen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf een uitnodiging van drie zinnen voor een buurtfeest.",
+      "answers": [
+        "Hoi buren! Zaterdag organiseren we een buurtfeest. Komen jullie ook?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf drie zinnen over je eerste ontmoeting met een buur.",
+      "answers": [
+        "Ik heb mijn buurvrouw op straat ontmoet. We hebben samen koffie gedronken. Nu kennen we elkaar beter."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни свой ответ с примером.",
+        "uk": "Порівняй свою відповідь із прикладом.",
+        "en": "Compare your answer with the model."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Hoe heb je je buren leren kennen?",
+    "Wat vind je belangrijk aan een goede buur?",
+    "Waaraan moest je wennen in een nieuwe omgeving?",
+    "Zou je op een buurtcamping willen slapen? Waarom?",
+    "Welke activiteit zou jij voor je buurt organiseren?",
+    "Hoe kun je iemand uitnodigen die je nog niet kent?",
+    "Bedenk samen drie regels voor een gezellige buurtcamping.",
+    "Vertel in vijf zinnen wat je van de reportage hebt begrepen."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "In Amsterdam kunnen mensen uit dezelfde wijk samen kamperen. Het initiatief helpt hen nieuwe contacten te leggen. De bezoekers hebben uiteenlopende achtergronden. Sommige mensen wonen vlak bij elkaar, maar hebben nog nooit kennisgemaakt."
+});
