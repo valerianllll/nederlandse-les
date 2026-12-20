@@ -93,7 +93,7 @@ VIDEO_LESSONS.push({
     "other"
   ],
   "start": 0,
-  "end": null,
+  "end": 125,
   "youtube": "l1XxSAL7nW4",
   "title": "Buren en kennismaken",
   "description": {
@@ -105,10 +105,10 @@ VIDEO_LESSONS.push({
   "publisher": "AT5",
   "sourceUrl": "https://www.youtube.com/watch?v=l1XxSAL7nW4",
   "background": {
-    "nl": "Bekijk de reportage. De vragen gaan over het algemene onderwerp en de informatie in de beschrijving van AT5. Gebruik die beschrijving als een stem moeilijk te verstaan is. De woorden en oefeningen helpen je ook buiten de video.",
-    "ru": "Посмотри репортаж. Вопросы основаны на общей теме и описании AT5. Если речь неразборчива, используй описание. Лексика пригодится и вне видео.",
-    "uk": "Переглянь репортаж. Запитання спираються на загальну тему й опис AT5. Якщо мовлення нерозбірливе, скористайся описом. Лексика стане в пригоді й поза відео.",
-    "en": "Watch the report. Questions cover the main topic and AT5's description. Use the description if a voice is unclear. The vocabulary is useful beyond the video."
+    "nl": "Bekijk de reportage eerst helemaal. Kijk daarna opnieuw naar de aangegeven fragmenten. De vragen gaan over duidelijke informatie in de automatische ondertiteling. Bij twijfel kun je de ondertiteling inschakelen.",
+    "ru": "Сначала посмотри репортаж целиком, затем пересмотри указанные фрагменты. Вопросы основаны на однозначной информации из автоматических субтитров. При необходимости включи субтитры.",
+    "uk": "Спочатку переглянь репортаж повністю, потім зазначені фрагменти. Запитання спираються на однозначну інформацію з автоматичних субтитрів. За потреби увімкни субтитри.",
+    "en": "Watch the whole report first, then revisit the indicated sections. Questions use unambiguous information from the automatic captions. Enable captions if needed."
   },
   "warmup": [
     "Ken je je buren goed?",
@@ -119,16 +119,6 @@ VIDEO_LESSONS.push({
   ],
   "vocabulary": [
     {
-      "term": "de buurtbewoner",
-      "meanings": {
-        "nl": "iemand die in de buurt woont",
-        "ru": "житель района",
-        "uk": "мешканець району",
-        "en": "local resident"
-      },
-      "example": "De buurtbewoners organiseren een feest."
-    },
-    {
       "term": "elkaar ontmoeten",
       "meanings": {
         "nl": "samenkomen en contact hebben",
@@ -137,16 +127,6 @@ VIDEO_LESSONS.push({
         "en": "meet each other"
       },
       "example": "We ontmoeten elkaar in het park."
-    },
-    {
-      "term": "bedoeld zijn voor",
-      "meanings": {
-        "nl": "gemaakt of georganiseerd zijn voor",
-        "ru": "предназначаться для",
-        "uk": "бути призначеним для",
-        "en": "be intended for"
-      },
-      "example": "Deze cursus is bedoeld voor beginners."
     },
     {
       "term": "ontstaan",
@@ -219,16 +199,6 @@ VIDEO_LESSONS.push({
       "example": "Ze blijken dezelfde hobby te hebben."
     },
     {
-      "term": "wennen aan",
-      "meanings": {
-        "nl": "iets langzaam normaal gaan vinden",
-        "ru": "привыкать к",
-        "uk": "звикати до",
-        "en": "get used to"
-      },
-      "example": "Ik moet wennen aan mijn nieuwe werk."
-    },
-    {
       "term": "kamperen",
       "meanings": {
         "nl": "op een camping verblijven",
@@ -249,14 +219,104 @@ VIDEO_LESSONS.push({
       "example": "We zetten de tent op."
     },
     {
-      "term": "de eerste keer",
+      "term": "voor het eerst",
       "meanings": {
-        "nl": "iets nog niet eerder gedaan hebben",
-        "ru": "первый раз",
-        "uk": "перший раз",
-        "en": "the first time"
+        "nl": "nog nooit eerder",
+        "ru": "впервые",
+        "uk": "вперше",
+        "en": "for the first time"
       },
-      "example": "Dit is de eerste keer dat ik hier ben."
+      "example": "Ik ga voor het eerst alleen op reis."
+    },
+    {
+      "term": "de zon komt op",
+      "meanings": {
+        "nl": "het wordt licht doordat de zon verschijnt",
+        "ru": "солнце восходит",
+        "uk": "сонце сходить",
+        "en": "the sun rises"
+      },
+      "example": "In de zomer komt de zon vroeg op."
+    },
+    {
+      "term": "de frisse lucht",
+      "meanings": {
+        "nl": "schone, koele buitenlucht",
+        "ru": "свежий воздух",
+        "uk": "свіже повітря",
+        "en": "fresh air"
+      },
+      "example": "Ik ga even naar buiten voor wat frisse lucht."
+    },
+    {
+      "term": "het weer meehebben",
+      "meanings": {
+        "nl": "geluk hebben met het weer",
+        "ru": "повезло с погодой",
+        "uk": "пощастило з погодою",
+        "en": "be lucky with the weather"
+      },
+      "example": "We hebben het weer mee tijdens onze vakantie."
+    },
+    {
+      "term": "het zit mee",
+      "meanings": {
+        "nl": "het gaat beter of makkelijker dan verwacht",
+        "ru": "всё складывается удачно",
+        "uk": "усе складається вдало",
+        "en": "things are going well"
+      },
+      "example": "Vandaag zit alles mee."
+    },
+    {
+      "term": "de voorspelling",
+      "meanings": {
+        "nl": "wat iemand verwacht dat er gaat gebeuren",
+        "ru": "прогноз",
+        "uk": "прогноз",
+        "en": "forecast; prediction"
+      },
+      "example": "De voorspelling voor morgen is goed."
+    },
+    {
+      "term": "met als doel",
+      "meanings": {
+        "nl": "om iets te bereiken",
+        "ru": "с целью",
+        "uk": "з метою",
+        "en": "with the aim of"
+      },
+      "example": "We organiseren een feest met als doel elkaar beter te leren kennen."
+    },
+    {
+      "term": "geen idee hebben",
+      "meanings": {
+        "nl": "iets niet weten",
+        "ru": "не иметь понятия",
+        "uk": "не мати уявлення",
+        "en": "have no idea"
+      },
+      "example": "Ik heb geen idee hoe laat hij komt."
+    },
+    {
+      "term": "roosteren",
+      "meanings": {
+        "nl": "eten boven hitte bruin maken",
+        "ru": "поджаривать",
+        "uk": "підсмажувати",
+        "en": "toast; roast"
+      },
+      "example": "We roosteren marshmallows boven het vuur."
+    },
+    {
+      "term": "de vonkjes springen over",
+      "meanings": {
+        "nl": "er ontstaat romantische belangstelling",
+        "ru": "между людьми проскакивает искра",
+        "uk": "між людьми пробігає іскра",
+        "en": "sparks fly"
+      },
+      "example": "Tijdens hun eerste afspraak sprongen de vonkjes over."
     }
   ],
   "questions": [
@@ -334,53 +394,91 @@ VIDEO_LESSONS.push({
     },
     {
       "type": "choice",
-      "prompt": "Kennen alle deelnemers elkaar al?",
+      "prompt": "0:10–0:18 · Hoeveel tenten kunnen er staan?",
       "options": [
-        "Ja",
-        "Nee"
+        "45",
+        "55",
+        "65"
       ],
       "correct": [
         1
       ],
       "explanation": {
-        "nl": "Een deel kent elkaar nog niet.",
-        "ru": "Часть участников ещё не знакома.",
-        "uk": "Частина учасників ще не знайома.",
-        "en": "Some participants do not know each other yet."
+        "nl": "Er is ruimte voor 55 tenten.",
+        "ru": "В репортаже указано 55 палаток.",
+        "uk": "У репортажі зазначено 55 наметів.",
+        "en": "The report states there is room for 55 tents."
       }
     },
     {
       "type": "choice",
-      "prompt": "Wonen sommige onbekende deelnemers toch vlak bij elkaar?",
+      "prompt": "0:10–0:18 · Hoe vaak is de camping op deze plek georganiseerd?",
       "options": [
-        "Ja",
-        "Nee"
+        "Voor de eerste keer",
+        "Voor de derde keer",
+        "Voor de tweede keer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Dit is de tweede editie op deze plek.",
+        "ru": "На этом месте кемпинг организован во второй раз.",
+        "uk": "На цьому місці кемпінг організовано вдруге.",
+        "en": "This is the second edition at this location."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:04–1:13 · Hoe lang geleden is de buurtcamping in Amsterdam ontstaan?",
+      "options": [
+        "Tien jaar geleden",
+        "Twee jaar geleden",
+        "Vijf jaar geleden"
       ],
       "correct": [
         0
       ],
       "explanation": {
-        "nl": "Ze kunnen buren zijn zonder elkaar te kennen.",
-        "ru": "Они могут быть соседями, не будучи знакомыми.",
-        "uk": "Вони можуть бути сусідами, не знаючи одне одного.",
-        "en": "They can be neighbours without knowing each other."
+        "nl": "De spreker noemt tien jaar.",
+        "ru": "Говорящий называет десять лет.",
+        "uk": "Мовець називає десять років.",
+        "en": "The speaker mentions ten years."
       }
     },
     {
       "type": "choice",
-      "prompt": "Is de camping alleen voor mensen met dezelfde culturele achtergrond?",
+      "prompt": "1:04–1:22 · Komen er mensen met verschillende achtergronden?",
       "options": [
-        "Ja",
-        "Nee"
+        "Nee",
+        "Ja"
       ],
       "correct": [
         1
       ],
       "explanation": {
-        "nl": "Er komen mensen met verschillende achtergronden.",
-        "ru": "Приходят люди разного происхождения.",
-        "uk": "Приходять люди різного походження.",
-        "en": "People from different backgrounds attend."
+        "nl": "De camping brengt verschillende culturen samen.",
+        "ru": "Кемпинг объединяет разные культуры.",
+        "uk": "Кемпінг об'єднує різні культури.",
+        "en": "The campsite brings different cultures together."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:13–1:22 · Wat ontdekken sommige deelnemers?",
+      "options": [
+        "Dat ze ver van elkaar wonen",
+        "Dat ze op dezelfde school zitten",
+        "Dat ze dicht bij elkaar wonen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Sommige deelnemers blijken bijna buren te zijn.",
+        "ru": "Некоторые участники обнаруживают, что живут рядом.",
+        "uk": "Деякі учасники з'ясовують, що живуть поруч.",
+        "en": "Some participants discover they live close together."
       }
     }
   ],
@@ -544,19 +642,6 @@ VIDEO_LESSONS.push({
     },
     {
       "type": "input",
-      "prompt": "Een persoon die in jouw wijk woont, is een … .",
-      "answers": [
-        "buurtbewoner"
-      ],
-      "explanation": {
-        "nl": "iemand die in de buurt woont",
-        "ru": "житель района",
-        "uk": "мешканець району",
-        "en": "local resident"
-      }
-    },
-    {
-      "type": "input",
       "prompt": "Ze … dezelfde docent te hebben. (blijken)",
       "answers": [
         "blijken"
@@ -566,6 +651,110 @@ VIDEO_LESSONS.push({
         "ru": "как выясняется",
         "uk": "як з'ясовується",
         "en": "turn out to"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik bezoek Parijs … het eerst.",
+      "answers": [
+        "voor"
+      ],
+      "explanation": {
+        "nl": "nog nooit eerder",
+        "ru": "впервые",
+        "uk": "вперше",
+        "en": "for the first time"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Het regent niet tijdens ons feest. We hebben het weer … .",
+      "answers": [
+        "mee"
+      ],
+      "explanation": {
+        "nl": "geluk hebben met het weer",
+        "ru": "повезло с погодой",
+        "uk": "пощастило з погодою",
+        "en": "be lucky with the weather"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Alles gaat vandaag goed. Het zit … .",
+      "answers": [
+        "mee"
+      ],
+      "explanation": {
+        "nl": "het gaat beter of makkelijker dan verwacht",
+        "ru": "всё складывается удачно",
+        "uk": "усе складається вдало",
+        "en": "things are going well"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik weet het echt niet. Ik heb geen … .",
+      "answers": [
+        "idee"
+      ],
+      "explanation": {
+        "nl": "iets niet weten",
+        "ru": "не иметь понятия",
+        "uk": "не мати уявлення",
+        "en": "have no idea"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Volgens de … gaat het morgen regenen.",
+      "answers": [
+        "voorspelling"
+      ],
+      "explanation": {
+        "nl": "wat iemand verwacht dat er gaat gebeuren",
+        "ru": "прогноз",
+        "uk": "прогноз",
+        "en": "forecast; prediction"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We gaan naar buiten voor wat … lucht.",
+      "answers": [
+        "frisse"
+      ],
+      "explanation": {
+        "nl": "schone, koele buitenlucht",
+        "ru": "свежий воздух",
+        "uk": "свіже повітря",
+        "en": "fresh air"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We organiseren een bijeenkomst met als … nieuwe mensen te ontmoeten.",
+      "answers": [
+        "doel"
+      ],
+      "explanation": {
+        "nl": "om iets te bereiken",
+        "ru": "с целью",
+        "uk": "з метою",
+        "en": "with the aim of"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We gaan marshmallows boven het vuur … .",
+      "answers": [
+        "roosteren"
+      ],
+      "explanation": {
+        "nl": "eten boven hitte bruin maken",
+        "ru": "поджаривать",
+        "uk": "підсмажувати",
+        "en": "toast; roast"
       }
     }
   ],
@@ -793,5 +982,5 @@ VIDEO_LESSONS.push({
     "Vertel in vijf zinnen wat je van de reportage hebt begrepen."
   ],
   "transcriptAllowed": false,
-  "transcriptSummary": "In Amsterdam kunnen mensen uit dezelfde wijk samen kamperen. Het initiatief helpt hen nieuwe contacten te leggen. De bezoekers hebben uiteenlopende achtergronden. Sommige mensen wonen vlak bij elkaar, maar hebben nog nooit kennisgemaakt."
+  "transcriptSummary": "0:00–0:35 — Op het Marineterrein in Amsterdam is voor de tweede keer een buurtcamping georganiseerd. Er is ruimte voor 55 tenten. Bezoekers vertellen over hun eerste nacht en het buiten zijn.\n\n0:35–1:04 — De deelnemers ontbijten samen. Ondanks een ongunstige weersverwachting is het zonnig en staan er activiteiten op het programma.\n\n1:04–1:30 — Het Amsterdamse initiatief begon tien jaar eerder om mensen met verschillende achtergronden samen te brengen. Sommige bezoekers ontdekken dat ze vlak bij elkaar wonen, hoewel ze elkaar nog niet kennen. Ook romantische contacten komen voor.\n\n1:30–2:05 — Kinderen vertellen over nieuwe vriendinnen. Andere bezoekers willen buiten ontspannen en met mensen praten. Er zijn ook activiteiten rond eten, waaronder pizza en marshmallows."
 });
