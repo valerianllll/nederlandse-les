@@ -9214,3 +9214,1021 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "De presentator bespreekt de invloed van licht en duisternis op het slaapritme. Wanneer het donker wordt, krijgt de pijnappelklier via processen in de hersenen een signaal om melatonine te produceren. Volgens de uitleg gaan een stijgende melatoninespiegel, een lagere bloeddruk en een dalende lichaamstemperatuur samen met de voorbereiding van het lichaam op de slaap. Licht van een scherm kan die voorbereiding verstoren; bovendien krijgt de kijker allerlei informatie en visuele prikkels te verwerken.\n\nMensen verschillen in hun natuurlijke voorkeur voor slaap- en waaktijden. Die voorkeur heet een chronotype. Het gaat om een geleidelijke verdeling: sommige mensen zijn uitgesproken ochtendmensen, anderen uitgesproken avondmensen, en de meeste bevinden zich tussen die uitersten. De presentator bespreekt een populaire indeling van een Amerikaanse psycholoog met vier dierennamen.\n\nDe beer staat voor iemand wiens slaap ongeveer het daglicht volgt: rond zonsondergang wordt die persoon slaperig en rond zonsopkomst wordt die wakker. De leeuw verbeeldt een ochtendmens die vroeg actief is en op tijd naar bed gaat. De wolf staat juist voor een avondmens die liever laat naar bed gaat en moeite heeft met vroeg opstaan.\n\nVoor deze drie typen adviseert de presentator zo veel mogelijk rekening te houden met hun natuurlijke slaapritme. Dat is niet altijd haalbaar: een vroege wekker op werkdagen kan vooral voor avondmensen botsen met hun slaapvoorkeur. Dit verschil tussen natuurlijke timing en maatschappelijke verplichtingen wordt sociale jetlag genoemd. Ook nachtdiensten en andere omstandigheden kunnen het ritme tijdelijk verstoren.\n\nDe vierde diernaam, de dolfijn, beschrijft iemand die moeilijk inslaapt en gemakkelijk wakker wordt. De presentator maakt duidelijk dat dit strikt genomen geen chronotype is: de beschrijving gaat over de kwaliteit van de slaap en zegt op zichzelf niets over de timing van de biologische klok."
 });
+
+VIDEO_LESSONS.push({
+  "id": "solliciteren-goede-indruk",
+  "published": true,
+  "level": "B2",
+  "topic": "work",
+  "grammar": [
+    "order",
+    "past",
+    "separable",
+    "prepositions",
+    "other"
+  ],
+  "minutes": 55,
+  "start": 0,
+  "end": 275,
+  "youtube": "0Q7n5N1KmEM",
+  "title": "Solliciteren – Een goede indruk maken",
+  "description": {
+    "nl": "B2 begin · Begrijp spontane recruiterstaal en oefen een professioneel sollicitatiegesprek.",
+    "ru": "Начальный B2 · Понимайте спонтанную речь рекрутеров и тренируйте профессиональное собеседование.",
+    "uk": "Початковий B2 · Розумійте спонтанне мовлення рекрутерів і тренуйте професійну співбесіду.",
+    "en": "Early B2 · Understand spontaneous recruiter speech and practise a professional interview."
+  },
+  "publisher": "YoungCapital",
+  "sourceUrl": "https://www.youtube.com/watch?v=0Q7n5N1KmEM",
+  "background": {
+    "nl": "De sprekers delen persoonlijke voorkeuren en tips. Niet iedere werkgever beoordeelt kandidaten op dezelfde manier.",
+    "ru": "Собеседники делятся личными предпочтениями и советами. Не все работодатели оценивают кандидатов одинаково.",
+    "uk": "Співрозмовники діляться особистими вподобаннями й порадами. Не всі роботодавці оцінюють кандидатів однаково.",
+    "en": "The speakers share personal preferences and tips. Employers do not all assess candidates in the same way."
+  },
+  "warmup": [
+    "Wat maakt een eerste indruk overtuigend?",
+    "Welke vragen verwacht je bij een sollicitatiegesprek?",
+    "Hoe bereid jij je voor op een onbekende gesprekspartner?",
+    "Welke eigenschappen zijn belangrijk in jouw gewenste functie?",
+    "Wat is het verschil tussen zelfverzekerd en arrogant overkomen?"
+  ],
+  "vocabulary": [
+    {
+      "term": "zeker van je zaak zijn",
+      "meanings": {
+        "nl": "zelfverzekerd zijn",
+        "ru": "быть уверенным в себе",
+        "uk": "бути впевненим у собі",
+        "en": "be confident"
+      },
+      "example": "Tijdens het gesprek kwam zij zeker van haar zaak over."
+    },
+    {
+      "term": "een goede indruk maken",
+      "meanings": {
+        "nl": "positief overkomen",
+        "ru": "производить хорошее впечатление",
+        "uk": "справляти гарне враження",
+        "en": "make a good impression"
+      },
+      "example": "Met een duidelijk antwoord maak je een goede indruk."
+    },
+    {
+      "term": "de gezichtsuitdrukking",
+      "meanings": {
+        "nl": "wat je gezicht laat zien",
+        "ru": "выражение лица",
+        "uk": "вираз обличчя",
+        "en": "facial expression"
+      },
+      "example": "Zijn gezichtsuitdrukking was vriendelijk."
+    },
+    {
+      "term": "verzorgd eruitzien",
+      "meanings": {
+        "nl": "een nette uitstraling hebben",
+        "ru": "выглядеть опрятно",
+        "uk": "мати охайний вигляд",
+        "en": "look well-groomed"
+      },
+      "example": "Voor het gesprek wil ik er verzorgd uitzien."
+    },
+    {
+      "term": "de houding",
+      "meanings": {
+        "nl": "manier waarop je zit of je gedraagt",
+        "ru": "поза, манера поведения",
+        "uk": "поза, манера поведінки",
+        "en": "posture, attitude"
+      },
+      "example": "Een actieve houding toont betrokkenheid."
+    },
+    {
+      "term": "enthousiasme tonen",
+      "meanings": {
+        "nl": "laten merken dat je gemotiveerd bent",
+        "ru": "проявлять энтузиазм",
+        "uk": "виявляти ентузіазм",
+        "en": "show enthusiasm"
+      },
+      "example": "Zij toont enthousiasme voor de functie."
+    },
+    {
+      "term": "het minpunt",
+      "meanings": {
+        "nl": "een minder sterke eigenschap",
+        "ru": "слабая сторона, недостаток",
+        "uk": "слабка сторона, недолік",
+        "en": "weak point"
+      },
+      "example": "Iedere kandidaat heeft minpunten."
+    },
+    {
+      "term": "sociaal wenselijk",
+      "meanings": {
+        "nl": "afgestemd op wat anderen graag horen",
+        "ru": "социально одобряемый",
+        "uk": "соціально схвалюваний",
+        "en": "socially desirable"
+      },
+      "example": "Een sociaal wenselijk antwoord is niet altijd oprecht."
+    },
+    {
+      "term": "het ontwikkelpunt",
+      "meanings": {
+        "nl": "eigenschap waaraan je nog wilt werken",
+        "ru": "направление для развития",
+        "uk": "напрям розвитку",
+        "en": "area for improvement"
+      },
+      "example": "Mijn ontwikkelpunt is beter plannen."
+    },
+    {
+      "term": "meemaken",
+      "meanings": {
+        "nl": "iets ervaren",
+        "ru": "переживать, сталкиваться",
+        "uk": "переживати, стикатися",
+        "en": "experience"
+      },
+      "example": "Dat heb ik tijdens mijn stage meegemaakt."
+    },
+    {
+      "term": "beoordelen op",
+      "meanings": {
+        "nl": "evalueren aan de hand van een criterium",
+        "ru": "оценивать по",
+        "uk": "оцінювати за",
+        "en": "assess on"
+      },
+      "example": "De werkgever beoordeelt kandidaten op hun vaardigheden."
+    },
+    {
+      "term": "bespreekbaar maken",
+      "meanings": {
+        "nl": "ervoor zorgen dat iets openlijk besproken kan worden",
+        "ru": "открыто поднять вопрос",
+        "uk": "відкрито порушити питання",
+        "en": "make open to discussion"
+      },
+      "example": "Ik wil mijn onzekerheid bespreekbaar maken."
+    },
+    {
+      "term": "iemand laten uitspreken",
+      "meanings": {
+        "nl": "wachten tot iemand klaar is met praten",
+        "ru": "дать человеку договорить",
+        "uk": "дати людині договорити",
+        "en": "let someone finish speaking"
+      },
+      "example": "Laat je gesprekspartner uitspreken."
+    },
+    {
+      "term": "bij de kern blijven",
+      "meanings": {
+        "nl": "je beperken tot het belangrijkste",
+        "ru": "придерживаться сути",
+        "uk": "дотримуватися суті",
+        "en": "stick to the point"
+      },
+      "example": "Probeer bij de kern te blijven."
+    },
+    {
+      "term": "de harde eis",
+      "meanings": {
+        "nl": "voorwaarde waaraan je verplicht moet voldoen",
+        "ru": "обязательное требование",
+        "uk": "обов’язкова вимога",
+        "en": "mandatory requirement"
+      },
+      "example": "Een rijbewijs is hier een harde eis."
+    },
+    {
+      "term": "uitweiden over",
+      "meanings": {
+        "nl": "lang en uitvoerig over iets praten",
+        "ru": "подробно распространяться о",
+        "uk": "докладно розповідати про",
+        "en": "elaborate on"
+      },
+      "example": "Hij weidde te lang uit over zijn vorige baan."
+    },
+    {
+      "term": "lukraak",
+      "meanings": {
+        "nl": "zonder duidelijk plan of selectie",
+        "ru": "наугад, бессистемно",
+        "uk": "навмання, безсистемно",
+        "en": "at random"
+      },
+      "example": "Beantwoord de vragen niet lukraak."
+    },
+    {
+      "term": "aan de hand van",
+      "meanings": {
+        "nl": "met behulp van iets als voorbeeld",
+        "ru": "на основе, с помощью",
+        "uk": "на основі, за допомогою",
+        "en": "using, based on"
+      },
+      "example": "Ik licht mijn ervaring toe aan de hand van een voorbeeld."
+    },
+    {
+      "term": "de pitch",
+      "meanings": {
+        "nl": "korte overtuigende presentatie",
+        "ru": "краткая самопрезентация",
+        "uk": "коротка самопрезентація",
+        "en": "short persuasive presentation"
+      },
+      "example": "Mijn pitch duurt ongeveer een minuut."
+    },
+    {
+      "term": "ergens voor staan",
+      "meanings": {
+        "nl": "bepaalde waarden vertegenwoordigen",
+        "ru": "отстаивать определённые ценности",
+        "uk": "відстоювати певні цінності",
+        "en": "stand for something"
+      },
+      "example": "Ik sta voor betrouwbaarheid en samenwerking."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Wat valt de recruiters bij de kennismaking op?",
+      "options": [
+        "Vooral het diploma",
+        "De begroeting en de uitstraling",
+        "Het salarisvoorstel"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Ze letten op non-verbaal gedrag en begroeting.",
+        "ru": "Они обращают внимание на невербальное поведение и приветствие.",
+        "uk": "Вони звертають увагу на невербальну поведінку та привітання.",
+        "en": "They notice nonverbal behavior and greetings."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat missen recruiters soms als een kandidaat alleen zegt dat hij een intake heeft?",
+      "options": [
+        "Een duidelijke introductie met zijn naam",
+        "Een schriftelijke test",
+        "Een salarisindicatie"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ze willen weten wie de kandidaat is.",
+        "ru": "Они хотят знать, кто кандидат.",
+        "uk": "Вони хочуть знати, хто кандидат.",
+        "en": "They want to know who the candidate is."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke houding wordt tijdens het gesprek aangeraden?",
+      "options": [
+        "Achteroverleunen en wegkijken",
+        "Zo weinig mogelijk reageren",
+        "Actief zitten en aandacht tonen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De sprekers waarderen betrokkenheid.",
+        "ru": "Собеседники ценят вовлечённость.",
+        "uk": "Співрозмовники цінують залученість.",
+        "en": "The speakers value engagement."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom raden ze standaardantwoorden over zwakke punten af?",
+      "options": [
+        "Omdat zwakke punten nooit genoemd mogen worden",
+        "Omdat ze liever echte ontwikkelpunten en een verbeterplan horen",
+        "Omdat alleen positieve eigenschappen tellen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Oprechtheid en ontwikkeling zijn belangrijk in hun advies.",
+        "ru": "В их совете важны искренность и развитие.",
+        "uk": "У їхній пораді важливі щирість і розвиток.",
+        "en": "Their advice emphasizes honesty and development."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke voorbereiding ontbreekt bij een kandidaat die niets over de werkgever weet?",
+      "options": [
+        "Onderzoek naar het bedrijf",
+        "Een nieuwe outfit",
+        "Een route naar huis"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De kandidaat hoort zich in het bedrijf te verdiepen.",
+        "ru": "Кандидату стоит изучить компанию.",
+        "uk": "Кандидату варто вивчити компанію.",
+        "en": "The candidate should research the company."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoe beoordelen de sprekers zenuwachtigheid?",
+      "options": [
+        "Altijd als reden voor afwijzing",
+        "Nooit als relevant",
+        "Afhankelijk van de functie en de situatie"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Bij functies met veel nieuwe contacten kan het relevant zijn.",
+        "ru": "Для работы с множеством новых контактов это может иметь значение.",
+        "uk": "Для роботи з багатьма новими контактами це може мати значення.",
+        "en": "It can matter in roles involving many new contacts."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat adviseren ze een enthousiaste kandidaat tijdens het luisteren?",
+      "options": [
+        "De recruiter laten uitpraten",
+        "Meteen antwoorden voordat de vraag klaar is",
+        "Alle voorbereide antwoorden achter elkaar geven"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De recruiter moet zijn vraag kunnen afmaken.",
+        "ru": "Рекрутер должен иметь возможность закончить вопрос.",
+        "uk": "Рекрутер повинен мати змогу завершити запитання.",
+        "en": "The recruiter should be able to finish the question."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke indruk kan een lang, onsamenhangend antwoord wekken?",
+      "options": [
+        "Dat de kandidaat de functie al heeft",
+        "Dat de kandidaat zich mogelijk niet heeft voorbereid",
+        "Dat de kandidaat zeker geschikt is"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Uitweiden zonder focus kan onvoorbereid overkomen.",
+        "ru": "Многословный ответ без сути может создать впечатление неподготовленности.",
+        "uk": "Багатослівна відповідь без суті може створити враження непідготовленості.",
+        "en": "Unfocused elaboration can suggest poor preparation."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat is een creatieve manier om jezelf te presenteren die in de video wordt genoemd?",
+      "options": [
+        "Een lied zingen",
+        "Een contract meenemen",
+        "Een passend voorwerp meenemen en toelichten"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Een voorwerp kan als aanleiding dienen om iets over jezelf te vertellen.",
+        "ru": "Предмет может помочь рассказать о себе.",
+        "uk": "Предмет може допомогти розповісти про себе.",
+        "en": "An object can prompt a personal introduction."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat hoort volgens de sprekers in een korte pitch?",
+      "options": [
+        "Sterke kanten, waarden en wat je zoekt in een functie",
+        "Alle details van je privéleven",
+        "Alleen je naam en leeftijd"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Een pitch geeft snel inzicht in wie je bent en wat je belangrijk vindt.",
+        "ru": "Самопрезентация кратко показывает, кто вы и что для вас важно.",
+        "uk": "Самопрезентація стисло показує, хто ви й що для вас важливо.",
+        "en": "A pitch briefly conveys who you are and what matters to you."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'zeker van je zaak zijn'?",
+      "options": [
+        "zelfverzekerd zijn",
+        "afgestemd op wat anderen graag horen",
+        "je beperken tot het belangrijkste"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "zeker van je zaak zijn: zelfverzekerd zijn.",
+        "ru": "zeker van je zaak zijn — быть уверенным в себе.",
+        "uk": "zeker van je zaak zijn — бути впевненим у собі.",
+        "en": "zeker van je zaak zijn — be confident."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'een goede indruk maken'?",
+      "options": [
+        "eigenschap waaraan je nog wilt werken",
+        "voorwaarde waaraan je verplicht moet voldoen",
+        "positief overkomen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "een goede indruk maken: positief overkomen.",
+        "ru": "een goede indruk maken — производить хорошее впечатление.",
+        "uk": "een goede indruk maken — справляти гарне враження.",
+        "en": "een goede indruk maken — make a good impression."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de gezichtsuitdrukking'?",
+      "options": [
+        "lang en uitvoerig over iets praten",
+        "wat je gezicht laat zien",
+        "iets ervaren"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de gezichtsuitdrukking: wat je gezicht laat zien.",
+        "ru": "de gezichtsuitdrukking — выражение лица.",
+        "uk": "de gezichtsuitdrukking — вираз обличчя.",
+        "en": "de gezichtsuitdrukking — facial expression."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: een nette uitstraling hebben.",
+      "answers": [
+        "verzorgd eruitzien"
+      ],
+      "explanation": {
+        "nl": "verzorgd eruitzien: een nette uitstraling hebben.",
+        "ru": "verzorgd eruitzien — выглядеть опрятно.",
+        "uk": "verzorgd eruitzien — мати охайний вигляд.",
+        "en": "verzorgd eruitzien — look well-groomed."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: manier waarop je zit of je gedraagt.",
+      "answers": [
+        "de houding",
+        "houding"
+      ],
+      "explanation": {
+        "nl": "de houding: manier waarop je zit of je gedraagt.",
+        "ru": "de houding — поза, манера поведения.",
+        "uk": "de houding — поза, манера поведінки.",
+        "en": "de houding — posture, attitude."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'enthousiasme tonen'?",
+      "options": [
+        "korte overtuigende presentatie",
+        "laten merken dat je gemotiveerd bent",
+        "wachten tot iemand klaar is met praten"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "enthousiasme tonen: laten merken dat je gemotiveerd bent.",
+        "ru": "enthousiasme tonen — проявлять энтузиазм.",
+        "uk": "enthousiasme tonen — виявляти ентузіазм.",
+        "en": "enthousiasme tonen — show enthusiasm."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het minpunt'?",
+      "options": [
+        "een minder sterke eigenschap",
+        "je beperken tot het belangrijkste",
+        "bepaalde waarden vertegenwoordigen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het minpunt: een minder sterke eigenschap.",
+        "ru": "het minpunt — слабая сторона, недостаток.",
+        "uk": "het minpunt — слабка сторона, недолік.",
+        "en": "het minpunt — weak point."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'sociaal wenselijk'?",
+      "options": [
+        "voorwaarde waaraan je verplicht moet voldoen",
+        "zelfverzekerd zijn",
+        "afgestemd op wat anderen graag horen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "sociaal wenselijk: afgestemd op wat anderen graag horen.",
+        "ru": "sociaal wenselijk — социально одобряемый.",
+        "uk": "sociaal wenselijk — соціально схвалюваний.",
+        "en": "sociaal wenselijk — socially desirable."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: eigenschap waaraan je nog wilt werken.",
+      "answers": [
+        "het ontwikkelpunt",
+        "ontwikkelpunt"
+      ],
+      "explanation": {
+        "nl": "het ontwikkelpunt: eigenschap waaraan je nog wilt werken.",
+        "ru": "het ontwikkelpunt — направление для развития.",
+        "uk": "het ontwikkelpunt — напрям розвитку.",
+        "en": "het ontwikkelpunt — area for improvement."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: iets ervaren.",
+      "answers": [
+        "meemaken"
+      ],
+      "explanation": {
+        "nl": "meemaken: iets ervaren.",
+        "ru": "meemaken — переживать, сталкиваться.",
+        "uk": "meemaken — переживати, стикатися.",
+        "en": "meemaken — experience."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'beoordelen op'?",
+      "options": [
+        "met behulp van iets als voorbeeld",
+        "een nette uitstraling hebben",
+        "evalueren aan de hand van een criterium"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "beoordelen op: evalueren aan de hand van een criterium.",
+        "ru": "beoordelen op — оценивать по.",
+        "uk": "beoordelen op — оцінювати за.",
+        "en": "beoordelen op — assess on."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'bespreekbaar maken'?",
+      "options": [
+        "manier waarop je zit of je gedraagt",
+        "ervoor zorgen dat iets openlijk besproken kan worden",
+        "korte overtuigende presentatie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "bespreekbaar maken: ervoor zorgen dat iets openlijk besproken kan worden.",
+        "ru": "bespreekbaar maken — открыто поднять вопрос.",
+        "uk": "bespreekbaar maken — відкрито порушити питання.",
+        "en": "bespreekbaar maken — make open to discussion."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'iemand laten uitspreken'?",
+      "options": [
+        "wachten tot iemand klaar is met praten",
+        "bepaalde waarden vertegenwoordigen",
+        "laten merken dat je gemotiveerd bent"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "iemand laten uitspreken: wachten tot iemand klaar is met praten.",
+        "ru": "iemand laten uitspreken — дать человеку договорить.",
+        "uk": "iemand laten uitspreken — дати людині договорити.",
+        "en": "iemand laten uitspreken — let someone finish speaking."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: je beperken tot het belangrijkste.",
+      "answers": [
+        "bij de kern blijven"
+      ],
+      "explanation": {
+        "nl": "bij de kern blijven: je beperken tot het belangrijkste.",
+        "ru": "bij de kern blijven — придерживаться сути.",
+        "uk": "bij de kern blijven — дотримуватися суті.",
+        "en": "bij de kern blijven — stick to the point."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: voorwaarde waaraan je verplicht moet voldoen.",
+      "answers": [
+        "de harde eis",
+        "harde eis"
+      ],
+      "explanation": {
+        "nl": "de harde eis: voorwaarde waaraan je verplicht moet voldoen.",
+        "ru": "de harde eis — обязательное требование.",
+        "uk": "de harde eis — обов’язкова вимога.",
+        "en": "de harde eis — mandatory requirement."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'uitweiden over'?",
+      "options": [
+        "lang en uitvoerig over iets praten",
+        "wat je gezicht laat zien",
+        "eigenschap waaraan je nog wilt werken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "uitweiden over: lang en uitvoerig over iets praten.",
+        "ru": "uitweiden over — подробно распространяться о.",
+        "uk": "uitweiden over — докладно розповідати про.",
+        "en": "uitweiden over — elaborate on."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'lukraak'?",
+      "options": [
+        "een nette uitstraling hebben",
+        "iets ervaren",
+        "zonder duidelijk plan of selectie"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "lukraak: zonder duidelijk plan of selectie.",
+        "ru": "lukraak — наугад, бессистемно.",
+        "uk": "lukraak — навмання, безсистемно.",
+        "en": "lukraak — at random."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'aan de hand van'?",
+      "options": [
+        "evalueren aan de hand van een criterium",
+        "met behulp van iets als voorbeeld",
+        "manier waarop je zit of je gedraagt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "aan de hand van: met behulp van iets als voorbeeld.",
+        "ru": "aan de hand van — на основе, с помощью.",
+        "uk": "aan de hand van — на основі, за допомогою.",
+        "en": "aan de hand van — using, based on."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: korte overtuigende presentatie.",
+      "answers": [
+        "de pitch",
+        "pitch"
+      ],
+      "explanation": {
+        "nl": "de pitch: korte overtuigende presentatie.",
+        "ru": "de pitch — краткая самопрезентация.",
+        "uk": "de pitch — коротка самопрезентація.",
+        "en": "de pitch — short persuasive presentation."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: bepaalde waarden vertegenwoordigen.",
+      "answers": [
+        "ergens voor staan"
+      ],
+      "explanation": {
+        "nl": "ergens voor staan: bepaalde waarden vertegenwoordigen.",
+        "ru": "ergens voor staan — отстаивать определённые ценности.",
+        "uk": "ergens voor staan — відстоювати певні цінності.",
+        "en": "ergens voor staan — stand for something."
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Ik solliciteer ___ de functie van planner.",
+      "options": [
+        "naar",
+        "met",
+        "bij"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Solliciteren naar een functie; bij een bedrijf.",
+        "ru": "Solliciteren naar — на должность; bij — в компанию.",
+        "uk": "Solliciteren naar — на посаду; bij — у компанію.",
+        "en": "Apply for a role (naar); at a company (bij)."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik weet niet precies ___.",
+      "options": [
+        "waar staat het bedrijf voor",
+        "waar het bedrijf voor staat",
+        "waarvoor staat het bedrijf"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "In een indirecte vraag staat de persoonsvorm achteraan.",
+        "ru": "В косвенном вопросе глагол стоит в конце.",
+        "uk": "У непрямому запитанні дієслово стоїть наприкінці.",
+        "en": "In an indirect question the finite verb goes at the end."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Als ik meer ervaring had, ___ ik minder zenuwachtig zijn.",
+      "options": [
+        "ben",
+        "heb",
+        "zou"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Zou drukt een hypothetische situatie uit.",
+        "ru": "Zou выражает гипотетическую ситуацию.",
+        "uk": "Zou виражає гіпотетичну ситуацію.",
+        "en": "Zou expresses a hypothetical situation."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Kandidaten worden ___ hun ervaring beoordeeld.",
+      "options": [
+        "op",
+        "aan",
+        "naar"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De vaste combinatie is beoordelen op.",
+        "ru": "Устойчивое сочетание — beoordelen op.",
+        "uk": "Стале сполучення — beoordelen op.",
+        "en": "The fixed combination is beoordelen op."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Dit is een vaardigheid ___ ik nog wil werken.",
+      "options": [
+        "waarmee",
+        "waaraan",
+        "waarover"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Werken aan iets wordt waaraan in een betrekkelijke bijzin.",
+        "ru": "Werken aan превращается в waaraan в относительном придаточном.",
+        "uk": "Werken aan перетворюється на waaraan у відносному підрядному.",
+        "en": "Werken aan becomes waaraan in a relative clause."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke formulering past het best in een professioneel gesprek?",
+      "options": [
+        "Ik ben vet blij met die job.",
+        "Die baan lijkt me echt chill.",
+        "Ik ben erg enthousiast over deze functie."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De derde zin is professioneel en neutraal.",
+        "ru": "Третья фраза профессиональна и нейтральна.",
+        "uk": "Третя фраза професійна й нейтральна.",
+        "en": "The third sentence is professional and neutral."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Laat de recruiter zijn vraag ___ (afmaken).",
+      "answers": [
+        "afmaken"
+      ],
+      "explanation": {
+        "nl": "Na laten staat een infinitief zonder te.",
+        "ru": "После laten — инфинитив без te.",
+        "uk": "Після laten — інфінітив без te.",
+        "en": "Laten takes a bare infinitive."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Ik heb me goed ___ op het gesprek (voorbereiden).",
+      "answers": [
+        "voorbereid"
+      ],
+      "explanation": {
+        "nl": "Het voltooid deelwoord is voorbereid.",
+        "ru": "Причастие — voorbereid.",
+        "uk": "Дієприкметник — voorbereid.",
+        "en": "The past participle is voorbereid."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Zij is vorige week ___ (aannemen).",
+      "answers": [
+        "aangenomen"
+      ],
+      "explanation": {
+        "nl": "Aangenomen is het voltooid deelwoord.",
+        "ru": "Aangenomen — причастие.",
+        "uk": "Aangenomen — дієприкметник.",
+        "en": "Aangenomen is the past participle."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Ik ben sterk ___ het organiseren van activiteiten.",
+      "answers": [
+        "in"
+      ],
+      "explanation": {
+        "nl": "De combinatie is sterk in.",
+        "ru": "Сочетание — sterk in.",
+        "uk": "Сполучення — sterk in.",
+        "en": "The combination is sterk in."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "Maak een professionele variant van: Ik ben vet blij met deze kans.",
+      "answers": [
+        "Ik ben erg enthousiast over deze mogelijkheid."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Benoem een ontwikkelpunt en geef een concrete verbeteractie.",
+      "answers": [
+        "Ik vind prioriteiten stellen soms lastig. Daarom maak ik dagelijks een planning."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik aan de hand van om een vaardigheid toe te lichten.",
+      "answers": [
+        "Ik licht mijn organisatietalent graag toe aan de hand van een stagevoorbeeld."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Formuleer een beleefde vraag om verduidelijking.",
+      "answers": [
+        "Zou u kunnen toelichten wat u precies met die verantwoordelijkheid bedoelt?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik een indirecte vraag met waar ... voor.",
+      "answers": [
+        "Ik wil graag weten waar uw organisatie voor staat."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Leg uit waarom je geschikt bent met een concreet voorbeeld.",
+      "answers": [
+        "Ik kan goed samenwerken; tijdens mijn stage stemde ik dagelijks taken af met collega's."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Reageer professioneel als je zenuwachtig bent.",
+      "answers": [
+        "Ik vind dit gesprek spannend omdat de functie mij erg aanspreekt, maar ik vertel graag meer over mijn ervaring."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Vat drie adviezen samen en leg uit welk advies je het nuttigst vindt.",
+    "Speel een kennismaking tussen recruiter en kandidaat; wissel daarna van rol.",
+    "Beantwoord de vraag naar je zwakke punten met een concreet verbeterplan.",
+    "Bespreek of oogcontact altijd een betrouwbaar teken van zelfvertrouwen is.",
+    "Kies een voorwerp dat bij je past en presenteer jezelf ermee.",
+    "Bedenk drie inhoudelijke vragen die je aan een werkgever kunt stellen.",
+    "Houd een pitch van maximaal één minuut: sterke kanten, waarden en motivatie.",
+    "Schrijf 100–120 woorden als voorbereiding op een sollicitatie: motivatie, ervaring, ontwikkelpunt en vragen aan de werkgever."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–1:15 — De recruiters bespreken de eerste kennismaking. Zij letten onder meer op de manier waarop iemand binnenkomt, zich voorstelt en contact maakt. Een vriendelijke uitstraling, een duidelijke begroeting en een verzorgde presentatie worden gewaardeerd.\n\n1:16–2:39 — Tijdens het gesprek vinden de sprekers enthousiasme en een betrokken houding belangrijk. Ze geven voorbeelden van gedrag dat bij hen minder goed overkomt, zoals onvoldoende kennis van de organisatie, een telefoongesprek aannemen of te laat arriveren. Bij vragen over zwakke kanten horen zij liever een oprecht ontwikkelpunt met een plan om eraan te werken dan een ingestudeerd antwoord.\n\n2:40–3:03 — Zenuwachtigheid hoeft volgens de sprekers niet automatisch negatief te zijn. De relevantie hangt mede af van de functie. Bij werk waarbij iemand voortdurend nieuwe contacten moet leggen, kan het zinvol zijn onzekerheid te bespreken.\n\n3:04–4:20 — Een goed gesprek vraagt om evenwicht tussen luisteren en spreken. Kandidaten kunnen zich voorbereiden op verwachte vragen, helder antwoorden en om uitleg vragen wanneer iets onduidelijk is. Een passend voorwerp kan helpen om persoonlijke eigenschappen te illustreren. Ook adviseren de recruiters een korte zelfpresentatie te oefenen waarin sterke kanten, waarden en wensen voor de functie centraal staan."
+});
