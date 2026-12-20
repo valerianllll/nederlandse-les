@@ -484,43 +484,58 @@ VIDEO_LESSONS.push({
   ],
   "review": [
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Deze activiteit is … voor kinderen.",
-      "answers": [
-        "bedoeld"
-      ],
       "explanation": {
         "nl": "gemaakt of georganiseerd zijn voor",
         "ru": "предназначаться для",
         "uk": "бути призначеним для",
         "en": "be intended for"
-      }
+      },
+      "options": [
+        "gemaakt",
+        "bedoeld",
+        "gebeurd"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Ik moet nog … aan mijn nieuwe huis.",
-      "answers": [
-        "wennen"
-      ],
       "explanation": {
         "nl": "iets langzaam normaal gaan vinden",
         "ru": "привыкать к",
         "uk": "звикати до",
         "en": "get used to"
-      }
+      },
+      "options": [
+        "ontmoeten",
+        "ontstaan",
+        "wennen"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Er is … voor vier personen.",
-      "answers": [
-        "plaats"
-      ],
       "explanation": {
         "nl": "genoeg ruimte hebben voor",
         "ru": "иметься место для",
         "uk": "бути місцю для",
         "en": "have room for"
-      }
+      },
+      "options": [
+        "plaats",
+        "doel",
+        "idee"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "type": "input",
@@ -536,30 +551,40 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "We slapen vannacht in een … .",
-      "answers": [
-        "tent"
-      ],
       "explanation": {
         "nl": "een tijdelijk verblijf van doek",
         "ru": "палатка",
         "uk": "намет",
         "en": "tent"
-      }
+      },
+      "options": [
+        "voorspelling",
+        "tent",
+        "ontmoeting"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "De papieren liggen … elkaar.",
-      "answers": [
-        "door"
-      ],
       "explanation": {
         "nl": "gemengd",
         "ru": "вперемешку",
         "uk": "упереміш",
         "en": "mixed together"
-      }
+      },
+      "options": [
+        "bij",
+        "met",
+        "door"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "type": "input",
@@ -575,44 +600,58 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "De meeste bezoekers zijn ouders. Er komen … ouders.",
-      "answers": [
-        "voornamelijk",
-        "vooral"
-      ],
       "explanation": {
         "nl": "vooral",
         "ru": "преимущественно",
         "uk": "переважно",
         "en": "mainly"
-      }
+      },
+      "options": [
+        "voornamelijk",
+        "nooit",
+        "zelden"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "In de zomer gaan we op een camping … .",
-      "answers": [
-        "kamperen"
-      ],
       "explanation": {
         "nl": "op een camping verblijven",
         "ru": "отдыхать в палатке или кемпинге",
         "uk": "відпочивати в кемпінгу",
         "en": "camp"
-      }
-    },
-    {
-      "type": "input",
-      "prompt": "Onze vriendschap is op school … .",
-      "answers": [
+      },
+      "options": [
+        "roosteren",
+        "kamperen",
         "ontstaan"
       ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "type": "choice",
+      "prompt": "Onze vriendschap is op school … .",
       "explanation": {
         "nl": "beginnen te bestaan",
         "ru": "возникать",
         "uk": "виникати",
         "en": "come into being"
-      }
+      },
+      "options": [
+        "ontstaan",
+        "ontmoet",
+        "geroosterd"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "type": "input",
@@ -628,30 +667,40 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Dit is mijn … keer in Nederland.",
-      "answers": [
-        "eerste"
-      ],
       "explanation": {
         "nl": "iets nog niet eerder gedaan hebben",
         "ru": "первый раз",
         "uk": "перший раз",
         "en": "the first time"
-      }
+      },
+      "options": [
+        "laatste",
+        "tweede",
+        "eerste"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Ze … dezelfde docent te hebben. (blijken)",
-      "answers": [
-        "blijken"
-      ],
       "explanation": {
         "nl": "naar later duidelijk wordt",
         "ru": "как выясняется",
         "uk": "як з'ясовується",
         "en": "turn out to"
-      }
+      },
+      "options": [
+        "ontmoeten",
+        "blijken",
+        "roosteren"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "type": "input",
@@ -667,17 +716,22 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Het regent niet tijdens ons feest. We hebben het weer … .",
-      "answers": [
-        "mee"
-      ],
       "explanation": {
         "nl": "geluk hebben met het weer",
         "ru": "повезло с погодой",
         "uk": "пощастило з погодою",
         "en": "be lucky with the weather"
-      }
+      },
+      "options": [
+        "tegen",
+        "mee",
+        "op"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "type": "input",
@@ -693,30 +747,40 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Ik weet het echt niet. Ik heb geen … .",
-      "answers": [
-        "idee"
-      ],
       "explanation": {
         "nl": "iets niet weten",
         "ru": "не иметь понятия",
         "uk": "не мати уявлення",
         "en": "have no idea"
-      }
+      },
+      "options": [
+        "plaats",
+        "doel",
+        "idee"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Volgens de … gaat het morgen regenen.",
-      "answers": [
-        "voorspelling"
-      ],
       "explanation": {
         "nl": "wat iemand verwacht dat er gaat gebeuren",
         "ru": "прогноз",
         "uk": "прогноз",
         "en": "forecast; prediction"
-      }
+      },
+      "options": [
+        "voorspelling",
+        "ontmoeting",
+        "tent"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
       "type": "input",
@@ -732,58 +796,78 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "We organiseren een bijeenkomst met als … nieuwe mensen te ontmoeten.",
-      "answers": [
-        "doel"
-      ],
       "explanation": {
         "nl": "om iets te bereiken",
         "ru": "с целью",
         "uk": "з метою",
         "en": "with the aim of"
-      }
+      },
+      "options": [
+        "doel",
+        "weer",
+        "idee"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "We gaan marshmallows boven het vuur … .",
-      "answers": [
-        "roosteren"
-      ],
       "explanation": {
         "nl": "eten boven hitte bruin maken",
         "ru": "поджаривать",
         "uk": "підсмажувати",
         "en": "toast; roast"
-      }
+      },
+      "options": [
+        "kamperen",
+        "roosteren",
+        "ontmoeten"
+      ],
+      "correct": [
+        1
+      ]
     }
   ],
   "grammarExercises": [
     {
-      "type": "input",
-      "prompt": "Wij helpen … . (elkaar / onszelf)",
-      "answers": [
-        "elkaar"
-      ],
+      "type": "choice",
+      "prompt": "Wij helpen … .",
       "explanation": {
         "nl": "Elkaar gebruik je bij een wederzijdse handeling.",
         "ru": "Elkaar обозначает взаимное действие.",
         "uk": "Elkaar позначає взаємну дію.",
         "en": "Elkaar expresses a reciprocal action."
-      }
+      },
+      "options": [
+        "elkaar",
+        "zichzelf",
+        "onszelf"
+      ],
+      "correct": [
+        0
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Ik moet wennen … het weer.",
-      "answers": [
-        "aan"
-      ],
       "explanation": {
         "nl": "De vaste combinatie is wennen aan.",
         "ru": "Устойчивое сочетание wennen aan.",
         "uk": "Стале сполучення wennen aan.",
         "en": "The fixed combination is wennen aan."
-      }
+      },
+      "options": [
+        "voor",
+        "aan",
+        "bij"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
       "type": "input",
@@ -799,43 +883,58 @@ VIDEO_LESSONS.push({
       }
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Er is plaats … tien mensen.",
-      "answers": [
-        "voor"
-      ],
       "explanation": {
         "nl": "Plaats voor betekent ruimte voor.",
         "ru": "Plaats voor — место для.",
         "uk": "Plaats voor — місце для.",
         "en": "Plaats voor means room for."
-      }
+      },
+      "options": [
+        "met",
+        "aan",
+        "voor"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Gisteren … ik mijn nieuwe buurman ontmoet.",
-      "answers": [
-        "heb"
-      ],
       "explanation": {
         "nl": "Ontmoeten krijgt hebben in het perfectum.",
         "ru": "В перфекте ontmoeten употребляется с hebben.",
         "uk": "У перфекті ontmoeten вживається з hebben.",
         "en": "Ontmoeten takes hebben in the perfect tense."
-      }
+      },
+      "options": [
+        "ben",
+        "heb",
+        "had"
+      ],
+      "correct": [
+        1
+      ]
     },
     {
-      "type": "input",
+      "type": "choice",
       "prompt": "Onze club … vorig jaar ontstaan.",
-      "answers": [
-        "is"
-      ],
       "explanation": {
         "nl": "Ontstaan krijgt zijn in het perfectum.",
         "ru": "В перфекте ontstaan употребляется с zijn.",
         "uk": "У перфекті ontstaan вживається з zijn.",
         "en": "Ontstaan takes zijn in the perfect tense."
-      }
+      },
+      "options": [
+        "heeft",
+        "hebben",
+        "is"
+      ],
+      "correct": [
+        2
+      ]
     },
     {
       "type": "input",
