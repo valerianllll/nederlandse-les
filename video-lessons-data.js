@@ -1083,3 +1083,1012 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:35 — Op het Marineterrein in Amsterdam is voor de tweede keer een buurtcamping georganiseerd. Er is ruimte voor 55 tenten. Bezoekers vertellen over hun eerste nacht en het buiten zijn.\n\n0:35–1:04 — De deelnemers ontbijten samen. Ondanks een ongunstige weersverwachting is het zonnig en staan er activiteiten op het programma.\n\n1:04–1:30 — Het Amsterdamse initiatief begon tien jaar eerder om mensen met verschillende achtergronden samen te brengen. Sommige bezoekers ontdekken dat ze vlak bij elkaar wonen, hoewel ze elkaar nog niet kennen. Ook romantische contacten komen voor.\n\n1:30–2:05 — Kinderen vertellen over nieuwe vriendinnen. Andere bezoekers willen buiten ontspannen en met mensen praten. Er zijn ook activiteiten rond eten, waaronder pizza en marshmallows."
 });
+
+VIDEO_LESSONS.push({
+  "id": "bol-of-bbl",
+  "published": true,
+  "level": "A2",
+  "topic": "work",
+  "grammar": [
+    "present"
+  ],
+  "start": 0,
+  "end": 65,
+  "youtube": "flk5KbqhsqM",
+  "title": "BOL of BBL – Welke opleiding past bij jou?",
+  "description": {
+    "nl": "40–60 minuten oefenen · Leren en werken in het mbo.",
+    "ru": "40–60 минут практики · Учёба и работа в MBO.",
+    "uk": "40–60 хвилин практики · Навчання та робота в MBO.",
+    "en": "40–60 minutes of practice · Studying and working in MBO."
+  },
+  "publisher": "Curio",
+  "sourceUrl": "https://youtu.be/flk5KbqhsqM",
+  "background": {
+    "nl": "Bekijk de video twee keer. De genoemde uren en indeling zijn voorbeelden van Curio; controleer de voorwaarden bij je eigen opleiding.",
+    "ru": "Посмотри видео дважды. Часы и график в ролике относятся к описанию Curio; уточняй условия своей программы.",
+    "uk": "Переглянь відео двічі. Години та графік наведені Curio; уточнюй умови своєї програми.",
+    "en": "Watch twice. The hours and schedule are Curio's examples; check your own programme requirements."
+  },
+  "warmup": [
+    "Welke opleiding volg je of wil je volgen?",
+    "Leer je liever op school of op het werk?",
+    "Heb je ooit stage gelopen?",
+    "Welke beroepen vind je interessant?",
+    "Wat is voor jou belangrijk bij een opleiding?"
+  ],
+  "vocabulary": [
+    {
+      "term": "kiezen uit",
+      "meanings": {
+        "nl": "een keuze maken tussen mogelijkheden",
+        "ru": "выбирать из",
+        "uk": "вибирати з",
+        "en": "choose from"
+      },
+      "example": "Je kunt kiezen uit drie opleidingen."
+    },
+    {
+      "term": "kiezen voor",
+      "meanings": {
+        "nl": "besluiten iets te doen",
+        "ru": "выбирать в пользу",
+        "uk": "обирати",
+        "en": "opt for"
+      },
+      "example": "Ik kies voor een praktische opleiding."
+    },
+    {
+      "term": "de opleiding",
+      "meanings": {
+        "nl": "onderwijs voor een beroep of diploma",
+        "ru": "обучение, программа",
+        "uk": "навчання, програма",
+        "en": "study programme"
+      },
+      "example": "Welke opleiding volg je?"
+    },
+    {
+      "term": "vooral",
+      "meanings": {
+        "nl": "meer dan andere dingen",
+        "ru": "главным образом",
+        "uk": "переважно",
+        "en": "mainly"
+      },
+      "example": "Ik werk vooral in de ochtend."
+    },
+    {
+      "term": "aan het werk zijn",
+      "meanings": {
+        "nl": "bezig zijn met werken",
+        "ru": "быть за работой",
+        "uk": "бути на роботі",
+        "en": "be working"
+      },
+      "example": "Mijn broer is aan het werk."
+    },
+    {
+      "term": "staan voor",
+      "meanings": {
+        "nl": "de betekenis zijn van",
+        "ru": "означать",
+        "uk": "означати",
+        "en": "stand for"
+      },
+      "example": "Waar staat mbo voor?"
+    },
+    {
+      "term": "daarnaast",
+      "meanings": {
+        "nl": "ook, bovendien",
+        "ru": "кроме того",
+        "uk": "крім того",
+        "en": "in addition"
+      },
+      "example": "Ik studeer en daarnaast werk ik."
+    },
+    {
+      "term": "stage lopen",
+      "meanings": {
+        "nl": "praktijkervaring opdoen",
+        "ru": "проходить практику",
+        "uk": "проходити практику",
+        "en": "do an internship"
+      },
+      "example": "Ik loop stage in een winkel."
+    },
+    {
+      "term": "het onderdeel",
+      "meanings": {
+        "nl": "een deel van iets",
+        "ru": "составная часть",
+        "uk": "складова частина",
+        "en": "component"
+      },
+      "example": "Stage is een onderdeel van de opleiding."
+    },
+    {
+      "term": "ongeveer",
+      "meanings": {
+        "nl": "niet precies",
+        "ru": "примерно",
+        "uk": "приблизно",
+        "en": "approximately"
+      },
+      "example": "De les duurt ongeveer een uur."
+    },
+    {
+      "term": "een derde",
+      "meanings": {
+        "nl": "een van drie gelijke delen",
+        "ru": "одна треть",
+        "uk": "одна третина",
+        "en": "one third"
+      },
+      "example": "Een derde van de groep werkt."
+    },
+    {
+      "term": "bezig zijn met",
+      "meanings": {
+        "nl": "iets aan het doen zijn",
+        "ru": "заниматься чем-либо",
+        "uk": "займатися чимось",
+        "en": "be busy with"
+      },
+      "example": "Ik ben bezig met mijn huiswerk."
+    },
+    {
+      "term": "op zoek gaan naar",
+      "meanings": {
+        "nl": "beginnen te zoeken",
+        "ru": "отправляться на поиски",
+        "uk": "починати шукати",
+        "en": "look for"
+      },
+      "example": "Ik ga op zoek naar een stageplek."
+    },
+    {
+      "term": "passen bij",
+      "meanings": {
+        "nl": "geschikt zijn voor",
+        "ru": "подходить кому-либо",
+        "uk": "підходити комусь",
+        "en": "suit"
+      },
+      "example": "Deze opleiding past bij mij."
+    },
+    {
+      "term": "minimaal",
+      "meanings": {
+        "nl": "ten minste",
+        "ru": "минимум",
+        "uk": "щонайменше",
+        "en": "at least"
+      },
+      "example": "Ik werk minimaal tien uur."
+    },
+    {
+      "term": "overig",
+      "meanings": {
+        "nl": "wat er nog over is",
+        "ru": "оставшийся",
+        "uk": "решта",
+        "en": "remaining"
+      },
+      "example": "De overige tijd besteed ik aan school."
+    },
+    {
+      "term": "de theorie",
+      "meanings": {
+        "nl": "kennis die je leert",
+        "ru": "теория",
+        "uk": "теорія",
+        "en": "theory"
+      },
+      "example": "Op school leer ik de theorie."
+    },
+    {
+      "term": "de doener",
+      "meanings": {
+        "nl": "iemand die graag praktisch bezig is",
+        "ru": "человек дела, практик",
+        "uk": "людина дії, практик",
+        "en": "hands-on person"
+      },
+      "example": "Mijn zus is een echte doener."
+    },
+    {
+      "term": "aan de slag gaan",
+      "meanings": {
+        "nl": "beginnen met werken",
+        "ru": "приступать к делу",
+        "uk": "братися до роботи",
+        "en": "get started"
+      },
+      "example": "Morgen gaan we aan de slag."
+    },
+    {
+      "term": "zowel … als",
+      "meanings": {
+        "nl": "allebei",
+        "ru": "как … так и",
+        "uk": "як … так і",
+        "en": "both … and"
+      },
+      "example": "Ik vind zowel theorie als praktijk belangrijk."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "0:00–0:08 · Welke twee leerwegen noemt de spreker?",
+      "options": [
+        "HAVO en VWO",
+        "BOL en BBL",
+        "HBO en WO"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het gaat om BOL en BBL.",
+        "ru": "Речь о BOL и BBL.",
+        "uk": "Йдеться про BOL і BBL.",
+        "en": "The video discusses BOL and BBL."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:00–0:08 · Waar ben je bij BOL vooral?",
+      "options": [
+        "Op school",
+        "Op het werk",
+        "Thuis"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Bij BOL staat school centraal.",
+        "ru": "При BOL основное время занимает школа.",
+        "uk": "При BOL основний час займає школа.",
+        "en": "BOL mainly involves school."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:08–0:17 · Wat betekent BOL?",
+      "options": [
+        "Beroepsbegeleidende leerweg",
+        "Basisopleiding leren",
+        "Beroepsopleidende leerweg"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Dit is de volledige naam van BOL.",
+        "ru": "Это полное название BOL.",
+        "uk": "Це повна назва BOL.",
+        "en": "This is the full name of BOL."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:17–0:28 · Wat doe je naast school?",
+      "options": [
+        "Stage lopen",
+        "Een examen maken",
+        "Vakantie vieren"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Stage hoort bij de opleiding.",
+        "ru": "Практика является частью обучения.",
+        "uk": "Практика є частиною навчання.",
+        "en": "An internship is part of the programme."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:21–0:28 · Waar staat BPV voor?",
+      "options": [
+        "Beroepspraktijkvorming",
+        "Beroepsvoorbereiding",
+        "Basispraktijkvak"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "BPV betekent beroepspraktijkvorming.",
+        "ru": "BPV означает профессиональную практическую подготовку.",
+        "uk": "BPV означає професійну практичну підготовку.",
+        "en": "BPV means vocational practical training."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:28–0:40 · Welk deel van de tijd noemt de spreker voor stage bij BOL?",
+      "options": [
+        "De helft",
+        "Ongeveer een derde",
+        "Een kwart"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De spreker noemt ongeveer een derde.",
+        "ru": "В видео говорится примерно об одной трети.",
+        "uk": "У відео йдеться приблизно про одну третину.",
+        "en": "The speaker mentions about one third."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:28–0:40 · Wie zoekt volgens het filmpje een bedrijf bij BBL?",
+      "options": [
+        "De docent",
+        "De gemeente",
+        "De student zelf"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Je zoekt zelf een passend bedrijf.",
+        "ru": "Ты самостоятельно ищешь подходящую компанию.",
+        "uk": "Ти самостійно шукаєш відповідну компанію.",
+        "en": "You look for a suitable company yourself."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:40–0:51 · Hoeveel uur werk je volgens Curio minimaal per week bij BBL?",
+      "options": [
+        "20 uur",
+        "10 uur",
+        "40 uur"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Curio noemt minimaal twintig uur; dit is geen algemene regel voor alle opleidingen.",
+        "ru": "Curio называет минимум 20 часов; это не универсальное правило.",
+        "uk": "Curio називає мінімум 20 годин; це не універсальне правило.",
+        "en": "Curio mentions at least 20 hours; this is not a universal rule."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:40–0:51 · Waarvoor ga je bij BBL naar school?",
+      "options": [
+        "Voor sport",
+        "Voor de theorie",
+        "Voor vakantie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Op school leer je de theorie.",
+        "ru": "В школе изучают теорию.",
+        "uk": "У школі вивчають теорію.",
+        "en": "At school you learn theory."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:51–0:59 · Kun je beide leerwegen op verschillende niveaus volgen?",
+      "options": [
+        "Nee",
+        "Alleen BOL",
+        "Ja"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De spreker zegt dat beide mogelijk zijn op verschillende niveaus.",
+        "ru": "Оба пути доступны на разных уровнях.",
+        "uk": "Обидва шляхи доступні на різних рівнях.",
+        "en": "Both routes are available at different levels."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Je kunt … drie cursussen.",
+      "options": [
+        "kiezen uit",
+        "kiezen voor",
+        "passen bij"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "een keuze maken tussen mogelijkheden",
+        "ru": "выбирать из",
+        "uk": "вибирати з",
+        "en": "choose from"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik … een opleiding in de zorg.",
+      "options": [
+        "sta voor",
+        "kies voor",
+        "zoek uit"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "besluiten iets te doen",
+        "ru": "выбирать в пользу",
+        "uk": "обирати",
+        "en": "opt for"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik volg een … tot kapper.",
+      "options": [
+        "theorie",
+        "onderdeel",
+        "opleiding"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "onderwijs voor een beroep of diploma",
+        "ru": "обучение, программа",
+        "uk": "навчання, програма",
+        "en": "study programme"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik werk … in het weekend.",
+      "options": [
+        "vooral",
+        "minimaal",
+        "overig"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "meer dan andere dingen",
+        "ru": "главным образом",
+        "uk": "переважно",
+        "en": "mainly"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Mijn collega is … .",
+      "options": [
+        "aan de theorie",
+        "aan het werk",
+        "op de werk"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "bezig zijn met werken",
+        "ru": "быть за работой",
+        "uk": "бути на роботі",
+        "en": "be working"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waar … de letters BBL … ?",
+      "options": [
+        "staan / voor",
+        "passen / bij",
+        "gaan / naar"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "de betekenis zijn van",
+        "ru": "означать",
+        "uk": "означати",
+        "en": "stand for"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik ga naar school. … werk ik in een winkel.",
+      "options": [
+        "Ongeveer",
+        "Minimaal",
+        "Daarnaast"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "ook, bovendien",
+        "ru": "кроме того",
+        "uk": "крім того",
+        "en": "in addition"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik wil in een ziekenhuis … .",
+      "options": [
+        "stage lopen",
+        "theorie staan",
+        "stage gaan"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "praktijkervaring opdoen",
+        "ru": "проходить практику",
+        "uk": "проходити практику",
+        "en": "do an internship"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Een examen is een … van de opleiding.",
+      "options": [
+        "doener",
+        "onderdeel",
+        "derde"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "een deel van iets",
+        "ru": "составная часть",
+        "uk": "складова частина",
+        "en": "component"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De reis duurt … een uur.",
+      "answers": [
+        "ongeveer"
+      ],
+      "explanation": {
+        "nl": "niet precies",
+        "ru": "примерно",
+        "uk": "приблизно",
+        "en": "approximately"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Een van drie gelijke delen is … .",
+      "answers": [
+        "een derde"
+      ],
+      "explanation": {
+        "nl": "een van drie gelijke delen",
+        "ru": "одна треть",
+        "uk": "одна третина",
+        "en": "one third"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik ben bezig … mijn huiswerk.",
+      "answers": [
+        "met"
+      ],
+      "explanation": {
+        "nl": "iets aan het doen zijn",
+        "ru": "заниматься чем-либо",
+        "uk": "займатися чимось",
+        "en": "be busy with"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik ga … een nieuwe baan.",
+      "options": [
+        "aan het werk",
+        "op zoek naar",
+        "aan de slag"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "beginnen te zoeken",
+        "ru": "отправляться на поиски",
+        "uk": "починати шукати",
+        "en": "look for"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Deze baan past goed … mij.",
+      "answers": [
+        "bij"
+      ],
+      "explanation": {
+        "nl": "geschikt zijn voor",
+        "ru": "подходить кому-либо",
+        "uk": "підходити комусь",
+        "en": "suit"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Je moet ten minste tien uur werken. Dat is … tien uur.",
+      "options": [
+        "minimaal",
+        "ongeveer",
+        "vooral"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "ten minste",
+        "ru": "минимум",
+        "uk": "щонайменше",
+        "en": "at least"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De … tijd gebruik ik om te leren.",
+      "answers": [
+        "overige"
+      ],
+      "explanation": {
+        "nl": "wat er nog over is",
+        "ru": "оставшийся",
+        "uk": "решта",
+        "en": "remaining"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Op school leer ik de … .",
+      "answers": [
+        "theorie"
+      ],
+      "explanation": {
+        "nl": "kennis die je leert",
+        "ru": "теория",
+        "uk": "теорія",
+        "en": "theory"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hij werkt graag met zijn handen. Hij is een echte … .",
+      "options": [
+        "opleiding",
+        "doener",
+        "theorie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "iemand die graag praktisch bezig is",
+        "ru": "человек дела, практик",
+        "uk": "людина дії, практик",
+        "en": "hands-on person"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We beginnen nu. We gaan aan de … .",
+      "answers": [
+        "slag"
+      ],
+      "explanation": {
+        "nl": "beginnen met werken",
+        "ru": "приступать к делу",
+        "uk": "братися до роботи",
+        "en": "get started"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik spreek zowel Nederlands … Engels.",
+      "answers": [
+        "als"
+      ],
+      "explanation": {
+        "nl": "allebei",
+        "ru": "как … так и",
+        "uk": "як … так і",
+        "en": "both … and"
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Ik kies … een BBL-opleiding.",
+      "options": [
+        "uit",
+        "voor",
+        "bij"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "besluiten iets te doen",
+        "ru": "выбирать в пользу",
+        "uk": "обирати",
+        "en": "opt for"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Je kunt kiezen … vier mogelijkheden.",
+      "options": [
+        "uit",
+        "met",
+        "voor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "een keuze maken tussen mogelijkheden",
+        "ru": "выбирать из",
+        "uk": "вибирати з",
+        "en": "choose from"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Morgen ga ik … .",
+      "options": [
+        "stage gelopen",
+        "loop stage",
+        "stage lopen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "praktijkervaring opdoen",
+        "ru": "проходить практику",
+        "uk": "проходити практику",
+        "en": "do an internship"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik ben bezig … een opdracht.",
+      "options": [
+        "naar",
+        "met",
+        "voor"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "iets aan het doen zijn",
+        "ru": "заниматься чем-либо",
+        "uk": "займатися чимось",
+        "en": "be busy with"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Deze opleiding past … mij.",
+      "options": [
+        "bij",
+        "aan",
+        "op"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "geschikt zijn voor",
+        "ru": "подходить кому-либо",
+        "uk": "підходити комусь",
+        "en": "suit"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Daarnaast … ik twee dagen per week.",
+      "options": [
+        "ik werk",
+        "werken",
+        "werk"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Na daarnaast op de eerste plaats komt de persoonsvorm.",
+        "ru": "После daarnaast в начале предложения следует глагол.",
+        "uk": "Після daarnaast на початку речення йде дієслово.",
+        "en": "After daarnaast in first position, the finite verb comes next."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik wil morgen aan de slag … .",
+      "answers": [
+        "gaan"
+      ],
+      "explanation": {
+        "nl": "beginnen met werken",
+        "ru": "приступать к делу",
+        "uk": "братися до роботи",
+        "en": "get started"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik ga op zoek … een bedrijf.",
+      "answers": [
+        "naar"
+      ],
+      "explanation": {
+        "nl": "beginnen te zoeken",
+        "ru": "отправляться на поиски",
+        "uk": "починати шукати",
+        "en": "look for"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Zowel mijn broer … mijn zus studeert.",
+      "answers": [
+        "als"
+      ],
+      "explanation": {
+        "nl": "allebei",
+        "ru": "как … так и",
+        "uk": "як … так і",
+        "en": "both … and"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik kan morgen naar school … .",
+      "answers": [
+        "gaan"
+      ],
+      "explanation": {
+        "nl": "Na kunnen gebruik je een infinitief.",
+        "ru": "После kunnen используется инфинитив.",
+        "uk": "Після kunnen вживається інфінітив.",
+        "en": "Use an infinitive after kunnen."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "ik / kiezen voor / BBL",
+      "answers": [
+        "Ik kies voor BBL."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "daarnaast / ik / werken / in een winkel",
+      "answers": [
+        "Daarnaast werk ik in een winkel."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "ik / op zoek gaan / naar een stageplek",
+      "answers": [
+        "Ik ga op zoek naar een stageplek."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "deze opleiding / passen bij / mij",
+      "answers": [
+        "Deze opleiding past bij mij."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "morgen / wij / aan de slag gaan",
+      "answers": [
+        "Morgen gaan wij aan de slag."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf twee zinnen over jouw ideale opleiding.",
+      "answers": [
+        "Ik wil een opleiding in de zorg volgen. Ik wil ook stage lopen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf een kort bericht aan een bedrijf waarin je vraagt naar een stageplek.",
+      "answers": [
+        "Beste meneer/mevrouw, ik volg een mbo-opleiding. Heeft u een stageplek voor mij?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Leg in je eigen woorden het verschil tussen BOL en BBL uit.",
+    "Welke leerweg past bij jou? Waarom?",
+    "Hoe zou je een stagebedrijf zoeken?",
+    "Wat vind je moeilijk aan werken en leren tegelijk?",
+    "Speel een gesprek: jij zoekt een stageplek en je partner werkt bij een bedrijf.",
+    "Je vriend wil kapper worden. Welke vragen moet hij aan de school stellen?",
+    "Maak een weekplanning voor een student die werkt en leert.",
+    "Vertel in vijf zinnen wat je uit de video hebt geleerd."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:17 — Curio introduceert twee mbo-leerwegen. Bij BOL ligt de nadruk op onderwijs op school; bij BBL op werken.\n\n0:17–0:28 — Bij BOL is praktijkervaring een belangrijk deel van de studie. Die praktijk heet BPV.\n\n0:28–0:51 — De spreker legt uit dat een BBL-student een passend bedrijf zoekt en werk combineert met theorielessen. Curio noemt minimaal twintig werkuren per week.\n\n0:51–1:05 — Beide leerwegen zijn op verschillende mbo-niveaus mogelijk."
+});
