@@ -5139,3 +5139,1025 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:32 — In de kledingwinkel van Jenny's ouders is kleding voor mannen, vrouwen en kinderen te vinden. Jenny is twaalf jaar en helpt regelmatig mee. Ze hangt kleding weg, kijkt soms rond voor zichzelf en houdt zich vooral bezig met het schrijven en bevestigen van kaartjes. Ze vindt het werk leuk. Steeds meer klanten brengen of kopen kleding, waardoor het soms erg druk is.\n\n0:32–0:52 — Jenny's vader schat dat hij en zijn collega's op zeer drukke dagen een paar duizend kledingstukken te zien krijgen. Het gezin is blij dat het aantal tweedehandswinkels groeit. Daardoor wordt het steeds gewoner om gebruikte kleding te dragen, ook voor kinderen.\n\n0:52–1:15 — Een klant komt graag terug omdat kleding opnieuw gebruikt kan worden. Ook de prijs speelt een rol: met minder dure kleding kun je meer kopen. Naast fysieke winkels zijn websites voor tweedehandsverkoop populair. Kinderen dragen soms ook kleding die eerst van hun oudere broer of zus was.\n\n1:15–1:32 — Het Jeugdjournaal vroeg kinderen naar hun koop- en draaggewoontes. Ongeveer de helft draagt af en toe tweedehands kleding, ongeveer twintig procent doet dat heel vaak en ongeveer een derde doet het nooit. Dit zijn de afgeronde resultaten van de peiling in de reportage.\n\n1:32–1:55 — De kinderen hebben verschillende meningen. Een kind vindt gebruikte kleding een beetje vies. Een ander koopt zowel nieuwe als gebruikte kleding en begrijpt dat hergebruik beter kan zijn voor het milieu, maar vindt nieuwe kleding ook fijn. Jenny koopt zelf soms iets nieuws. Ze vindt dat iedereen zelf mag kiezen, maar vindt verspilling slecht voor de natuur. Daarom hoopt ze dat meer mensen tweedehands kiezen.\n\n1:55–2:14 — Jenny vertelt dat sommige klanten enthousiast zijn over de verschillende kledingstukken en de lage prijzen. Ze legt ook uit dat de kleding gewassen is. Tweedehands kleding hoeft dus niet vies te zijn."
 });
+
+VIDEO_LESSONS.push({
+  "id": "dag-op-het-kinderdagverblijf",
+  "published": true,
+  "level": "A2",
+  "topic": "work",
+  "grammar": [
+    "present",
+    "past",
+    "order",
+    "separable",
+    "other"
+  ],
+  "minutes": 50,
+  "start": 0,
+  "end": 130,
+  "youtube": "Tp01e9EclSM",
+  "title": "Een dag op het kinderdagverblijf",
+  "description": {
+    "nl": "Leer praten over de dagindeling, kinderopvang en contact met ouders.",
+    "ru": "Учитесь говорить о распорядке дня, детском саде и общении с родителями.",
+    "uk": "Навчіться говорити про розпорядок дня, дитячий садок і спілкування з батьками.",
+    "en": "Learn to discuss daily routines, childcare and contact with parents."
+  },
+  "publisher": "Ludens Kinderopvang",
+  "sourceUrl": "https://youtu.be/Tp01e9EclSM",
+  "background": {
+    "nl": "Roosmarijn vertelt hoe een gewone dag bij Ludens verloopt. Denk na over wat jonge kinderen overdag nodig hebben.",
+    "ru": "Розмарейн рассказывает о типичном дне в Ludens. Подумайте, что нужно маленьким детям в течение дня.",
+    "uk": "Розмарейн розповідає про типовий день у Ludens. Подумайте, що потрібно малим дітям протягом дня.",
+    "en": "Roosmarijn describes a typical day at Ludens. Think about what young children need during the day."
+  },
+  "warmup": [
+    "Ben je ooit in een kinderdagverblijf geweest?",
+    "Wat doen jonge kinderen graag?",
+    "Hoe ziet jouw ochtend eruit?",
+    "Wat vind je belangrijk bij de zorg voor kinderen?",
+    "Zou je graag met kinderen werken?"
+  ],
+  "vocabulary": [
+    {
+      "term": "het kinderdagverblijf",
+      "meanings": {
+        "nl": "opvang voor jonge kinderen",
+        "ru": "детский сад",
+        "uk": "дитячий садок",
+        "en": "daycare centre"
+      },
+      "example": "Mijn kind gaat naar het kinderdagverblijf."
+    },
+    {
+      "term": "de pedagogisch medewerker",
+      "meanings": {
+        "nl": "iemand die kinderen begeleidt",
+        "ru": "воспитатель",
+        "uk": "вихователь",
+        "en": "childcare worker"
+      },
+      "example": "De pedagogisch medewerker helpt de kinderen."
+    },
+    {
+      "term": "afscheid nemen",
+      "meanings": {
+        "nl": "dag zeggen voordat je weggaat",
+        "ru": "прощаться",
+        "uk": "прощатися",
+        "en": "say goodbye"
+      },
+      "example": "We nemen afscheid van papa."
+    },
+    {
+      "term": "zwaaien",
+      "meanings": {
+        "nl": "met je hand groeten",
+        "ru": "махать рукой",
+        "uk": "махати рукою",
+        "en": "wave"
+      },
+      "example": "Het kind zwaait naar mama."
+    },
+    {
+      "term": "de speelhoek",
+      "meanings": {
+        "nl": "plek in een kamer om te spelen",
+        "ru": "игровой уголок",
+        "uk": "ігровий куточок",
+        "en": "play corner"
+      },
+      "example": "De kinderen zitten in de speelhoek."
+    },
+    {
+      "term": "de activiteit",
+      "meanings": {
+        "nl": "iets wat je doet",
+        "ru": "занятие",
+        "uk": "заняття",
+        "en": "activity"
+      },
+      "example": "We doen samen een activiteit."
+    },
+    {
+      "term": "het materiaal",
+      "meanings": {
+        "nl": "spullen waarmee je iets kunt doen",
+        "ru": "материал",
+        "uk": "матеріал",
+        "en": "material"
+      },
+      "example": "De kinderen kiezen zelf materiaal."
+    },
+    {
+      "term": "klauteren",
+      "meanings": {
+        "nl": "met handen en voeten klimmen",
+        "ru": "карабкаться",
+        "uk": "видиратися",
+        "en": "clamber"
+      },
+      "example": "Buiten kunnen de kinderen klauteren."
+    },
+    {
+      "term": "de boterham",
+      "meanings": {
+        "nl": "een snee brood",
+        "ru": "ломтик хлеба, бутерброд",
+        "uk": "скибка хліба, бутерброд",
+        "en": "slice of bread"
+      },
+      "example": "Ik eet een boterham."
+    },
+    {
+      "term": "smeren",
+      "meanings": {
+        "nl": "iets op brood aanbrengen",
+        "ru": "намазывать",
+        "uk": "намазувати",
+        "en": "spread"
+      },
+      "example": "Zij smeert boter op haar brood."
+    },
+    {
+      "term": "biologisch",
+      "meanings": {
+        "nl": "geproduceerd volgens biologische regels",
+        "ru": "органический",
+        "uk": "органічний",
+        "en": "organic"
+      },
+      "example": "We kopen biologisch eten."
+    },
+    {
+      "term": "de knuffel",
+      "meanings": {
+        "nl": "iemand met je armen vasthouden; ook een zacht speelgoed",
+        "ru": "объятие; мягкая игрушка",
+        "uk": "обійми; м’яка іграшка",
+        "en": "hug; cuddly toy"
+      },
+      "example": "Het kind krijgt een knuffel."
+    },
+    {
+      "term": "wakker worden",
+      "meanings": {
+        "nl": "stoppen met slapen",
+        "ru": "просыпаться",
+        "uk": "прокидатися",
+        "en": "wake up"
+      },
+      "example": "Hij wordt rustig wakker."
+    },
+    {
+      "term": "aankleden",
+      "meanings": {
+        "nl": "kleren aandoen",
+        "ru": "одевать, одеваться",
+        "uk": "одягати, одягатися",
+        "en": "get dressed, dress someone"
+      },
+      "example": "Het kind kleedt zich aan."
+    },
+    {
+      "term": "de rauwkost",
+      "meanings": {
+        "nl": "groente die je niet kookt",
+        "ru": "сырые овощи",
+        "uk": "сирі овочі",
+        "en": "raw vegetables"
+      },
+      "example": "We eten rauwkost."
+    },
+    {
+      "term": "ophalen",
+      "meanings": {
+        "nl": "iemand ergens komen halen",
+        "ru": "забирать",
+        "uk": "забирати",
+        "en": "pick up"
+      },
+      "example": "Papa haalt zijn kind op."
+    },
+    {
+      "term": "ontdekken",
+      "meanings": {
+        "nl": "iets nieuws leren kennen",
+        "ru": "открывать для себя",
+        "uk": "відкривати для себе",
+        "en": "discover"
+      },
+      "example": "Het kind ontdekt iets nieuws."
+    },
+    {
+      "term": "verdrietig",
+      "meanings": {
+        "nl": "niet blij, met verdriet",
+        "ru": "грустный",
+        "uk": "сумний",
+        "en": "sad"
+      },
+      "example": "Het meisje is verdrietig."
+    },
+    {
+      "term": "aan tafel gaan",
+      "meanings": {
+        "nl": "bij de tafel gaan zitten om te eten",
+        "ru": "садиться за стол",
+        "uk": "сідати за стіл",
+        "en": "sit down at the table"
+      },
+      "example": "Om twaalf uur gaan we aan tafel."
+    },
+    {
+      "term": "de opvang",
+      "meanings": {
+        "nl": "zorg voor kinderen als ouders er niet zijn",
+        "ru": "присмотр за детьми",
+        "uk": "догляд за дітьми",
+        "en": "childcare"
+      },
+      "example": "De opvang is vandaag open."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Hoe laat gaat het kinderdagverblijf open?",
+      "options": [
+        "Om acht uur",
+        "Om half acht",
+        "Om half negen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De deur gaat om 7:30 open.",
+        "ru": "Детский сад открывается в 7:30.",
+        "uk": "Садок відкривається о 7:30.",
+        "en": "The centre opens at 7:30."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat vertellen ouders bij aankomst?",
+      "options": [
+        "Wat belangrijk is voor de medewerkers om te weten",
+        "Wat andere ouders verdienen",
+        "Welke boodschappen ze nodig hebben"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ouders delen belangrijke informatie over hun kind.",
+        "ru": "Родители сообщают важную информацию о ребёнке.",
+        "uk": "Батьки повідомляють важливу інформацію про дитину.",
+        "en": "Parents share important information about their child."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wie kiest waarmee de kinderen spelen?",
+      "options": [
+        "Alleen de ouders",
+        "De directeur",
+        "De kinderen zelf"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De kinderen mogen zelf kiezen.",
+        "ru": "Дети могут выбирать сами.",
+        "uk": "Діти можуть обирати самі.",
+        "en": "The children can choose for themselves."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat kunnen kinderen buiten doen?",
+      "options": [
+        "Rennen, fietsen en klauteren",
+        "Televisiekijken",
+        "Slapen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Buiten kunnen ze actief bewegen.",
+        "ru": "На улице они могут бегать, кататься и лазать.",
+        "uk": "Надворі вони можуть бігати, їздити й лазити.",
+        "en": "They can run, cycle and climb outside."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat mogen kinderen tijdens de lunch zelf doen als ze het al kunnen?",
+      "options": [
+        "Thee koken",
+        "Hun boterham smeren",
+        "De tafel repareren"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Ze mogen zelf hun brood klaarmaken.",
+        "ru": "Они могут сами приготовить бутерброд.",
+        "uk": "Вони можуть самі приготувати бутерброд.",
+        "en": "They may prepare their own bread."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welk eten staat er volgens Ludens op tafel?",
+      "options": [
+        "Alleen snoep",
+        "Alleen warm eten",
+        "Biologisch eten"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ludens kiest voor biologisch eten.",
+        "ru": "Ludens выбирает органические продукты.",
+        "uk": "Ludens обирає органічні продукти.",
+        "en": "Ludens chooses organic food."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waar slapen de kinderen?",
+      "options": [
+        "In hun eigen bed",
+        "Allemaal in één bed",
+        "Op een stoel"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ieder kind heeft een eigen bed.",
+        "ru": "У каждого ребёнка своя кровать.",
+        "uk": "У кожної дитини своє ліжко.",
+        "en": "Each child has their own bed."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat doen kinderen die geen middagslaapje meer nodig hebben?",
+      "options": [
+        "Ze gaan naar huis",
+        "Ze spelen samen op de groep",
+        "Ze wachten buiten"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Ze blijven op de groep spelen.",
+        "ru": "Они продолжают играть в группе.",
+        "uk": "Вони продовжують гратися в групі.",
+        "en": "They continue playing in the group."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat krijgen de kinderen later op de middag?",
+      "options": [
+        "Melk en koekjes",
+        "Soep en brood",
+        "Water of thee en rauwkost"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ze drinken water of thee en eten rauwe groenten.",
+        "ru": "Они пьют воду или чай и едят сырые овощи.",
+        "uk": "Вони п’ють воду або чай та їдять сирі овочі.",
+        "en": "They drink water or tea and eat raw vegetables."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat vertellen medewerkers als ouders hun kind ophalen?",
+      "options": [
+        "Hoe het kind heeft gespeeld en zich voelde",
+        "Alleen hoe laat de opvang sluit",
+        "Alleen wat het kind aanhad"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ze bespreken activiteiten, ontdekkingen en gevoelens.",
+        "ru": "Они рассказывают о занятиях, открытиях и эмоциях.",
+        "uk": "Вони розповідають про заняття, відкриття та почуття.",
+        "en": "They discuss activities, discoveries and feelings."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het kinderdagverblijf'?",
+      "options": [
+        "opvang voor jonge kinderen",
+        "met handen en voeten klimmen",
+        "kleren aandoen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het kinderdagverblijf: opvang voor jonge kinderen.",
+        "ru": "het kinderdagverblijf — детский сад.",
+        "uk": "het kinderdagverblijf — дитячий садок.",
+        "en": "het kinderdagverblijf — daycare centre."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de pedagogisch medewerker'?",
+      "options": [
+        "een snee brood",
+        "groente die je niet kookt",
+        "iemand die kinderen begeleidt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "de pedagogisch medewerker: iemand die kinderen begeleidt.",
+        "ru": "de pedagogisch medewerker — воспитатель.",
+        "uk": "de pedagogisch medewerker — вихователь.",
+        "en": "de pedagogisch medewerker — childcare worker."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'afscheid nemen'?",
+      "options": [
+        "iemand ergens komen halen",
+        "dag zeggen voordat je weggaat",
+        "iets op brood aanbrengen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "afscheid nemen: dag zeggen voordat je weggaat.",
+        "ru": "afscheid nemen — прощаться.",
+        "uk": "afscheid nemen — прощатися.",
+        "en": "afscheid nemen — say goodbye."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: met je hand groeten.",
+      "answers": [
+        "zwaaien",
+        "zwaaien"
+      ],
+      "explanation": {
+        "nl": "zwaaien: met je hand groeten.",
+        "ru": "zwaaien — махать рукой.",
+        "uk": "zwaaien — махати рукою.",
+        "en": "zwaaien — wave."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: plek in een kamer om te spelen.",
+      "answers": [
+        "de speelhoek",
+        "speelhoek"
+      ],
+      "explanation": {
+        "nl": "de speelhoek: plek in een kamer om te spelen.",
+        "ru": "de speelhoek — игровой уголок.",
+        "uk": "de speelhoek — ігровий куточок.",
+        "en": "de speelhoek — play corner."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de activiteit'?",
+      "options": [
+        "bij de tafel gaan zitten om te eten",
+        "iets wat je doet",
+        "stoppen met slapen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de activiteit: iets wat je doet.",
+        "ru": "de activiteit — занятие.",
+        "uk": "de activiteit — заняття.",
+        "en": "de activiteit — activity."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het materiaal'?",
+      "options": [
+        "spullen waarmee je iets kunt doen",
+        "kleren aandoen",
+        "zorg voor kinderen als ouders er niet zijn"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het materiaal: spullen waarmee je iets kunt doen.",
+        "ru": "het materiaal — материал.",
+        "uk": "het materiaal — матеріал.",
+        "en": "het materiaal — material."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'klauteren'?",
+      "options": [
+        "groente die je niet kookt",
+        "opvang voor jonge kinderen",
+        "met handen en voeten klimmen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "klauteren: met handen en voeten klimmen.",
+        "ru": "klauteren — карабкаться.",
+        "uk": "klauteren — видиратися.",
+        "en": "klauteren — clamber."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: een snee brood.",
+      "answers": [
+        "de boterham",
+        "boterham"
+      ],
+      "explanation": {
+        "nl": "de boterham: een snee brood.",
+        "ru": "de boterham — ломтик хлеба, бутерброд.",
+        "uk": "de boterham — скибка хліба, бутерброд.",
+        "en": "de boterham — slice of bread."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: iets op brood aanbrengen.",
+      "answers": [
+        "smeren",
+        "smeren"
+      ],
+      "explanation": {
+        "nl": "smeren: iets op brood aanbrengen.",
+        "ru": "smeren — намазывать.",
+        "uk": "smeren — намазувати.",
+        "en": "smeren — spread."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'biologisch'?",
+      "options": [
+        "niet blij, met verdriet",
+        "met je hand groeten",
+        "geproduceerd volgens biologische regels"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "biologisch: geproduceerd volgens biologische regels.",
+        "ru": "biologisch — органический.",
+        "uk": "biologisch — органічний.",
+        "en": "biologisch — organic."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de knuffel'?",
+      "options": [
+        "plek in een kamer om te spelen",
+        "iemand met je armen vasthouden; ook een zacht speelgoed",
+        "bij de tafel gaan zitten om te eten"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de knuffel: iemand met je armen vasthouden; ook een zacht speelgoed.",
+        "ru": "de knuffel — объятие; мягкая игрушка.",
+        "uk": "de knuffel — обійми; м’яка іграшка.",
+        "en": "de knuffel — hug; cuddly toy."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'wakker worden'?",
+      "options": [
+        "stoppen met slapen",
+        "zorg voor kinderen als ouders er niet zijn",
+        "iets wat je doet"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "wakker worden: stoppen met slapen.",
+        "ru": "wakker worden — просыпаться.",
+        "uk": "wakker worden — прокидатися.",
+        "en": "wakker worden — wake up."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: kleren aandoen.",
+      "answers": [
+        "aankleden",
+        "aankleden"
+      ],
+      "explanation": {
+        "nl": "aankleden: kleren aandoen.",
+        "ru": "aankleden — одевать, одеваться.",
+        "uk": "aankleden — одягати, одягатися.",
+        "en": "aankleden — get dressed, dress someone."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: groente die je niet kookt.",
+      "answers": [
+        "de rauwkost",
+        "rauwkost"
+      ],
+      "explanation": {
+        "nl": "de rauwkost: groente die je niet kookt.",
+        "ru": "de rauwkost — сырые овощи.",
+        "uk": "de rauwkost — сирі овочі.",
+        "en": "de rauwkost — raw vegetables."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'ophalen'?",
+      "options": [
+        "iemand ergens komen halen",
+        "dag zeggen voordat je weggaat",
+        "een snee brood"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "ophalen: iemand ergens komen halen.",
+        "ru": "ophalen — забирать.",
+        "uk": "ophalen — забирати.",
+        "en": "ophalen — pick up."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'ontdekken'?",
+      "options": [
+        "met je hand groeten",
+        "iets op brood aanbrengen",
+        "iets nieuws leren kennen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "ontdekken: iets nieuws leren kennen.",
+        "ru": "ontdekken — открывать для себя.",
+        "uk": "ontdekken — відкривати для себе.",
+        "en": "ontdekken — discover."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'verdrietig'?",
+      "options": [
+        "geproduceerd volgens biologische regels",
+        "niet blij, met verdriet",
+        "plek in een kamer om te spelen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "verdrietig: niet blij, met verdriet.",
+        "ru": "verdrietig — грустный.",
+        "uk": "verdrietig — сумний.",
+        "en": "verdrietig — sad."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: bij de tafel gaan zitten om te eten.",
+      "answers": [
+        "aan tafel gaan",
+        "aan tafel gaan"
+      ],
+      "explanation": {
+        "nl": "aan tafel gaan: bij de tafel gaan zitten om te eten.",
+        "ru": "aan tafel gaan — садиться за стол.",
+        "uk": "aan tafel gaan — сідати за стіл.",
+        "en": "aan tafel gaan — sit down at the table."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: zorg voor kinderen als ouders er niet zijn.",
+      "answers": [
+        "de opvang",
+        "opvang"
+      ],
+      "explanation": {
+        "nl": "de opvang: zorg voor kinderen als ouders er niet zijn.",
+        "ru": "de opvang — присмотр за детьми.",
+        "uk": "de opvang — догляд за дітьми.",
+        "en": "de opvang — childcare."
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "De ouders ___ hun kind om vijf uur ___.",
+      "options": [
+        "halen / op",
+        "op / halen",
+        "haalt / op"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ophalen is scheidbaar.",
+        "ru": "Ophalen — разделяемый глагол.",
+        "uk": "Ophalen — відокремлюване дієслово.",
+        "en": "Ophalen is separable."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Na het slapen ___ de kinderen zich aan.",
+      "options": [
+        "de kinderen kleden",
+        "kleden",
+        "kleedt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Na een tijdsbepaling komt de persoonsvorm.",
+        "ru": "После обстоятельства времени идёт глагол.",
+        "uk": "Після обставини часу йде дієслово.",
+        "en": "After a time phrase comes the finite verb."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Als alle kinderen binnen zijn, ___",
+      "options": [
+        "we beginnen de dag.",
+        "de dag we beginnen.",
+        "beginnen we de dag."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Na de bijzin volgt de persoonsvorm.",
+        "ru": "После придаточного предложения идёт глагол.",
+        "uk": "Після підрядного речення йде дієслово.",
+        "en": "The finite verb follows the subordinate clause."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Gisteren ___ het kind buiten gespeeld.",
+      "options": [
+        "heeft",
+        "is",
+        "hebben"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Spelen krijgt hebben in het perfectum.",
+        "ru": "Spelen образует перфект с hebben.",
+        "uk": "Spelen утворює перфект із hebben.",
+        "en": "Spelen takes hebben in the perfect tense."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Het kind was moe, ___ het had slecht geslapen.",
+      "options": [
+        "omdat",
+        "want",
+        "daarna"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Na want blijft de gewone woordvolgorde.",
+        "ru": "После want обычный порядок слов.",
+        "uk": "Після want звичайний порядок слів.",
+        "en": "After want, normal word order remains."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Het kind heeft honger. ___ gaan we aan tafel.",
+      "options": [
+        "Want",
+        "Omdat",
+        "Daarom"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Daarom geeft een gevolg aan.",
+        "ru": "Daarom указывает на следствие.",
+        "uk": "Daarom вказує на наслідок.",
+        "en": "Daarom introduces a consequence."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Papa heeft zijn kind ___ (ophalen).",
+      "answers": [
+        "opgehaald"
+      ],
+      "explanation": {
+        "nl": "Ophalen wordt opgehaald.",
+        "ru": "Причастие — opgehaald.",
+        "uk": "Дієприкметник — opgehaald.",
+        "en": "The past participle is opgehaald."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Het kind ___ gisteren verdrietig. (zijn, imperfectum)",
+      "answers": [
+        "was"
+      ],
+      "explanation": {
+        "nl": "Zijn wordt was in het enkelvoud.",
+        "ru": "Прошедшее время zijn — was.",
+        "uk": "Минулий час zijn — was.",
+        "en": "The singular past of zijn is was."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: De kinderen zijn rustig wakker ___. (worden)",
+      "answers": [
+        "geworden"
+      ],
+      "explanation": {
+        "nl": "Wakker worden krijgt zijn en geworden.",
+        "ru": "Wakker worden образует перфект с zijn и geworden.",
+        "uk": "Wakker worden утворює перфект із zijn та geworden.",
+        "en": "Wakker worden takes zijn and geworden."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Eerst eten we, daarna ___ we buiten. (spelen)",
+      "answers": [
+        "spelen"
+      ],
+      "explanation": {
+        "nl": "Na daarna komt de persoonsvorm.",
+        "ru": "После daarna идёт глагол.",
+        "uk": "Після daarna йде дієслово.",
+        "en": "After daarna comes the finite verb."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "Maak een zin met afscheid nemen.",
+      "answers": [
+        "Het kind neemt afscheid van zijn moeder."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin: ouders / hun kind / ophalen.",
+      "answers": [
+        "De ouders halen hun kind op."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Vertel in het perfectum wat een kind buiten deed.",
+      "answers": [
+        "Het kind heeft buiten gefietst."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik eerst en daarna.",
+      "answers": [
+        "Eerst eten we en daarna gaan we spelen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Leg uit waarom een kind slaapt. Gebruik want.",
+      "answers": [
+        "Het kind gaat slapen, want het is moe."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin die begint met Als het kind wakker is.",
+      "answers": [
+        "Als het kind wakker is, gaat het spelen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Vertel hoe een kind zich gisteren voelde.",
+      "answers": [
+        "Het kind was gisteren blij."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Je bent ouder. Welke informatie geef je bij het brengen van je kind?",
+    "Je werkt in de opvang. Hoe help je een kind dat verdrietig is bij het afscheid?",
+    "Welke activiteit zou jij met kinderen doen? Waarom?",
+    "Wat zou je kinderen tijdens de lunch laten eten?",
+    "Speel een gesprek tussen een ouder en een medewerker bij het ophalen.",
+    "Vertel in vijf zinnen hoe een dag in de opvang verloopt.",
+    "Welke eigenschappen zijn belangrijk voor een pedagogisch medewerker?",
+    "Schrijf een kort bericht aan een ouder over de dag van een kind. Gebruik minstens twee werkwoorden in het perfectum."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:37 — Roosmarijn werkt bij Ludens en legt uit wat kinderen gedurende de dag in de opvang doen. Het kinderdagverblijf opent om half acht (7:30). Bij het brengen geven ouders de pedagogisch medewerkers belangrijke informatie over hun kind. Kinderen kunnen meteen in een speelhoek spelen of nog even samen met hun ouder lezen of een spelletje doen. Daarna nemen ze afscheid.\n\n0:37–1:05 — Zodra iedereen er is, begint de groep gezamenlijk aan de dag. Vervolgens kiezen de kinderen zelf waarmee en waar ze willen spelen. De medewerkers volgen hun interesses of organiseren een gezamenlijke activiteit. Ze gebruiken onder andere dozen met materiaal waarmee kinderen op verschillende manieren kunnen spelen. Vaak gaat de groep daarna naar buiten om te rennen, te fietsen en te klauteren.\n\n1:05–1:15 — Aan het begin van de middag lunchen de kinderen samen. Wie al zelfstandig een boterham kan smeren, mag dat zelf doen. Bij Ludens vinden ze gezond eten belangrijk. Daarom serveren ze biologisch eten.\n\n1:15–1:36 — Na de lunch is het tijd voor een middagslaapje. Ieder kind heeft een eigen bed. Kinderen die niet meer hoeven te slapen, blijven samen op de groep spelen. Na het slapen krijgen de andere kinderen tijd om rustig wakker te worden. Ze kleden zich aan en kunnen daarna alleen of met vriendjes spelen.\n\n1:36–1:53 — Later op de middag zitten de kinderen opnieuw aan tafel. Ze krijgen water of thee en rauwkost. Tegen het einde van de middag komen de ouders hun kinderen ophalen. De medewerkers vertellen met wie en waarmee het kind heeft gespeeld en wat het heeft ontdekt. Ook bespreken ze hoe het kind zich voelde: bijvoorbeeld boos, verdrietig of blij, en wat de reden daarvoor was.\n\n1:53–2:10 — De dag eindigt met een afscheid en een knuffel. Roosmarijn verwijst geïnteresseerde ouders naar de website en andere video's van Ludens."
+});
