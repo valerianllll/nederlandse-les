@@ -44,7 +44,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    });assert.equal(bad.length,0,width+' '+phase+' has clipped content: '+JSON.stringify(bad))};
    await noOverflow('home');
    await page.locator('[data-action=videoLibrary]').click();
-   assert(await page.locator('.video-card').isVisible());
+   assert(await page.locator('.video-card').first().isVisible());
    assert.equal(await page.locator('[data-video-filter]').count(),4);
    await page.locator('[data-video-filter=level]').selectOption('A2');
    await page.locator('[data-video-filter=topic]').selectOption('education');
