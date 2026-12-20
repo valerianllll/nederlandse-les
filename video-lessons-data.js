@@ -8196,3 +8196,1021 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:33 — De animatie laat zien dat een kleine, schijnbaar onschuldige handeling ernstige gevolgen kan hebben. Op een warme zomerdag krijgen leerlingen uit groep acht een ijsje. Daisy en Koen zoeken een koele plek onder een boom. De afvalbak staat ver weg op het schoolplein en door de hitte hebben ze geen zin om erheen te lopen. Ze laten hun plastic verpakkingen daarom in het gras liggen.\n\n0:33–0:55 — Terwijl de kinderen eten, merken ze niet dat de wind hun afval naar een sloot blaast. Het plastic blijft op het water drijven. De stroming voert het via sloten en rivieren uiteindelijk naar zee. Zo kan afval dat ver van de kust wordt achtergelaten toch in de oceaan belanden.\n\n0:55–1:14 — De video legt uit dat afval van veel mensen uit verschillende delen van de wereld in zee terechtkomt. Zonlicht en golven zorgen ervoor dat plastic in steeds kleinere deeltjes uiteenvalt. In de animatie worden vijf grote zeestromen genoemd die het plastic bij elkaar brengen en vermengen. Dit verschijnsel wordt plasticsoep genoemd.\n\n1:14–1:31 — Schildpadden, zeehonden en andere dieren kunnen plastic aanzien voor voedsel. Sommige vogels geven het zelfs aan hun jongen. Omdat dieren het plastic niet kunnen verteren, kan het zich in hun maag ophopen. Daardoor kunnen ze uiteindelijk sterven.\n\n1:31–1:57 — Daisy en Koen zien in het Jeugdjournaal beelden van gestorven dieren. Ze begrijpen dat ook hun eigen weggewaaide verpakking aan het probleem kan bijdragen. Ze zijn geschrokken en willen voorkomen dat dit opnieuw gebeurt. Samen met andere kinderen willen ze actie ondernemen. De video eindigt met een vraag aan de kijkers: welke oplossingen kunnen zij bedenken?"
 });
+
+VIDEO_LESSONS.push({
+  "id": "slaap-en-biologische-klok",
+  "published": true,
+  "level": "B2",
+  "topic": "health",
+  "grammar": [
+    "order",
+    "past",
+    "separable",
+    "prepositions",
+    "other"
+  ],
+  "minutes": 50,
+  "start": 614,
+  "end": 795,
+  "youtube": "0hUI6YryA2M",
+  "title": "Slaap en biologische klok – Ochtend- en avondmensen",
+  "description": {
+    "nl": "Begrijp een wetenschappelijke uitleg over slaap en bespreek chronotypen en sociale jetlag.",
+    "ru": "Поймите научно-популярное объяснение сна и обсудите хронотипы и социальный джетлаг.",
+    "uk": "Зрозумійте науково-популярне пояснення сну й обговоріть хронотипи та соціальний джетлаг.",
+    "en": "Understand a popular-science explanation of sleep and discuss chronotypes and social jet lag."
+  },
+  "publisher": "NOS+",
+  "sourceUrl": "https://youtu.be/0hUI6YryA2M?t=614",
+  "background": {
+    "nl": "Bekijk alleen het geselecteerde fragment. De dierennamen zijn beeldspraak voor slaapvoorkeuren, geen medische diagnose.",
+    "ru": "Смотрите только выбранный отрывок. Названия животных — метафоры предпочтений сна, а не медицинский диагноз.",
+    "uk": "Дивіться лише вибраний уривок. Назви тварин — метафори уподобань сну, а не медичний діагноз.",
+    "en": "Watch only the selected excerpt. Animal labels are metaphors for sleep preferences, not medical diagnoses."
+  },
+  "warmup": [
+    "Wanneer ben jij het productiefst?",
+    "Wat versta je onder een biologische klok?",
+    "Welke invloed heeft je werk- of schoolrooster op je slaap?",
+    "Waarom kan schermgebruik voor het slapengaan lastig zijn?",
+    "Kun je slaapkwaliteit en slaapritme van elkaar onderscheiden?"
+  ],
+  "vocabulary": [
+    {
+      "term": "aanmaken",
+      "meanings": {
+        "nl": "produceren in het lichaam",
+        "ru": "вырабатывать",
+        "uk": "виробляти",
+        "en": "produce"
+      },
+      "example": "Het lichaam maakt hormonen aan."
+    },
+    {
+      "term": "de bloeddruk",
+      "meanings": {
+        "nl": "druk van het bloed in de bloedvaten",
+        "ru": "кровяное давление",
+        "uk": "кров’яний тиск",
+        "en": "blood pressure"
+      },
+      "example": "De bloeddruk kan dalen."
+    },
+    {
+      "term": "zich voorbereiden op",
+      "meanings": {
+        "nl": "zich gereedmaken voor",
+        "ru": "готовиться к",
+        "uk": "готуватися до",
+        "en": "prepare for"
+      },
+      "example": "Ik bereid me voor op de nacht."
+    },
+    {
+      "term": "de prikkel",
+      "meanings": {
+        "nl": "signaal dat een reactie oproept",
+        "ru": "раздражитель, стимул",
+        "uk": "подразник, стимул",
+        "en": "stimulus"
+      },
+      "example": "Het scherm geeft visuele prikkels."
+    },
+    {
+      "term": "het slaap-waakritme",
+      "meanings": {
+        "nl": "patroon van slapen en wakker zijn",
+        "ru": "ритм сна и бодрствования",
+        "uk": "ритм сну й неспання",
+        "en": "sleep-wake rhythm"
+      },
+      "example": "Mijn slaap-waakritme verandert."
+    },
+    {
+      "term": "het chronotype",
+      "meanings": {
+        "nl": "natuurlijke voorkeur voor vroege of late slaaptijden",
+        "ru": "хронотип",
+        "uk": "хронотип",
+        "en": "chronotype"
+      },
+      "example": "Niet iedereen heeft hetzelfde chronotype."
+    },
+    {
+      "term": "het spectrum",
+      "meanings": {
+        "nl": "reeks met verschillende gradaties",
+        "ru": "спектр",
+        "uk": "спектр",
+        "en": "spectrum"
+      },
+      "example": "De voorkeuren vormen een spectrum."
+    },
+    {
+      "term": "ergens tussenin zitten",
+      "meanings": {
+        "nl": "geen van beide uitersten zijn",
+        "ru": "быть где-то посередине",
+        "uk": "бути десь посередині",
+        "en": "fall somewhere in between"
+      },
+      "example": "Mijn voorkeur zit ergens tussenin."
+    },
+    {
+      "term": "onderverdelen in",
+      "meanings": {
+        "nl": "in groepen indelen",
+        "ru": "подразделять на",
+        "uk": "поділяти на",
+        "en": "subdivide into"
+      },
+      "example": "We verdelen de antwoorden onder in groepen."
+    },
+    {
+      "term": "indommelen",
+      "meanings": {
+        "nl": "geleidelijk in slaap vallen",
+        "ru": "задрёмывать",
+        "uk": "дрімати",
+        "en": "doze off"
+      },
+      "example": "Op de bank dommel ik in."
+    },
+    {
+      "term": "ontwaken",
+      "meanings": {
+        "nl": "wakker worden",
+        "ru": "пробуждаться",
+        "uk": "прокидатися",
+        "en": "awaken"
+      },
+      "example": "Ik ontwaak vroeg."
+    },
+    {
+      "term": "daartegenover staan",
+      "meanings": {
+        "nl": "een tegenstelling vormen",
+        "ru": "противопоставляться",
+        "uk": "протиставлятися",
+        "en": "contrast with"
+      },
+      "example": "Daartegenover staat een ander voordeel."
+    },
+    {
+      "term": "uitstellen",
+      "meanings": {
+        "nl": "naar een later moment verschuiven",
+        "ru": "откладывать",
+        "uk": "відкладати",
+        "en": "postpone"
+      },
+      "example": "Ik stel het slapengaan uit."
+    },
+    {
+      "term": "doordeweeks",
+      "meanings": {
+        "nl": "op werkdagen",
+        "ru": "по будням",
+        "uk": "у будні",
+        "en": "on weekdays"
+      },
+      "example": "Doordeweeks sta ik vroeg op."
+    },
+    {
+      "term": "de nachtrust",
+      "meanings": {
+        "nl": "rust gedurende de nacht",
+        "ru": "ночной отдых",
+        "uk": "нічний відпочинок",
+        "en": "night's rest"
+      },
+      "example": "Lawaai verstoort mijn nachtrust."
+    },
+    {
+      "term": "de sociale jetlag",
+      "meanings": {
+        "nl": "verschil tussen natuurlijke slaaptijden en sociale verplichtingen",
+        "ru": "социальный джетлаг",
+        "uk": "соціальний джетлаг",
+        "en": "social jet lag"
+      },
+      "example": "Vroege werktijden kunnen sociale jetlag veroorzaken."
+    },
+    {
+      "term": "bevorderlijk voor",
+      "meanings": {
+        "nl": "gunstig voor",
+        "ru": "благоприятный для",
+        "uk": "сприятливий для",
+        "en": "beneficial to"
+      },
+      "example": "Rust is bevorderlijk voor concentratie."
+    },
+    {
+      "term": "de omstandigheid",
+      "meanings": {
+        "nl": "situatie die invloed heeft",
+        "ru": "обстоятельство",
+        "uk": "обставина",
+        "en": "circumstance"
+      },
+      "example": "Door omstandigheden slaap ik later."
+    },
+    {
+      "term": "fatsoenlijk",
+      "meanings": {
+        "nl": "naar behoren",
+        "ru": "нормально, как следует",
+        "uk": "нормально, як слід",
+        "en": "properly"
+      },
+      "example": "Ik kan niet fatsoenlijk slapen."
+    },
+    {
+      "term": "technisch gezien",
+      "meanings": {
+        "nl": "strikt volgens de definitie",
+        "ru": "строго говоря",
+        "uk": "строго кажучи",
+        "en": "technically speaking"
+      },
+      "example": "Technisch gezien klopt die indeling niet helemaal."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Welk hormoon wordt volgens de uitleg aangemaakt wanneer het donker wordt?",
+      "options": [
+        "Adrenaline",
+        "Melatonine",
+        "Insuline"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het fragment noemt melatonine.",
+        "ru": "В отрывке назван мелатонин.",
+        "uk": "В уривку названо мелатонін.",
+        "en": "The fragment mentions melatonin."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke veranderingen noemt de presentator bij een stijgende melatoninespiegel?",
+      "options": [
+        "Hogere bloeddruk en temperatuur",
+        "Alleen meer eetlust",
+        "Lagere bloeddruk en lichaamstemperatuur"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Volgens de uitleg dalen beide waarden.",
+        "ru": "Согласно объяснению, оба показателя снижаются.",
+        "uk": "За поясненням, обидва показники знижуються.",
+        "en": "According to the explanation, both decrease."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom bespreekt de presentator schermgebruik?",
+      "options": [
+        "Licht en visuele prikkels kunnen de voorbereiding op slaap verstoren",
+        "Schermen veranderen de tijdzone",
+        "Schermen maken iedereen een ochtendmens"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Schermen geven licht en informatie.",
+        "ru": "Экраны дают свет и информацию.",
+        "uk": "Екрани дають світло та інформацію.",
+        "en": "Screens provide light and information."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat bedoelt hij met een spectrum van chronotypen?",
+      "options": [
+        "Iedereen behoort strikt tot één uiterste",
+        "De meeste mensen zitten tussen de uitersten",
+        "Iedereen heeft hetzelfde ritme"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De voorkeuren lopen geleidelijk uiteen.",
+        "ru": "Предпочтения различаются постепенно.",
+        "uk": "Уподобання різняться поступово.",
+        "en": "Preferences vary along a continuum."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke beschrijving past bij de beer?",
+      "options": [
+        "Moeilijk inslapen en snel ontwaken",
+        "Pas laat in de nacht actief worden",
+        "Slapen en ontwaken ongeveer met de zon"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De beer volgt in deze beeldspraak ongeveer het daglicht.",
+        "ru": "Медведь в этой метафоре следует световому дню.",
+        "uk": "Ведмідь у цій метафорі орієнтується на денне світло.",
+        "en": "The bear metaphor roughly follows daylight."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarin verschillen de leeuw en de wolf?",
+      "options": [
+        "De leeuw is een ochtendmens, de wolf een avondmens",
+        "De wolf staat liever vroeg op",
+        "Beide hebben dezelfde voorkeur"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De dieren staan voor tegengestelde slaapvoorkeuren.",
+        "ru": "Животные обозначают противоположные предпочтения сна.",
+        "uk": "Тварини позначають протилежні уподобання сну.",
+        "en": "The animals represent opposite sleep preferences."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welk advies geeft de presentator aan de eerste drie typen?",
+      "options": [
+        "Elke nacht later slapen",
+        "Zo veel mogelijk het natuurlijke ritme volgen",
+        "Altijd zonder wekker werken"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het advies is rekening te houden met het eigen chronotype.",
+        "ru": "Совет — учитывать собственный хронотип.",
+        "uk": "Порада — враховувати власний хронотип.",
+        "en": "The advice is to respect one's chronotype."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom is de doordeweekse wekker vooral lastig voor de wolf?",
+      "options": [
+        "De wekker maakt het donker",
+        "De wolf slaapt altijd overdag",
+        "Verplicht vroeg opstaan botst met de late slaapvoorkeur"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Sociale verplichtingen kunnen botsen met het natuurlijke ritme.",
+        "ru": "Социальные обязательства могут конфликтовать с естественным ритмом.",
+        "uk": "Соціальні обов’язки можуть суперечити природному ритму.",
+        "en": "Social obligations can conflict with natural timing."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke werkomstandigheid kan volgens het fragment het ritme verstoren?",
+      "options": [
+        "Nachtdiensten",
+        "Thuiswerken in het algemeen",
+        "Een lunchpauze"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De presentator noemt nachtdiensten.",
+        "ru": "Ведущий упоминает ночные смены.",
+        "uk": "Ведучий згадує нічні зміни.",
+        "en": "The presenter mentions night shifts."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom is de dolfijn volgens de presentator technisch gezien geen chronotype?",
+      "options": [
+        "Omdat dolfijnen geen dieren zijn",
+        "Omdat slecht slapen op zichzelf niets zegt over de timing van de biologische klok",
+        "Omdat iedereen een dolfijn is"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De beschrijving gaat over slaapkwaliteit, niet over slaapvoorkeur.",
+        "ru": "Описание касается качества сна, а не предпочтительного времени.",
+        "uk": "Опис стосується якості сну, а не бажаного часу.",
+        "en": "The description concerns sleep quality rather than timing."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'aanmaken'?",
+      "options": [
+        "produceren in het lichaam",
+        "geen van beide uitersten zijn",
+        "op werkdagen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "aanmaken: produceren in het lichaam.",
+        "ru": "aanmaken — вырабатывать.",
+        "uk": "aanmaken — виробляти.",
+        "en": "aanmaken — produce."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de bloeddruk'?",
+      "options": [
+        "in groepen indelen",
+        "rust gedurende de nacht",
+        "druk van het bloed in de bloedvaten"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "de bloeddruk: druk van het bloed in de bloedvaten.",
+        "ru": "de bloeddruk — кровяное давление.",
+        "uk": "de bloeddruk — кров’яний тиск.",
+        "en": "de bloeddruk — blood pressure."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'zich voorbereiden op'?",
+      "options": [
+        "verschil tussen natuurlijke slaaptijden en sociale verplichtingen",
+        "zich gereedmaken voor",
+        "geleidelijk in slaap vallen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "zich voorbereiden op: zich gereedmaken voor.",
+        "ru": "zich voorbereiden op — готовиться к.",
+        "uk": "zich voorbereiden op — готуватися до.",
+        "en": "zich voorbereiden op — prepare for."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: signaal dat een reactie oproept.",
+      "answers": [
+        "de prikkel",
+        "prikkel"
+      ],
+      "explanation": {
+        "nl": "de prikkel: signaal dat een reactie oproept.",
+        "ru": "de prikkel — раздражитель, стимул.",
+        "uk": "de prikkel — подразник, стимул.",
+        "en": "de prikkel — stimulus."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: patroon van slapen en wakker zijn.",
+      "answers": [
+        "het slaap-waakritme",
+        "slaap-waakritme"
+      ],
+      "explanation": {
+        "nl": "het slaap-waakritme: patroon van slapen en wakker zijn.",
+        "ru": "het slaap-waakritme — ритм сна и бодрствования.",
+        "uk": "het slaap-waakritme — ритм сну й неспання.",
+        "en": "het slaap-waakritme — sleep-wake rhythm."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het chronotype'?",
+      "options": [
+        "naar behoren",
+        "natuurlijke voorkeur voor vroege of late slaaptijden",
+        "naar een later moment verschuiven"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "het chronotype: natuurlijke voorkeur voor vroege of late slaaptijden.",
+        "ru": "het chronotype — хронотип.",
+        "uk": "het chronotype — хронотип.",
+        "en": "het chronotype — chronotype."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het spectrum'?",
+      "options": [
+        "reeks met verschillende gradaties",
+        "op werkdagen",
+        "strikt volgens de definitie"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het spectrum: reeks met verschillende gradaties.",
+        "ru": "het spectrum — спектр.",
+        "uk": "het spectrum — спектр.",
+        "en": "het spectrum — spectrum."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'ergens tussenin zitten'?",
+      "options": [
+        "rust gedurende de nacht",
+        "produceren in het lichaam",
+        "geen van beide uitersten zijn"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "ergens tussenin zitten: geen van beide uitersten zijn.",
+        "ru": "ergens tussenin zitten — быть где-то посередине.",
+        "uk": "ergens tussenin zitten — бути десь посередині.",
+        "en": "ergens tussenin zitten — fall somewhere in between."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: in groepen indelen.",
+      "answers": [
+        "onderverdelen in"
+      ],
+      "explanation": {
+        "nl": "onderverdelen in: in groepen indelen.",
+        "ru": "onderverdelen in — подразделять на.",
+        "uk": "onderverdelen in — поділяти на.",
+        "en": "onderverdelen in — subdivide into."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: geleidelijk in slaap vallen.",
+      "answers": [
+        "indommelen"
+      ],
+      "explanation": {
+        "nl": "indommelen: geleidelijk in slaap vallen.",
+        "ru": "indommelen — задрёмывать.",
+        "uk": "indommelen — дрімати.",
+        "en": "indommelen — doze off."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'ontwaken'?",
+      "options": [
+        "situatie die invloed heeft",
+        "signaal dat een reactie oproept",
+        "wakker worden"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "ontwaken: wakker worden.",
+        "ru": "ontwaken — пробуждаться.",
+        "uk": "ontwaken — прокидатися.",
+        "en": "ontwaken — awaken."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'daartegenover staan'?",
+      "options": [
+        "patroon van slapen en wakker zijn",
+        "een tegenstelling vormen",
+        "naar behoren"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "daartegenover staan: een tegenstelling vormen.",
+        "ru": "daartegenover staan — противопоставляться.",
+        "uk": "daartegenover staan — протиставлятися.",
+        "en": "daartegenover staan — contrast with."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'uitstellen'?",
+      "options": [
+        "naar een later moment verschuiven",
+        "strikt volgens de definitie",
+        "natuurlijke voorkeur voor vroege of late slaaptijden"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "uitstellen: naar een later moment verschuiven.",
+        "ru": "uitstellen — откладывать.",
+        "uk": "uitstellen — відкладати.",
+        "en": "uitstellen — postpone."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: op werkdagen.",
+      "answers": [
+        "doordeweeks"
+      ],
+      "explanation": {
+        "nl": "doordeweeks: op werkdagen.",
+        "ru": "doordeweeks — по будням.",
+        "uk": "doordeweeks — у будні.",
+        "en": "doordeweeks — on weekdays."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: rust gedurende de nacht.",
+      "answers": [
+        "de nachtrust",
+        "nachtrust"
+      ],
+      "explanation": {
+        "nl": "de nachtrust: rust gedurende de nacht.",
+        "ru": "de nachtrust — ночной отдых.",
+        "uk": "de nachtrust — нічний відпочинок.",
+        "en": "de nachtrust — night's rest."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de sociale jetlag'?",
+      "options": [
+        "verschil tussen natuurlijke slaaptijden en sociale verplichtingen",
+        "zich gereedmaken voor",
+        "in groepen indelen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "de sociale jetlag: verschil tussen natuurlijke slaaptijden en sociale verplichtingen.",
+        "ru": "de sociale jetlag — социальный джетлаг.",
+        "uk": "de sociale jetlag — соціальний джетлаг.",
+        "en": "de sociale jetlag — social jet lag."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'bevorderlijk voor'?",
+      "options": [
+        "signaal dat een reactie oproept",
+        "geleidelijk in slaap vallen",
+        "gunstig voor"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "bevorderlijk voor: gunstig voor.",
+        "ru": "bevorderlijk voor — благоприятный для.",
+        "uk": "bevorderlijk voor — сприятливий для.",
+        "en": "bevorderlijk voor — beneficial to."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de omstandigheid'?",
+      "options": [
+        "wakker worden",
+        "situatie die invloed heeft",
+        "patroon van slapen en wakker zijn"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de omstandigheid: situatie die invloed heeft.",
+        "ru": "de omstandigheid — обстоятельство.",
+        "uk": "de omstandigheid — обставина.",
+        "en": "de omstandigheid — circumstance."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: naar behoren.",
+      "answers": [
+        "fatsoenlijk"
+      ],
+      "explanation": {
+        "nl": "fatsoenlijk: naar behoren.",
+        "ru": "fatsoenlijk — нормально, как следует.",
+        "uk": "fatsoenlijk — нормально, як слід.",
+        "en": "fatsoenlijk — properly."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf de geleerde term: strikt volgens de definitie.",
+      "answers": [
+        "technisch gezien"
+      ],
+      "explanation": {
+        "nl": "technisch gezien: strikt volgens de definitie.",
+        "ru": "technisch gezien — строго говоря.",
+        "uk": "technisch gezien — строго кажучи.",
+        "en": "technisch gezien — technically speaking."
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Terwijl jij nog wakker bent, ___.",
+      "options": [
+        "bereidt je lichaam zich voor op slaap",
+        "je lichaam bereidt zich voor op slaap",
+        "je lichaam zich voorbereidt op slaap"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Na de bijzin volgt inversie.",
+        "ru": "После придаточного — инверсия.",
+        "uk": "Після підрядного — інверсія.",
+        "en": "The subordinate clause triggers inversion."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Het lichaam krijgt een signaal om melatonine ___.",
+      "options": [
+        "aanmaken",
+        "aan te maken",
+        "te aanmaken"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Te staat tussen de delen van het werkwoord.",
+        "ru": "Te стоит между частями глагола.",
+        "uk": "Te стоїть між частинами дієслова.",
+        "en": "Te separates the verb parts."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De wolf gaat laat slapen. ___ staat de leeuw, die vroeg opstaat.",
+      "options": [
+        "Daardoor",
+        "Waarmee",
+        "Daartegenover"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Daartegenover drukt contrast uit.",
+        "ru": "Daartegenover выражает противопоставление.",
+        "uk": "Daartegenover виражає протиставлення.",
+        "en": "Daartegenover expresses contrast."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Nachtdiensten zijn niet bepaald bevorderlijk ___ je ritme.",
+      "options": [
+        "voor",
+        "aan",
+        "met"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De vaste combinatie is bevorderlijk voor.",
+        "ru": "Устойчивое сочетание — bevorderlijk voor.",
+        "uk": "Стале сполучення — bevorderlijk voor.",
+        "en": "The fixed combination is bevorderlijk voor."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Je ritme kan door omstandigheden ___ verstoord.",
+      "options": [
+        "hebben",
+        "worden",
+        "doen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Worden vormt hier de lijdende vorm.",
+        "ru": "Worden образует пассив.",
+        "uk": "Worden утворює пасив.",
+        "en": "Worden forms the passive."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De meeste mensen zitten tussen de uitersten, ___ de indeling niet absoluut is.",
+      "options": [
+        "terwijl dat",
+        "daarom",
+        "waardoor"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Waardoor leidt een gevolgzin in.",
+        "ru": "Waardoor вводит следствие.",
+        "uk": "Waardoor вводить наслідок.",
+        "en": "Waardoor introduces a result clause."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Hij stelt het slapengaan zo lang mogelijk ___ (uitstellen).",
+      "answers": [
+        "uit"
+      ],
+      "explanation": {
+        "nl": "Uitstellen is scheidbaar.",
+        "ru": "Uitstellen — разделяемый глагол.",
+        "uk": "Uitstellen — відокремлюване дієслово.",
+        "en": "Uitstellen is separable."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Ik bereid ___ voor op de nacht.",
+      "answers": [
+        "me",
+        "mij"
+      ],
+      "explanation": {
+        "nl": "Zich voorbereiden is wederkerend.",
+        "ru": "Zich voorbereiden — возвратный глагол.",
+        "uk": "Zich voorbereiden — зворотне дієслово.",
+        "en": "Zich voorbereiden is reflexive."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: De psycholoog heeft de typen in groepen ___ (onderverdelen).",
+      "answers": [
+        "onderverdeeld"
+      ],
+      "explanation": {
+        "nl": "Het voltooid deelwoord is onderverdeeld.",
+        "ru": "Причастие — onderverdeeld.",
+        "uk": "Дієприкметник — onderverdeeld.",
+        "en": "The participle is onderverdeeld."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Dat geldt ___ iedereen.",
+      "answers": [
+        "voor"
+      ],
+      "explanation": {
+        "nl": "De combinatie is gelden voor.",
+        "ru": "Сочетание — gelden voor.",
+        "uk": "Сполучення — gelden voor.",
+        "en": "The combination is gelden voor."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "Leg met terwijl twee gelijktijdige processen uit.",
+      "answers": [
+        "Terwijl ik nog wakker ben, bereidt mijn lichaam zich voor op slaap."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Formuleer een tegenstelling met daartegenover.",
+      "answers": [
+        "De leeuw staat graag vroeg op; daartegenover staat de wolf, die liever laat opstaat."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik bevorderlijk voor in een genuanceerde uitspraak.",
+      "answers": [
+        "Een rustig avondritueel kan bevorderlijk zijn voor de nachtrust."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een passieve zin over verstoring van het ritme.",
+      "answers": [
+        "Het slaapritme kan door nachtdiensten worden verstoord."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik technisch gezien om een onderscheid te maken.",
+      "answers": [
+        "Technisch gezien zegt slaapkwaliteit niet hetzelfde als chronotype."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik uitstellen en een bijzin.",
+      "answers": [
+        "Ik stel het slapengaan uit omdat ik nog niet moe ben."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik waardoor om sociale jetlag uit te leggen.",
+      "answers": [
+        "Mijn werktijden botsen met mijn natuurlijke ritme, waardoor ik minder slaap krijg."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Vat de uitleg over licht en melatonine in eigen woorden samen.",
+    "Vergelijk de drie chronotypen zonder de dierennamen te gebruiken.",
+    "Waarom is de dolfijn een andere categorie?",
+    "Leg uit waarom een vroeg werkrooster niet voor iedereen even prettig is.",
+    "Bespreek de voordelen en beperkingen van het indelen van mensen in typen.",
+    "Hoe zouden werkgevers rekening kunnen houden met verschillende slaapvoorkeuren? Geef een tegenargument.",
+    "Voer een gesprek waarin je iemand uitlegt waarom slaapkwaliteit en slaaptiming verschillen.",
+    "Schrijf 100–120 woorden over de spanning tussen biologische voorkeuren en maatschappelijke verplichtingen. Gebruik minstens drie verbindingswoorden."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "De presentator bespreekt de invloed van licht en duisternis op het slaapritme. Wanneer het donker wordt, krijgt de pijnappelklier via processen in de hersenen een signaal om melatonine te produceren. Volgens de uitleg gaan een stijgende melatoninespiegel, een lagere bloeddruk en een dalende lichaamstemperatuur samen met de voorbereiding van het lichaam op de slaap. Licht van een scherm kan die voorbereiding verstoren; bovendien krijgt de kijker allerlei informatie en visuele prikkels te verwerken.\n\nMensen verschillen in hun natuurlijke voorkeur voor slaap- en waaktijden. Die voorkeur heet een chronotype. Het gaat om een geleidelijke verdeling: sommige mensen zijn uitgesproken ochtendmensen, anderen uitgesproken avondmensen, en de meeste bevinden zich tussen die uitersten. De presentator bespreekt een populaire indeling van een Amerikaanse psycholoog met vier dierennamen.\n\nDe beer staat voor iemand wiens slaap ongeveer het daglicht volgt: rond zonsondergang wordt die persoon slaperig en rond zonsopkomst wordt die wakker. De leeuw verbeeldt een ochtendmens die vroeg actief is en op tijd naar bed gaat. De wolf staat juist voor een avondmens die liever laat naar bed gaat en moeite heeft met vroeg opstaan.\n\nVoor deze drie typen adviseert de presentator zo veel mogelijk rekening te houden met hun natuurlijke slaapritme. Dat is niet altijd haalbaar: een vroege wekker op werkdagen kan vooral voor avondmensen botsen met hun slaapvoorkeur. Dit verschil tussen natuurlijke timing en maatschappelijke verplichtingen wordt sociale jetlag genoemd. Ook nachtdiensten en andere omstandigheden kunnen het ritme tijdelijk verstoren.\n\nDe vierde diernaam, de dolfijn, beschrijft iemand die moeilijk inslaapt en gemakkelijk wakker wordt. De presentator maakt duidelijk dat dit strikt genomen geen chronotype is: de beschrijving gaat over de kwaliteit van de slaap en zegt op zichzelf niets over de timing van de biologische klok."
+});
