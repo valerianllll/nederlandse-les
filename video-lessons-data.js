@@ -2092,3 +2092,1015 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:17 — Curio introduceert twee mbo-leerwegen. Bij BOL ligt de nadruk op onderwijs op school; bij BBL op werken.\n\n0:17–0:28 — Bij BOL is praktijkervaring een belangrijk deel van de studie. Die praktijk heet BPV.\n\n0:28–0:51 — De spreker legt uit dat een BBL-student een passend bedrijf zoekt en werk combineert met theorielessen. Curio noemt minimaal twintig werkuren per week.\n\n0:51–1:05 — Beide leerwegen zijn op verschillende mbo-niveaus mogelijk."
 });
+
+VIDEO_LESSONS.push({
+  "id": "drukke-werkdag-juf",
+  "published": true,
+  "level": "A2",
+  "topic": "education",
+  "grammar": [
+    "present",
+    "order",
+    "separable",
+    "other"
+  ],
+  "start": 0,
+  "end": 165,
+  "youtube": "CgcygoPdG5Q",
+  "title": "Een drukke werkdag van een juf",
+  "description": {
+    "nl": "40–60 minuten oefenen · School en dagelijkse werkzaamheden.",
+    "ru": "40–60 минут практики · Школа и рабочие обязанности.",
+    "uk": "40–60 хвилин практики · Школа та робочі обов’язки.",
+    "en": "40–60 minutes of practice · School and daily duties."
+  },
+  "publisher": "NOS Jeugdjournaal",
+  "sourceUrl": "https://youtu.be/CgcygoPdG5Q",
+  "background": {
+    "nl": "Bekijk de reportage eerst helemaal. Kijk daarna opnieuw naar de fragmenten bij de vragen. Let op het verschil tussen de videotijd en de kloktijd op school.",
+    "ru": "Сначала посмотри репортаж целиком. Затем пересмотри фрагменты к вопросам. Не путай время видео и время на школьных часах.",
+    "uk": "Спочатку переглянь репортаж повністю. Потім переглянь фрагменти до запитань. Не плутай час відео та час на шкільному годиннику.",
+    "en": "Watch the report first, then revisit the sections. Distinguish video timestamps from school clock times."
+  },
+  "warmup": [
+    "Hoe laat begint jouw werkdag?",
+    "Wat doet een leerkracht volgens jou?",
+    "Welke vakken vond je leuk op school?",
+    "Heb je genoeg tijd voor pauzes?",
+    "Zou je op een basisschool willen werken?"
+  ],
+  "vocabulary": [
+    {
+      "term": "de planning",
+      "meanings": {
+        "nl": "een overzicht van wat je gaat doen",
+        "ru": "план, расписание",
+        "uk": "план, розклад",
+        "en": "schedule"
+      },
+      "example": "Ik kijk naar mijn planning."
+    },
+    {
+      "term": "voorbereiden",
+      "meanings": {
+        "nl": "vooraf klaar maken",
+        "ru": "подготавливать",
+        "uk": "готувати",
+        "en": "prepare"
+      },
+      "example": "Ik bereid mijn lessen voor."
+    },
+    {
+      "term": "in orde maken",
+      "meanings": {
+        "nl": "alles klaarzetten",
+        "ru": "приводить в порядок",
+        "uk": "приводити до ладу",
+        "en": "get ready"
+      },
+      "example": "We maken het lokaal in orde."
+    },
+    {
+      "term": "het lesmateriaal",
+      "meanings": {
+        "nl": "materiaal voor de les",
+        "ru": "учебные материалы",
+        "uk": "навчальні матеріали",
+        "en": "teaching materials"
+      },
+      "example": "De docent kopieert het lesmateriaal."
+    },
+    {
+      "term": "overleg hebben met",
+      "meanings": {
+        "nl": "samen iets bespreken",
+        "ru": "совещаться с",
+        "uk": "радитися з",
+        "en": "consult with"
+      },
+      "example": "Ik heb overleg met mijn collega."
+    },
+    {
+      "term": "de leerkracht",
+      "meanings": {
+        "nl": "iemand die lesgeeft",
+        "ru": "учитель",
+        "uk": "учитель",
+        "en": "teacher"
+      },
+      "example": "Zij werkt als leerkracht."
+    },
+    {
+      "term": "het kringgesprek",
+      "meanings": {
+        "nl": "een gesprek in een kring",
+        "ru": "беседа в кругу",
+        "uk": "розмова в колі",
+        "en": "circle discussion"
+      },
+      "example": "De klas begint met een kringgesprek."
+    },
+    {
+      "term": "de pleinwacht",
+      "meanings": {
+        "nl": "iemand die toezicht houdt op het schoolplein",
+        "ru": "дежурный на школьном дворе",
+        "uk": "черговий на шкільному подвір’ї",
+        "en": "playground supervisor"
+      },
+      "example": "Vandaag ben ik pleinwacht."
+    },
+    {
+      "term": "rekening houden met",
+      "meanings": {
+        "nl": "iets meenemen bij een beslissing",
+        "ru": "учитывать",
+        "uk": "враховувати",
+        "en": "take into account"
+      },
+      "example": "Houd rekening met de kinderen."
+    },
+    {
+      "term": "de uitleg",
+      "meanings": {
+        "nl": "informatie die iets duidelijk maakt",
+        "ru": "объяснение",
+        "uk": "пояснення",
+        "en": "explanation"
+      },
+      "example": "Ik begrijp de uitleg."
+    },
+    {
+      "term": "nodig hebben",
+      "meanings": {
+        "nl": "iets moeten hebben",
+        "ru": "нуждаться в",
+        "uk": "потребувати",
+        "en": "need"
+      },
+      "example": "Ik heb extra tijd nodig."
+    },
+    {
+      "term": "op verschillende manieren",
+      "meanings": {
+        "nl": "niet steeds op dezelfde manier",
+        "ru": "разными способами",
+        "uk": "різними способами",
+        "en": "in different ways"
+      },
+      "example": "Je kunt dit op verschillende manieren doen."
+    },
+    {
+      "term": "bespreken",
+      "meanings": {
+        "nl": "samen over iets praten",
+        "ru": "обсуждать",
+        "uk": "обговорювати",
+        "en": "discuss"
+      },
+      "example": "We bespreken de resultaten."
+    },
+    {
+      "term": "te horen krijgen",
+      "meanings": {
+        "nl": "informatie ontvangen",
+        "ru": "узнать, услышать новость",
+        "uk": "дізнатися, почути новину",
+        "en": "be told"
+      },
+      "example": "Ik krijg morgen te horen of ik mag beginnen."
+    },
+    {
+      "term": "lesgeven",
+      "meanings": {
+        "nl": "onderwijs geven",
+        "ru": "преподавать",
+        "uk": "викладати",
+        "en": "teach"
+      },
+      "example": "Zij geeft les op een basisschool."
+    },
+    {
+      "term": "repeteren",
+      "meanings": {
+        "nl": "oefenen voor een optreden",
+        "ru": "репетировать",
+        "uk": "репетирувати",
+        "en": "rehearse"
+      },
+      "example": "De kinderen repeteren voor een musical."
+    },
+    {
+      "term": "nakijken",
+      "meanings": {
+        "nl": "controleren op fouten",
+        "ru": "проверять",
+        "uk": "перевіряти",
+        "en": "check, mark"
+      },
+      "example": "Ik kijk de toetsen na."
+    },
+    {
+      "term": "de toets",
+      "meanings": {
+        "nl": "een opdracht om kennis te meten",
+        "ru": "контрольная работа",
+        "uk": "контрольна робота",
+        "en": "test"
+      },
+      "example": "Morgen hebben we een toets."
+    },
+    {
+      "term": "bezig zijn met",
+      "meanings": {
+        "nl": "iets aan het doen zijn",
+        "ru": "заниматься чем-либо",
+        "uk": "займатися чимось",
+        "en": "be busy with"
+      },
+      "example": "Ik ben bezig met mijn werk."
+    },
+    {
+      "term": "het gevoel hebben dat",
+      "meanings": {
+        "nl": "de indruk hebben dat",
+        "ru": "иметь ощущение, что",
+        "uk": "мати відчуття, що",
+        "en": "feel that"
+      },
+      "example": "Ik heb het gevoel dat ik tijd tekortkom."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "0:00–0:14 · Hoe laat is de juf al op school?",
+      "options": [
+        "8:30",
+        "7:45",
+        "10:15"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Ze is er om kwart voor acht.",
+        "ru": "Она приходит в 7:45.",
+        "uk": "Вона приходить о 7:45.",
+        "en": "She is there at 7:45."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:07–0:24 · Wat doet ze vóór de lessen?",
+      "options": [
+        "Ze gaat sporten",
+        "Ze gaat naar huis",
+        "Ze bereidt de klas voor en overlegt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ze maakt alles klaar en praat met collega's.",
+        "ru": "Она готовит класс и совещается с коллегами.",
+        "uk": "Вона готує клас і радиться з колегами.",
+        "en": "She prepares the classroom and consults colleagues."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:31–0:39 · Waarmee begint de klas?",
+      "options": [
+        "Een kringgesprek",
+        "Een toets",
+        "Gym"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De dag begint met een gesprek in de kring.",
+        "ru": "День начинается с беседы в кругу.",
+        "uk": "День починається з розмови в колі.",
+        "en": "The day begins with a circle discussion."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:39–0:54 · Waarom heeft de juf geen echte ochtendpauze?",
+      "options": [
+        "Ze moet boodschappen doen",
+        "Ze houdt toezicht op het plein",
+        "Ze gaat naar een andere school"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Ze werkt als pleinwacht.",
+        "ru": "Она дежурит на школьном дворе.",
+        "uk": "Вона чергує на шкільному подвір'ї.",
+        "en": "She supervises the playground."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:03–1:18 · Waarom bereidt ze rekenen op drie manieren voor?",
+      "options": [
+        "De leerlingen hebben verschillende uitleg nodig",
+        "Ze heeft drie lokalen",
+        "Ze gebruikt drie boeken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Niet alle leerlingen hebben dezelfde hulp nodig.",
+        "ru": "Ученикам нужна разная помощь.",
+        "uk": "Учням потрібна різна допомога.",
+        "en": "Pupils need different kinds of support."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:26–1:42 · Wat bespreken de juffen tijdens de lunch?",
+      "options": [
+        "Hun vakantie",
+        "Het weer",
+        "Hoe de lessen gingen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ze praten over hun lessen.",
+        "ru": "Они обсуждают прошедшие уроки.",
+        "uk": "Вони обговорюють проведені уроки.",
+        "en": "They discuss how lessons went."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:42–1:57 · Wat verandert er bij gym?",
+      "options": [
+        "De les gaat niet door",
+        "Ze krijgt een extra grote groep",
+        "De kinderen gaan naar huis"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Ze moet ook andere leerlingen lesgeven.",
+        "ru": "Ей нужно провести урок и для других учеников.",
+        "uk": "Їй потрібно провести урок і для інших учнів.",
+        "en": "She also has to teach other pupils."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:57–2:05 · Waarvoor oefenen de kinderen?",
+      "options": [
+        "Een eindmusical",
+        "Een voetbalwedstrijd",
+        "Een dictee"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ze oefenen voor een optreden.",
+        "ru": "Они репетируют выступление.",
+        "uk": "Вони репетирують виступ.",
+        "en": "They rehearse for a performance."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "2:05–2:20 · Wat doet de juf na schooltijd?",
+      "options": [
+        "Ze gaat meteen naar huis",
+        "Ze begint met gym",
+        "Ze kijkt werk na en belt een ouder"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Haar werk gaat na de lessen verder.",
+        "ru": "Её работа продолжается после уроков.",
+        "uk": "Її робота триває після уроків.",
+        "en": "Her work continues after classes."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "2:20–2:45 · Hoe lang was ze die dag op school?",
+      "options": [
+        "Minder dan zes uur",
+        "Meer dan tien uur",
+        "Precies acht uur"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De reportage noemt meer dan tien uur.",
+        "ru": "В репортаже говорится о более чем десяти часах.",
+        "uk": "У репортажі йдеться про понад десять годин.",
+        "en": "The report mentions more than ten hours."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Ik kijk naar mijn … voor morgen.",
+      "options": [
+        "uitleg",
+        "planning",
+        "toets"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "een overzicht van wat je gaat doen",
+        "ru": "план, расписание",
+        "uk": "план, розклад",
+        "en": "schedule"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik moet de les … .",
+      "options": [
+        "voorbereiden",
+        "repeteren",
+        "bespreken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "vooraf klaar maken",
+        "ru": "подготавливать",
+        "uk": "готувати",
+        "en": "prepare"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "We maken het lokaal in … .",
+      "answers": [
+        "orde"
+      ],
+      "explanation": {
+        "nl": "alles klaarzetten",
+        "ru": "приводить в порядок",
+        "uk": "приводити до ладу",
+        "en": "get ready"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De docent kopieert het … .",
+      "options": [
+        "kringgesprek",
+        "schoolplein",
+        "lesmateriaal"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "materiaal voor de les",
+        "ru": "учебные материалы",
+        "uk": "навчальні матеріали",
+        "en": "teaching materials"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik heb … met mijn collega.",
+      "options": [
+        "overleg",
+        "uitleg",
+        "toets"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "samen iets bespreken",
+        "ru": "совещаться с",
+        "uk": "радитися з",
+        "en": "consult with"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Een juf is een … .",
+      "options": [
+        "leerling",
+        "leerkracht",
+        "ouder"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "iemand die lesgeeft",
+        "ru": "учитель",
+        "uk": "учитель",
+        "en": "teacher"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De kinderen zitten in een kring voor een … .",
+      "options": [
+        "toets",
+        "planning",
+        "kringgesprek"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "een gesprek in een kring",
+        "ru": "беседа в кругу",
+        "uk": "розмова в колі",
+        "en": "circle discussion"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wie houdt toezicht op het schoolplein?",
+      "options": [
+        "De pleinwacht",
+        "De leerling",
+        "De ouder"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "iemand die toezicht houdt op het schoolplein",
+        "ru": "дежурный на школьном дворе",
+        "uk": "черговий на шкільному подвір’ї",
+        "en": "playground supervisor"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Je moet rekening houden … de kinderen.",
+      "answers": [
+        "met"
+      ],
+      "explanation": {
+        "nl": "iets meenemen bij een beslissing",
+        "ru": "учитывать",
+        "uk": "враховувати",
+        "en": "take into account"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Kun je mij meer … geven? Ik begrijp het niet.",
+      "options": [
+        "planning",
+        "uitleg",
+        "overleg"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "informatie die iets duidelijk maakt",
+        "ru": "объяснение",
+        "uk": "пояснення",
+        "en": "explanation"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik heb hulp … .",
+      "answers": [
+        "nodig"
+      ],
+      "explanation": {
+        "nl": "iets moeten hebben",
+        "ru": "нуждаться в",
+        "uk": "потребувати",
+        "en": "need"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Je kunt dit op verschillende … doen.",
+      "answers": [
+        "manieren"
+      ],
+      "explanation": {
+        "nl": "niet steeds op dezelfde manier",
+        "ru": "разными способами",
+        "uk": "різними способами",
+        "en": "in different ways"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "We gaan de resultaten samen … .",
+      "options": [
+        "nakijken",
+        "bespreken",
+        "lesgeven"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "samen over iets praten",
+        "ru": "обсуждать",
+        "uk": "обговорювати",
+        "en": "discuss"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Morgen krijg ik te … of ik geslaagd ben.",
+      "answers": [
+        "horen"
+      ],
+      "explanation": {
+        "nl": "informatie ontvangen",
+        "ru": "узнать, услышать новость",
+        "uk": "дізнатися, почути новину",
+        "en": "be told"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Zij geeft … op een basisschool.",
+      "answers": [
+        "les"
+      ],
+      "explanation": {
+        "nl": "onderwijs geven",
+        "ru": "преподавать",
+        "uk": "викладати",
+        "en": "teach"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De klas gaat voor de musical … .",
+      "options": [
+        "lesgeven",
+        "voorbereiden",
+        "repeteren"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "oefenen voor een optreden",
+        "ru": "репетировать",
+        "uk": "репетирувати",
+        "en": "rehearse"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De docent moet de toetsen … .",
+      "options": [
+        "nakijken",
+        "lesgeven",
+        "nodig hebben"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "controleren op fouten",
+        "ru": "проверять",
+        "uk": "перевіряти",
+        "en": "check, mark"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Morgen maken we een … om onze kennis te testen.",
+      "options": [
+        "planning",
+        "toets",
+        "uitleg"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "een opdracht om kennis te meten",
+        "ru": "контрольная работа",
+        "uk": "контрольна робота",
+        "en": "test"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik ben bezig … mijn huiswerk.",
+      "answers": [
+        "met"
+      ],
+      "explanation": {
+        "nl": "iets aan het doen zijn",
+        "ru": "заниматься чем-либо",
+        "uk": "займатися чимось",
+        "en": "be busy with"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik heb het … dat ik iets vergeten ben.",
+      "answers": [
+        "gevoel"
+      ],
+      "explanation": {
+        "nl": "de indruk hebben dat",
+        "ru": "иметь ощущение, что",
+        "uk": "мати відчуття, що",
+        "en": "feel that"
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "De school begint om 8:30. Om 7:45 is de juf er … .",
+      "options": [
+        "pas",
+        "al",
+        "net"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Al betekent eerder dan verwacht.",
+        "ru": "Al — уже.",
+        "uk": "Al — вже.",
+        "en": "Al means already."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Het is 7:45. De school begint … om 8:30.",
+      "options": [
+        "al",
+        "nog",
+        "pas"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Pas benadrukt dat iets later gebeurt.",
+        "ru": "Pas — только, не раньше.",
+        "uk": "Pas — лише, не раніше.",
+        "en": "Pas means not until."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De kinderen zijn weg, maar de juf werkt … .",
+      "options": [
+        "nog",
+        "pas",
+        "alweer"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Nog geeft aan dat iets doorgaat.",
+        "ru": "Nog — всё ещё.",
+        "uk": "Nog — все ще.",
+        "en": "Nog means still."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ze heeft het zojuist gehoord. Ze heeft het … gehoord.",
+      "options": [
+        "pas",
+        "net",
+        "nog"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Net betekent zojuist.",
+        "ru": "Net — только что.",
+        "uk": "Net — щойно.",
+        "en": "Net means just now."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik … mijn lessen voor.",
+      "options": [
+        "bereid",
+        "voorbereid",
+        "bereiden"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Voorbereiden is scheidbaar.",
+        "ru": "Voorbereiden — разделяемый глагол.",
+        "uk": "Voorbereiden — відокремлюване дієслово.",
+        "en": "Voorbereiden is separable."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De juf kijkt de toetsen … .",
+      "options": [
+        "voor",
+        "op",
+        "na"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Nakijken wordt kijkt ... na.",
+        "ru": "Nakijken разделяется.",
+        "uk": "Nakijken відокремлюється.",
+        "en": "Nakijken splits into kijkt ... na."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik moet de toetsen … .",
+      "answers": [
+        "nakijken"
+      ],
+      "explanation": {
+        "nl": "Na moeten staat de infinitief.",
+        "ru": "После moeten — инфинитив.",
+        "uk": "Після moeten — інфінітив.",
+        "en": "Use the infinitive after moeten."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Morgen … ik les. (geven)",
+      "answers": [
+        "geef"
+      ],
+      "explanation": {
+        "nl": "Na morgen komt de persoonsvorm.",
+        "ru": "После morgen стоит спрягаемый глагол.",
+        "uk": "Після morgen стоїть дієслово.",
+        "en": "The finite verb follows morgen."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik bereid mijn les … .",
+      "answers": [
+        "voor"
+      ],
+      "explanation": {
+        "nl": "Voorbereiden is scheidbaar.",
+        "ru": "Voorbereiden разделяется.",
+        "uk": "Voorbereiden відокремлюється.",
+        "en": "Voorbereiden is separable."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik moet rekening houden … mijn leerlingen.",
+      "answers": [
+        "met"
+      ],
+      "explanation": {
+        "nl": "De vaste combinatie is rekening houden met.",
+        "ru": "Устойчивое сочетание с met.",
+        "uk": "Стале сполучення з met.",
+        "en": "The fixed expression uses met."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "ik / mijn les / voorbereiden",
+      "answers": [
+        "Ik bereid mijn les voor."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "om acht uur / ik / al / op school / zijn",
+      "answers": [
+        "Om acht uur ben ik al op school."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "de juf / de toetsen / moeten / nakijken",
+      "answers": [
+        "De juf moet de toetsen nakijken."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "na de lunch / wij / de planning / bespreken",
+      "answers": [
+        "Na de lunch bespreken wij de planning."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "ik / rekening houden met / de kinderen",
+      "answers": [
+        "Ik houd rekening met de kinderen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf twee zinnen met al en pas over je ochtend.",
+      "answers": [
+        "Ik ben om zeven uur al wakker. Mijn werk begint pas om negen uur."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf een kort bericht aan een collega over een drukke werkdag.",
+      "answers": [
+        "Hoi, ik heb vandaag veel werk. Kunnen we morgen overleggen?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравни с примером.",
+        "uk": "Порівняй із прикладом.",
+        "en": "Compare with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Vertel hoe de dag van de juf begint.",
+    "Wat doet de juf tijdens de pauzes?",
+    "Waarom hebben kinderen soms verschillende uitleg nodig?",
+    "Wat moet jij na je werk of school nog doen?",
+    "Maak een planning voor een ideale werkdag.",
+    "Speel een gesprek tussen een ouder en een leerkracht over een toets.",
+    "Je collega heeft te veel werk. Bedenk drie manieren om te helpen.",
+    "Vergelijk jouw dag met die van de juf."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:24 — De leerkracht arriveert ruim voor de leerlingen. Ze controleert haar planning, maakt het lokaal klaar en overlegt met collega's.\n\n0:24–1:18 — Na een gezamenlijk gesprek volgen lessen. Tijdens de ochtendpauze houdt ze toezicht buiten. Voor rekenen past ze haar uitleg aan verschillende leerlingen aan.\n\n1:18–2:05 — Tijdens de lunch bespreken collega's hun lessen. Bij gym krijgt de juf een grotere groep dan verwacht. Daarna oefenen de kinderen voor een musical.\n\n2:05–2:45 — Na het vertrek van de leerlingen controleert de juf hun werk, bekijkt toetsresultaten en moet ze een ouder bellen. Ze blijft nog ongeveer drie uur werken en is om zes uur 's avonds meer dan tien uur op school geweest."
+});
