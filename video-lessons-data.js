@@ -4118,3 +4118,1024 @@ VIDEO_LESSONS.push({
   "transcriptSummary": "0:00–0:19 — In deze reportage van de Consumentenbond gaat het over geld besparen op boodschappen. Klanten merken dat ze steeds meer geld kwijt zijn aan hun dagelijkse aankopen. Een klant noemt bijvoorbeeld broodbeleg en aardappelen.\n\n0:19–0:44 — De Consumentenbond heeft de prijzen van basisboodschappen onderzocht. Dat zijn gewone producten die veel mensen regelmatig kopen, zoals melk en koffie. In oktober waren deze producten volgens het onderzoek gemiddeld 30 procent duurder dan twee jaar eerder.\n\n0:36–0:50 — Bij sommige producten was het prijsverschil nog veel groter. Een voorbeeld is een fles afwasmiddel: die was volgens de reportage 101 procent duurder geworden. Dat betekent dat de prijs meer dan verdubbeld was.\n\n0:50–1:10 — De klanten vertellen hoe ze de hogere prijzen ervaren. Een klant vindt vooral kaas, boter en olie erg duur. De stijgende kosten hebben invloed op hoeveel geld mensen aan boodschappen uitgeven.\n\n1:10–1:26 — Een manier om te besparen is bekende merken vergelijken met goedkopere alternatieven. Volgens het onderzoek waren A-merken 53 procent duurder dan die alternatieven. Toch kiest niet iedereen alleen op basis van de prijs. Voor een geïnterviewde klant is het bijvoorbeeld belangrijk dat de supermarkt in de buurt is.\n\n1:26–1:42 — De Consumentenbond heeft ook supermarkten met elkaar vergeleken. Dirk was volgens dit onderzoek de goedkoopste supermarkt en Spar de duurste. Deze cijfers en resultaten horen bij het onderzoek uit de video en geven niet automatisch de huidige prijzen weer.\n\nDe laatste seconden van de video zijn niet opgenomen in de aangeleverde ondertiteling. Daarom gaan de luistervragen alleen over de hierboven beschreven fragmenten."
 });
 
+
+VIDEO_LESSONS.push({
+  "id": "tweedehands-kleding",
+  "published": true,
+  "level": "A2",
+  "topic": "daily",
+  "grammar": [
+    "present",
+    "order",
+    "separable",
+    "other"
+  ],
+  "minutes": 50,
+  "start": 0,
+  "end": 144,
+  "youtube": "Bur4X6uDjWI",
+  "title": "Tweedehands kleding – Winkels en winkelen",
+  "description": {
+    "nl": "Leer praten over kleding, prijzen en tweedehandswinkels.",
+    "ru": "Учитесь говорить об одежде, ценах и секонд-хендах.",
+    "uk": "Навчіться говорити про одяг, ціни та секонд-хенди.",
+    "en": "Learn to talk about clothes, prices and second-hand shops."
+  },
+  "publisher": "NOS Jeugdjournaal",
+  "sourceUrl": "https://youtu.be/Bur4X6uDjWI",
+  "background": {
+    "nl": "In deze reportage vertelt Jenny over de tweedehandswinkel van haar ouders. Denk na over jouw eigen koopgewoontes.",
+    "ru": "В репортаже Дженни рассказывает о магазине родителей. Подумайте о своих покупках.",
+    "uk": "У репортажі Дженні розповідає про магазин батьків. Подумайте про свої покупки.",
+    "en": "Jenny talks about her parents' second-hand shop. Think about your shopping habits."
+  },
+  "warmup": [
+    "Waar koop jij meestal kleding?",
+    "Hoe vaak koop je iets nieuws?",
+    "Wat vind je belangrijk: de prijs of de kwaliteit?",
+    "Ben je ooit in een tweedehandswinkel geweest?",
+    "Wat doe je met kleding die je niet meer draagt?"
+  ],
+  "vocabulary": [
+    {
+      "term": "tweedehands",
+      "meanings": {
+        "nl": "al eerder gebruikt",
+        "ru": "подержанный",
+        "uk": "вживаний",
+        "en": "second-hand"
+      },
+      "example": "Ik koop tweedehands kleding."
+    },
+    {
+      "term": "het kledingstuk",
+      "meanings": {
+        "nl": "één ding dat je draagt",
+        "ru": "предмет одежды",
+        "uk": "предмет одягу",
+        "en": "item of clothing"
+      },
+      "example": "Dit kledingstuk kost vijf euro."
+    },
+    {
+      "term": "de kledingwinkel",
+      "meanings": {
+        "nl": "winkel waar je kleding koopt",
+        "ru": "магазин одежды",
+        "uk": "магазин одягу",
+        "en": "clothing shop"
+      },
+      "example": "Zij werkt in een kledingwinkel."
+    },
+    {
+      "term": "meehelpen",
+      "meanings": {
+        "nl": "samen met iemand helpen",
+        "ru": "помогать",
+        "uk": "допомагати",
+        "en": "help out"
+      },
+      "example": "Jenny helpt mee in de winkel."
+    },
+    {
+      "term": "regelmatig",
+      "meanings": {
+        "nl": "vaak, met tussenpozen",
+        "ru": "регулярно",
+        "uk": "регулярно",
+        "en": "regularly"
+      },
+      "example": "Ik kom hier regelmatig."
+    },
+    {
+      "term": "weghangen",
+      "meanings": {
+        "nl": "iets op een hanger of plek hangen",
+        "ru": "развешивать",
+        "uk": "розвішувати",
+        "en": "hang up"
+      },
+      "example": "Ik hang de jas weg."
+    },
+    {
+      "term": "rondkijken",
+      "meanings": {
+        "nl": "kijken wat er allemaal is",
+        "ru": "осматриваться",
+        "uk": "роздивлятися",
+        "en": "look around"
+      },
+      "example": "We kijken even rond."
+    },
+    {
+      "term": "binnenkomen",
+      "meanings": {
+        "nl": "naar binnen komen; aankomen",
+        "ru": "поступать, входить",
+        "uk": "надходити, входити",
+        "en": "come in, arrive"
+      },
+      "example": "Er komen nieuwe spullen binnen."
+    },
+    {
+      "term": "druk",
+      "meanings": {
+        "nl": "met veel werk of mensen",
+        "ru": "оживлённый, загруженный",
+        "uk": "людний, зайнятий",
+        "en": "busy"
+      },
+      "example": "Het is druk in de winkel."
+    },
+    {
+      "term": "gebruikt",
+      "meanings": {
+        "nl": "niet nieuw",
+        "ru": "бывший в употреблении",
+        "uk": "вживаний",
+        "en": "used"
+      },
+      "example": "Deze tas is gebruikt."
+    },
+    {
+      "term": "recyclen",
+      "meanings": {
+        "nl": "materiaal opnieuw gebruiken",
+        "ru": "перерабатывать",
+        "uk": "переробляти",
+        "en": "recycle"
+      },
+      "example": "We kunnen materiaal recyclen."
+    },
+    {
+      "term": "een nieuw leven geven",
+      "meanings": {
+        "nl": "iets opnieuw nuttig maken",
+        "ru": "дать новую жизнь",
+        "uk": "дати нове життя",
+        "en": "give a new life"
+      },
+      "example": "Ik geef oude kleding een nieuw leven."
+    },
+    {
+      "term": "de prijs",
+      "meanings": {
+        "nl": "het bedrag dat je betaalt",
+        "ru": "цена",
+        "uk": "ціна",
+        "en": "price"
+      },
+      "example": "De prijs is laag."
+    },
+    {
+      "term": "uitmaken",
+      "meanings": {
+        "nl": "belangrijk zijn, verschil maken",
+        "ru": "иметь значение",
+        "uk": "мати значення",
+        "en": "matter"
+      },
+      "example": "Maakt de prijs iets uit?"
+    },
+    {
+      "term": "goedkoper",
+      "meanings": {
+        "nl": "minder duur",
+        "ru": "дешевле",
+        "uk": "дешевше",
+        "en": "cheaper"
+      },
+      "example": "Deze broek is goedkoper."
+    },
+    {
+      "term": "af en toe",
+      "meanings": {
+        "nl": "soms",
+        "ru": "время от времени",
+        "uk": "час від часу",
+        "en": "occasionally"
+      },
+      "example": "Ik koop af en toe iets nieuws."
+    },
+    {
+      "term": "het milieu",
+      "meanings": {
+        "nl": "de natuurlijke omgeving",
+        "ru": "окружающая среда",
+        "uk": "довкілля",
+        "en": "environment"
+      },
+      "example": "Hergebruik is goed voor het milieu."
+    },
+    {
+      "term": "zonde",
+      "meanings": {
+        "nl": "jammer; verspilling",
+        "ru": "жалко, расточительно",
+        "uk": "шкода",
+        "en": "a waste"
+      },
+      "example": "Het is zonde om goede kleding weg te gooien."
+    },
+    {
+      "term": "kiezen voor",
+      "meanings": {
+        "nl": "een voorkeur geven aan",
+        "ru": "выбирать",
+        "uk": "обирати",
+        "en": "choose"
+      },
+      "example": "Ik kies voor tweedehands."
+    },
+    {
+      "term": "niet per se",
+      "meanings": {
+        "nl": "niet noodzakelijk",
+        "ru": "не обязательно",
+        "uk": "не обов’язково",
+        "en": "not necessarily"
+      },
+      "example": "Goedkoop is niet per se slecht."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Hoe oud is Jenny?",
+      "options": [
+        "10 jaar",
+        "12 jaar",
+        "15 jaar"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Jenny is twaalf.",
+        "ru": "Дженни 12 лет.",
+        "uk": "Дженні 12 років.",
+        "en": "Jenny is twelve."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Van wie is de kledingwinkel?",
+      "options": [
+        "Van haar ouders",
+        "Van haar school",
+        "Van haar vriendin"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Haar ouders hebben de winkel.",
+        "ru": "Магазин принадлежит её родителям.",
+        "uk": "Магазин належить її батькам.",
+        "en": "Her parents own the shop."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat doet Jenny vooral in de winkel?",
+      "options": [
+        "Ze maakt nieuwe kleding",
+        "Ze bezorgt pakketten",
+        "Ze maakt kaartjes voor kleding"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ze schrijft kaartjes en maakt ze vast.",
+        "ru": "Она подписывает и прикрепляет бирки.",
+        "uk": "Вона підписує та прикріплює бірки.",
+        "en": "She writes and attaches tags."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoeveel kledingstukken krijgt haar vader op heel drukke dagen ongeveer te zien?",
+      "options": [
+        "Een paar honderd",
+        "Een paar duizend",
+        "Ongeveer tien"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Haar vader schat een paar duizend.",
+        "ru": "Отец оценивает количество в несколько тысяч.",
+        "uk": "Батько оцінює кількість у кілька тисяч.",
+        "en": "Her father estimates a few thousand."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom is het gezin blij met meer tweedehandswinkels?",
+      "options": [
+        "Gebruikte kleding dragen wordt normaler",
+        "Nieuwe kleding wordt gratis",
+        "Er zijn minder klanten"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Tweedehands dragen wordt gewoner.",
+        "ru": "Носить подержанную одежду становится привычнее.",
+        "uk": "Носити вживаний одяг стає звичніше.",
+        "en": "Wearing used clothes becomes more normal."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat is volgens een klant een voordeel van de lagere prijs?",
+      "options": [
+        "Je hoeft niets te wassen",
+        "Je kunt meer kopen",
+        "Je krijgt altijd nieuwe kleding"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Met hetzelfde geld kun je meer kopen.",
+        "ru": "На те же деньги можно купить больше.",
+        "uk": "За ті самі гроші можна купити більше.",
+        "en": "You can buy more with the same money."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Van wie dragen kinderen soms kleding?",
+      "options": [
+        "Van hun docent",
+        "Van hun buren",
+        "Van hun oudere broer of zus"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Kleding kan van oudere broers of zussen komen.",
+        "ru": "Одежда может достаться от старших братьев или сестёр.",
+        "uk": "Одяг може дістатися від старших братів або сестер.",
+        "en": "Clothes can come from older siblings."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoeveel kinderen dragen volgens de peiling af en toe tweedehands?",
+      "options": [
+        "Ongeveer de helft",
+        "Ongeveer 20 procent",
+        "Bijna niemand"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ongeveer de helft doet dat soms.",
+        "ru": "Примерно половина делает это иногда.",
+        "uk": "Приблизно половина робить це іноді.",
+        "en": "About half do so occasionally."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom koopt een geïnterviewd kind liever geen gebruikte kleding?",
+      "options": [
+        "Het is te duur",
+        "Het lijkt een beetje vies",
+        "Er zijn geen winkels"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het kind vindt het idee niet zo schoon.",
+        "ru": "Ребёнку такая одежда кажется немного грязной.",
+        "uk": "Дитині такий одяг здається трохи брудним.",
+        "en": "The child thinks it seems a bit dirty."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom hoopt Jenny dat meer mensen tweedehands kiezen?",
+      "options": [
+        "Om meer nieuwe kleding te maken",
+        "Om de winkel groter te maken",
+        "Om minder te verspillen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ze vindt verspilling slecht voor de natuur.",
+        "ru": "Она считает расточительство вредным для природы.",
+        "uk": "Вона вважає марнотратство шкідливим для природи.",
+        "en": "She thinks waste is bad for nature."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'tweedehands'?",
+      "options": [
+        "al eerder gebruikt",
+        "naar binnen komen; aankomen",
+        "belangrijk zijn, verschil maken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "tweedehands: al eerder gebruikt.",
+        "ru": "tweedehands — подержанный.",
+        "uk": "tweedehands — вживаний.",
+        "en": "tweedehands — second-hand."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het kledingstuk'?",
+      "options": [
+        "met veel werk of mensen",
+        "minder duur",
+        "één ding dat je draagt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "het kledingstuk: één ding dat je draagt.",
+        "ru": "het kledingstuk — предмет одежды.",
+        "uk": "het kledingstuk — предмет одягу.",
+        "en": "het kledingstuk — item of clothing."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de kledingwinkel'?",
+      "options": [
+        "soms",
+        "winkel waar je kleding koopt",
+        "niet nieuw"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de kledingwinkel: winkel waar je kleding koopt.",
+        "ru": "de kledingwinkel — магазин одежды.",
+        "uk": "de kledingwinkel — магазин одягу.",
+        "en": "de kledingwinkel — clothing shop."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: samen met iemand helpen.",
+      "answers": [
+        "meehelpen",
+        "meehelpen"
+      ],
+      "explanation": {
+        "nl": "meehelpen: samen met iemand helpen.",
+        "ru": "meehelpen — помогать.",
+        "uk": "meehelpen — допомагати.",
+        "en": "meehelpen — help out."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: vaak, met tussenpozen.",
+      "answers": [
+        "regelmatig",
+        "regelmatig"
+      ],
+      "explanation": {
+        "nl": "regelmatig: vaak, met tussenpozen.",
+        "ru": "regelmatig — регулярно.",
+        "uk": "regelmatig — регулярно.",
+        "en": "regelmatig — regularly."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'weghangen'?",
+      "options": [
+        "een voorkeur geven aan",
+        "iets op een hanger of plek hangen",
+        "het bedrag dat je betaalt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "weghangen: iets op een hanger of plek hangen.",
+        "ru": "weghangen — развешивать.",
+        "uk": "weghangen — розвішувати.",
+        "en": "weghangen — hang up."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'rondkijken'?",
+      "options": [
+        "kijken wat er allemaal is",
+        "belangrijk zijn, verschil maken",
+        "niet noodzakelijk"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "rondkijken: kijken wat er allemaal is.",
+        "ru": "rondkijken — осматриваться.",
+        "uk": "rondkijken — роздивлятися.",
+        "en": "rondkijken — look around."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'binnenkomen'?",
+      "options": [
+        "minder duur",
+        "al eerder gebruikt",
+        "naar binnen komen; aankomen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "binnenkomen: naar binnen komen; aankomen.",
+        "ru": "binnenkomen — поступать, входить.",
+        "uk": "binnenkomen — надходити, входити.",
+        "en": "binnenkomen — come in, arrive."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: met veel werk of mensen.",
+      "answers": [
+        "druk",
+        "druk"
+      ],
+      "explanation": {
+        "nl": "druk: met veel werk of mensen.",
+        "ru": "druk — оживлённый, загруженный.",
+        "uk": "druk — людний, зайнятий.",
+        "en": "druk — busy."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: niet nieuw.",
+      "answers": [
+        "gebruikt",
+        "gebruikt"
+      ],
+      "explanation": {
+        "nl": "gebruikt: niet nieuw.",
+        "ru": "gebruikt — бывший в употреблении.",
+        "uk": "gebruikt — вживаний.",
+        "en": "gebruikt — used."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'recyclen'?",
+      "options": [
+        "jammer; verspilling",
+        "samen met iemand helpen",
+        "materiaal opnieuw gebruiken"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "recyclen: materiaal opnieuw gebruiken.",
+        "ru": "recyclen — перерабатывать.",
+        "uk": "recyclen — переробляти.",
+        "en": "recyclen — recycle."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'een nieuw leven geven'?",
+      "options": [
+        "vaak, met tussenpozen",
+        "iets opnieuw nuttig maken",
+        "een voorkeur geven aan"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "een nieuw leven geven: iets opnieuw nuttig maken.",
+        "ru": "een nieuw leven geven — дать новую жизнь.",
+        "uk": "een nieuw leven geven — дати нове життя.",
+        "en": "een nieuw leven geven — give a new life."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de prijs'?",
+      "options": [
+        "het bedrag dat je betaalt",
+        "niet noodzakelijk",
+        "iets op een hanger of plek hangen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "de prijs: het bedrag dat je betaalt.",
+        "ru": "de prijs — цена.",
+        "uk": "de prijs — ціна.",
+        "en": "de prijs — price."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: belangrijk zijn, verschil maken.",
+      "answers": [
+        "uitmaken",
+        "uitmaken"
+      ],
+      "explanation": {
+        "nl": "uitmaken: belangrijk zijn, verschil maken.",
+        "ru": "uitmaken — иметь значение.",
+        "uk": "uitmaken — мати значення.",
+        "en": "uitmaken — matter."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: minder duur.",
+      "answers": [
+        "goedkoper",
+        "goedkoper"
+      ],
+      "explanation": {
+        "nl": "goedkoper: minder duur.",
+        "ru": "goedkoper — дешевле.",
+        "uk": "goedkoper — дешевше.",
+        "en": "goedkoper — cheaper."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'af en toe'?",
+      "options": [
+        "soms",
+        "winkel waar je kleding koopt",
+        "met veel werk of mensen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "af en toe: soms.",
+        "ru": "af en toe — время от времени.",
+        "uk": "af en toe — час від часу.",
+        "en": "af en toe — occasionally."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het milieu'?",
+      "options": [
+        "samen met iemand helpen",
+        "niet nieuw",
+        "de natuurlijke omgeving"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "het milieu: de natuurlijke omgeving.",
+        "ru": "het milieu — окружающая среда.",
+        "uk": "het milieu — довкілля.",
+        "en": "het milieu — environment."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'zonde'?",
+      "options": [
+        "materiaal opnieuw gebruiken",
+        "jammer; verspilling",
+        "vaak, met tussenpozen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "zonde: jammer; verspilling.",
+        "ru": "zonde — жалко, расточительно.",
+        "uk": "zonde — шкода.",
+        "en": "zonde — a waste."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: een voorkeur geven aan.",
+      "answers": [
+        "kiezen voor",
+        "kiezen voor"
+      ],
+      "explanation": {
+        "nl": "kiezen voor: een voorkeur geven aan.",
+        "ru": "kiezen voor — выбирать.",
+        "uk": "kiezen voor — обирати.",
+        "en": "kiezen voor — choose."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: niet noodzakelijk.",
+      "answers": [
+        "niet per se",
+        "niet per se"
+      ],
+      "explanation": {
+        "nl": "niet per se: niet noodzakelijk.",
+        "ru": "niet per se — не обязательно.",
+        "uk": "niet per se — не обов’язково.",
+        "en": "niet per se — not necessarily."
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Deze jas is ___ dan die jas.",
+      "options": [
+        "goedkoop",
+        "goedkoper",
+        "goedkoopst"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Na een vergelijking met dan gebruik je goedkoper.",
+        "ru": "При сравнении с dan используется goedkoper.",
+        "uk": "При порівнянні з dan вживаємо goedkoper.",
+        "en": "Use goedkoper in this comparison with dan."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik koop hier kleding, ___ de prijzen zijn laag.",
+      "options": [
+        "omdat",
+        "maar",
+        "want"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Na want blijft de gewone woordvolgorde.",
+        "ru": "После want обычный порядок слов.",
+        "uk": "Після want звичайний порядок слів.",
+        "en": "After want, normal word order remains."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik kom hier omdat ___.",
+      "options": [
+        "de kleding goedkoop is",
+        "is de kleding goedkoop",
+        "de kleding is goedkoop"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Na omdat staat het werkwoord achteraan.",
+        "ru": "После omdat глагол стоит в конце.",
+        "uk": "Після omdat дієслово стоїть у кінці.",
+        "en": "After omdat, the verb goes at the end."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Jenny ___ in de winkel ___.",
+      "options": [
+        "mee / helpt",
+        "helpt / mee",
+        "helpen / mee"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Meehelpen is scheidbaar.",
+        "ru": "Meehelpen — разделяемый глагол.",
+        "uk": "Meehelpen — відокремлюване дієслово.",
+        "en": "Meehelpen is separable."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik ___ even ___ in de winkel.",
+      "options": [
+        "rond / kijk",
+        "kijken / rond",
+        "kijk / rond"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Rondkijken wordt kijk ... rond.",
+        "ru": "Rondkijken разделяется.",
+        "uk": "Rondkijken відокремлюється.",
+        "en": "Rondkijken splits into kijk ... rond."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Af en toe betekent ___.",
+      "options": [
+        "soms",
+        "altijd",
+        "nooit"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Af en toe is hetzelfde als soms.",
+        "ru": "Af en toe означает иногда.",
+        "uk": "Af en toe означає іноді.",
+        "en": "Af en toe means sometimes."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul de vergrotende trap in: Deze broek is ___ (duur) dan mijn oude broek.",
+      "answers": [
+        "duurder"
+      ],
+      "explanation": {
+        "nl": "Duur wordt duurder.",
+        "ru": "Сравнительная степень — duurder.",
+        "uk": "Вищий ступінь — duurder.",
+        "en": "Duur becomes duurder."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: De spullen komen vandaag ___ (binnenkomen).",
+      "answers": [
+        "binnen"
+      ],
+      "explanation": {
+        "nl": "Binnenkomen is scheidbaar.",
+        "ru": "Binnenkomen — разделяемый глагол.",
+        "uk": "Binnenkomen — відокремлюване дієслово.",
+        "en": "Binnenkomen is separable."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Ik koop tweedehands omdat het goed voor het milieu ___ (zijn).",
+      "answers": [
+        "is"
+      ],
+      "explanation": {
+        "nl": "Het werkwoord staat aan het einde.",
+        "ru": "Глагол стоит в конце.",
+        "uk": "Дієслово стоїть у кінці.",
+        "en": "The verb goes at the end."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Ik koop ___ (goed) kleding dan vroeger. Gebruik de vergrotende trap.",
+      "answers": [
+        "betere"
+      ],
+      "explanation": {
+        "nl": "Goed wordt beter; voor kleding: betere.",
+        "ru": "Goed → beter; перед kleding: betere.",
+        "uk": "Goed → beter; перед kleding: betere.",
+        "en": "Goed becomes beter; before kleding: betere."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "Maak een zin: Jenny / meehelpen / in de winkel",
+      "answers": [
+        "Jenny helpt mee in de winkel."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Vergelijk twee jassen met goedkoper.",
+      "answers": [
+        "Deze jas is goedkoper dan die jas."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Leg uit waarom je tweedehands koopt. Gebruik omdat.",
+      "answers": [
+        "Ik koop tweedehands omdat ik geld wil besparen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin met want over nieuwe kleding.",
+      "answers": [
+        "Ik koop deze jas, want hij is mooi."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin met af en toe.",
+      "answers": [
+        "Ik koop af en toe tweedehands kleding."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik rondkijken in een zin.",
+      "answers": [
+        "Ik kijk graag rond in een kledingwinkel."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin met niet per se.",
+      "answers": [
+        "Tweedehands kleding is niet per se vies."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Zou jij in de winkel van Jenny willen werken? Waarom?",
+    "Wat zijn twee voordelen van tweedehands kleding?",
+    "Wat zijn mogelijke nadelen?",
+    "Koop je liever online of in een winkel? Waarom?",
+    "Je hebt 30 euro nodig voor kleding. Wat zou je kopen?",
+    "Hoe kun je oude kleding een nieuw leven geven?",
+    "Je vriend vindt tweedehands kleding vies. Wat zeg je?",
+    "Schrijf een kort bericht aan een vriend over een tweedehandswinkel die je wilt bezoeken."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:32 — In de kledingwinkel van Jenny's ouders is kleding voor mannen, vrouwen en kinderen te vinden. Jenny is twaalf jaar en helpt regelmatig mee. Ze hangt kleding weg, kijkt soms rond voor zichzelf en houdt zich vooral bezig met het schrijven en bevestigen van kaartjes. Ze vindt het werk leuk. Steeds meer klanten brengen of kopen kleding, waardoor het soms erg druk is.\n\n0:32–0:52 — Jenny's vader schat dat hij en zijn collega's op zeer drukke dagen een paar duizend kledingstukken te zien krijgen. Het gezin is blij dat het aantal tweedehandswinkels groeit. Daardoor wordt het steeds gewoner om gebruikte kleding te dragen, ook voor kinderen.\n\n0:52–1:15 — Een klant komt graag terug omdat kleding opnieuw gebruikt kan worden. Ook de prijs speelt een rol: met minder dure kleding kun je meer kopen. Naast fysieke winkels zijn websites voor tweedehandsverkoop populair. Kinderen dragen soms ook kleding die eerst van hun oudere broer of zus was.\n\n1:15–1:32 — Het Jeugdjournaal vroeg kinderen naar hun koop- en draaggewoontes. Ongeveer de helft draagt af en toe tweedehands kleding, ongeveer twintig procent doet dat heel vaak en ongeveer een derde doet het nooit. Dit zijn de afgeronde resultaten van de peiling in de reportage.\n\n1:32–1:55 — De kinderen hebben verschillende meningen. Een kind vindt gebruikte kleding een beetje vies. Een ander koopt zowel nieuwe als gebruikte kleding en begrijpt dat hergebruik beter kan zijn voor het milieu, maar vindt nieuwe kleding ook fijn. Jenny koopt zelf soms iets nieuws. Ze vindt dat iedereen zelf mag kiezen, maar vindt verspilling slecht voor de natuur. Daarom hoopt ze dat meer mensen tweedehands kiezen.\n\n1:55–2:14 — Jenny vertelt dat sommige klanten enthousiast zijn over de verschillende kledingstukken en de lage prijzen. Ze legt ook uit dat de kleding gewassen is. Tweedehands kleding hoeft dus niet vies te zijn."
+});
