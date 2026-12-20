@@ -7179,3 +7179,1020 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:25 — In deze oude aankondiging vertelt de gemeente Leiden over een verandering in haar dienstverlening. In de eerste situatie staan mensen op het punt om op vakantie te gaan. Ze hebben hun paspoorten bij zich. Ze krijgen te horen dat ze voor het vernieuwen van hun paspoort in de toekomst naar het nieuwe stadskantoor kunnen gaan.\n\n0:29–0:46 — De tweede situatie gaat over een rijexamen. Iemand heeft het examen achter de rug en wacht op de uitslag. De boodschap is dat wie slaagt, het rijbewijs bij het nieuwe stadskantoor kan ophalen.\n\n0:50–1:13 — De derde situatie gaat over een pasgeboren kind. De ouders krijgen informatie over de geboorteaangifte. Ook voor het officieel registreren van de geboorte kunnen zij bij het nieuwe stadskantoor terecht.\n\n1:13–1:38 — De gemeente brengt haar balies samen op een locatie die gemakkelijk te bereiken is. Volgens de aankondiging komt het stadskantoor in gebouw Level, naast het centraal station van Leiden. De verhuizing betreft niet alleen paspoorten, rijbewijzen en geboorteaangiften, maar ook diensten voor werk en inkomen en de stadsbank.\n\n1:38–1:55 — De aangekondigde openingsdatum is 6 januari 2020. Vanaf die datum zijn bezoekers welkom in het nieuwe kantoor. Let op: dit is informatie uit een historische video, geen actuele bevestiging van het adres of de dienstverlening."
 });
+
+VIDEO_LESSONS.push({
+  "id": "plasticsoep-problemen-in-de-wereld",
+  "published": true,
+  "level": "B1",
+  "topic": "society",
+  "grammar": [
+    "order",
+    "past",
+    "separable",
+    "prepositions",
+    "other"
+  ],
+  "minutes": 50,
+  "start": 0,
+  "end": 117,
+  "youtube": "qX7EYLCc4rQ",
+  "title": "Plasticsoep – Problemen in de wereld",
+  "description": {
+    "nl": "Leer oorzaken en gevolgen van plasticvervuiling uitleggen en oplossingen voorstellen.",
+    "ru": "Учитесь объяснять причины и последствия пластикового загрязнения и предлагать решения.",
+    "uk": "Навчіться пояснювати причини й наслідки пластикового забруднення та пропонувати рішення.",
+    "en": "Learn to explain causes and consequences of plastic pollution and propose solutions."
+  },
+  "publisher": "Gemeente De Wolden",
+  "sourceUrl": "https://youtu.be/qX7EYLCc4rQ",
+  "background": {
+    "nl": "De animatie laat zien hoe afval op straat uiteindelijk in zee kan belanden. Denk na over de invloed van dagelijkse keuzes.",
+    "ru": "Анимация показывает, как уличный мусор может попасть в море. Подумайте о влиянии повседневных решений.",
+    "uk": "Анімація показує, як вуличне сміття може потрапити в море. Подумайте про вплив щоденних рішень.",
+    "en": "The animation shows how litter can end up in the sea. Think about the impact of everyday choices."
+  },
+  "warmup": [
+    "Wat versta je onder plasticvervuiling?",
+    "Waar zie je in jouw omgeving zwerfafval?",
+    "Waarom gooien mensen soms afval op straat?",
+    "Welke plastic producten gebruik je dagelijks?",
+    "Wie is volgens jou verantwoordelijk voor een schone omgeving?"
+  ],
+  "vocabulary": [
+    {
+      "term": "geen kwaad kunnen",
+      "meanings": {
+        "nl": "onschadelijk zijn",
+        "ru": "не причинять вреда",
+        "uk": "не завдавати шкоди",
+        "en": "do no harm"
+      },
+      "example": "Een klein foutje lijkt geen kwaad te kunnen."
+    },
+    {
+      "term": "het gevolg",
+      "meanings": {
+        "nl": "wat door iets anders ontstaat",
+        "ru": "последствие",
+        "uk": "наслідок",
+        "en": "consequence"
+      },
+      "example": "Afval heeft gevolgen voor de natuur."
+    },
+    {
+      "term": "besluiten om",
+      "meanings": {
+        "nl": "een keuze maken om iets te doen",
+        "ru": "решить сделать",
+        "uk": "вирішити зробити",
+        "en": "decide to"
+      },
+      "example": "We besluiten om afval op te ruimen."
+    },
+    {
+      "term": "de schaduw",
+      "meanings": {
+        "nl": "plek waar de zon niet direct schijnt",
+        "ru": "тень",
+        "uk": "тінь",
+        "en": "shade"
+      },
+      "example": "We zitten in de schaduw."
+    },
+    {
+      "term": "de prullenbak",
+      "meanings": {
+        "nl": "bak voor afval",
+        "ru": "мусорная корзина",
+        "uk": "смітник",
+        "en": "bin"
+      },
+      "example": "Gooi het papier in de prullenbak."
+    },
+    {
+      "term": "de verpakking",
+      "meanings": {
+        "nl": "materiaal om een product heen",
+        "ru": "упаковка",
+        "uk": "паковання",
+        "en": "packaging"
+      },
+      "example": "De verpakking is van plastic."
+    },
+    {
+      "term": "smullen van",
+      "meanings": {
+        "nl": "met veel plezier eten",
+        "ru": "лакомиться",
+        "uk": "ласувати",
+        "en": "enjoy eating"
+      },
+      "example": "De kinderen smullen van hun ijsjes."
+    },
+    {
+      "term": "de sloot",
+      "meanings": {
+        "nl": "smalle watergang",
+        "ru": "канава",
+        "uk": "канава",
+        "en": "ditch"
+      },
+      "example": "Het afval ligt in de sloot."
+    },
+    {
+      "term": "wegwaaien",
+      "meanings": {
+        "nl": "door de wind verdwijnen",
+        "ru": "улетать от ветра",
+        "uk": "відлітати від вітру",
+        "en": "blow away"
+      },
+      "example": "Het zakje waait weg."
+    },
+    {
+      "term": "meedrijven",
+      "meanings": {
+        "nl": "met het water mee bewegen",
+        "ru": "плыть по течению",
+        "uk": "пливти за течією",
+        "en": "float along"
+      },
+      "example": "Het afval drijft mee."
+    },
+    {
+      "term": "de stroming",
+      "meanings": {
+        "nl": "beweging van water in een richting",
+        "ru": "течение",
+        "uk": "течія",
+        "en": "current"
+      },
+      "example": "De stroming voert afval mee."
+    },
+    {
+      "term": "terechtkomen",
+      "meanings": {
+        "nl": "uiteindelijk ergens belanden",
+        "ru": "оказываться",
+        "uk": "опинятися",
+        "en": "end up"
+      },
+      "example": "Plastic komt in zee terecht."
+    },
+    {
+      "term": "weggooien",
+      "meanings": {
+        "nl": "iets bij het afval doen",
+        "ru": "выбрасывать",
+        "uk": "викидати",
+        "en": "throw away"
+      },
+      "example": "Gooi je afval niet op straat weg."
+    },
+    {
+      "term": "de golf",
+      "meanings": {
+        "nl": "bewegende verhoging van water",
+        "ru": "волна",
+        "uk": "хвиля",
+        "en": "wave"
+      },
+      "example": "De golven zijn hoog."
+    },
+    {
+      "term": "vermengen",
+      "meanings": {
+        "nl": "verschillende dingen door elkaar mengen",
+        "ru": "смешивать",
+        "uk": "змішувати",
+        "en": "mix together"
+      },
+      "example": "De stroming vermengt de deeltjes."
+    },
+    {
+      "term": "de plasticsoep",
+      "meanings": {
+        "nl": "plastic afval dat zich in zee verspreidt en ophoopt",
+        "ru": "скопление пластикового мусора в океане",
+        "uk": "скупчення пластикового сміття в океані",
+        "en": "plastic pollution in the ocean"
+      },
+      "example": "Plasticsoep bedreigt zeedieren."
+    },
+    {
+      "term": "het voedsel",
+      "meanings": {
+        "nl": "wat mensen of dieren eten",
+        "ru": "пища",
+        "uk": "їжа",
+        "en": "food"
+      },
+      "example": "Dieren zoeken voedsel."
+    },
+    {
+      "term": "verteren",
+      "meanings": {
+        "nl": "voedsel in het lichaam afbreken",
+        "ru": "переваривать",
+        "uk": "перетравлювати",
+        "en": "digest"
+      },
+      "example": "Dieren kunnen plastic niet verteren."
+    },
+    {
+      "term": "schrikken van",
+      "meanings": {
+        "nl": "plotseling bang of geschokt worden door iets",
+        "ru": "пугаться, быть потрясённым",
+        "uk": "лякатися, бути враженим",
+        "en": "be shocked by"
+      },
+      "example": "Ze schrikken van het nieuws."
+    },
+    {
+      "term": "actie ondernemen",
+      "meanings": {
+        "nl": "iets doen om een probleem aan te pakken",
+        "ru": "предпринимать действия",
+        "uk": "вживати заходів",
+        "en": "take action"
+      },
+      "example": "We moeten samen actie ondernemen."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Welke boodschap staat centraal?",
+      "options": [
+        "Kleine handelingen kunnen grote gevolgen hebben",
+        "Kinderen moeten vaker ijs eten",
+        "De zee maakt afval vanzelf onschadelijk"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Een onschuldige handeling kan schade veroorzaken.",
+        "ru": "Безобидный на первый взгляд поступок может причинить вред.",
+        "uk": "На перший погляд невинний вчинок може завдати шкоди.",
+        "en": "An apparently harmless action can cause damage."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom brengen Daisy en Koen hun verpakking niet naar de prullenbak?",
+      "options": [
+        "De bak is vol",
+        "Het is heet en de bak staat ver weg",
+        "Ze weten niet wat afval is"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Door de hitte willen ze niet naar de verre bak lopen.",
+        "ru": "Из-за жары они не хотят идти к далёкой урне.",
+        "uk": "Через спеку вони не хочуть іти до далекого смітника.",
+        "en": "Because of the heat they do not want to walk to the distant bin."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoe belandt de verpakking in de sloot?",
+      "options": [
+        "Een vogel neemt haar mee",
+        "De kinderen gooien haar in het water",
+        "De wind blaast haar weg"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De wind voert de verpakking naar de sloot.",
+        "ru": "Ветер уносит упаковку в канаву.",
+        "uk": "Вітер зносить паковання в канаву.",
+        "en": "The wind blows the wrapper into the ditch."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoe bereikt het afval de zee?",
+      "options": [
+        "Via sloten en rivieren",
+        "Via vuilniswagens",
+        "Via regenwolken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De waterstroming voert het afval naar zee.",
+        "ru": "Течение несёт мусор в море.",
+        "uk": "Течія несе сміття в море.",
+        "en": "Water currents carry the waste to the sea."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waardoor valt plastic in kleinere stukjes uiteen?",
+      "options": [
+        "Door vissen",
+        "Door de zon en de golven",
+        "Door afvalbakken"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Zonlicht en golven breken plastic in stukjes.",
+        "ru": "Солнце и волны дробят пластик.",
+        "uk": "Сонце й хвилі подрібнюють пластик.",
+        "en": "Sunlight and waves break plastic into pieces."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoeveel grote zeestromen noemt de video?",
+      "options": [
+        "Twee",
+        "Drie",
+        "Vijf"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De video noemt vijf grote zeestromen.",
+        "ru": "В видео названы пять крупных морских течений.",
+        "uk": "У відео названо п’ять великих морських течій.",
+        "en": "The video mentions five major ocean currents."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom eten sommige zeedieren plastic?",
+      "options": [
+        "Ze zien het aan voor voedsel",
+        "Ze kunnen alleen plastic eten",
+        "Ze willen de zee schoonmaken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ze verwarren plastic met voedsel.",
+        "ru": "Они принимают пластик за пищу.",
+        "uk": "Вони плутають пластик з їжею.",
+        "en": "They mistake plastic for food."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarom kan het eten van plastic dodelijk zijn?",
+      "options": [
+        "Plastic verandert in zout",
+        "Dieren kunnen het niet verteren en hun maag raakt vol",
+        "Dieren worden er altijd direct ziek van"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Onverteerbaar plastic kan zich in de maag ophopen.",
+        "ru": "Неперевариваемый пластик может накапливаться в желудке.",
+        "uk": "Неперетравний пластик може накопичуватися в шлунку.",
+        "en": "Indigestible plastic can accumulate in the stomach."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoe ontdekken de kinderen de gevolgen?",
+      "options": [
+        "Via een schoolboek",
+        "Via een brief",
+        "Via het Jeugdjournaal"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Ze zien beelden op het Jeugdjournaal.",
+        "ru": "Они видят кадры в детских новостях.",
+        "uk": "Вони бачать кадри в дитячих новинах.",
+        "en": "They see footage on the children's news."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat willen ze uiteindelijk doen?",
+      "options": [
+        "Samen met andere kinderen actie ondernemen",
+        "Nog meer ijsjes kopen",
+        "Het probleem vergeten"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ze willen samen iets tegen het probleem doen.",
+        "ru": "Они хотят вместе бороться с проблемой.",
+        "uk": "Вони хочуть разом протидіяти проблемі.",
+        "en": "They want to tackle the problem together."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'geen kwaad kunnen'?",
+      "options": [
+        "onschadelijk zijn",
+        "smalle watergang",
+        "bewegende verhoging van water"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "geen kwaad kunnen: onschadelijk zijn.",
+        "ru": "geen kwaad kunnen — не причинять вреда.",
+        "uk": "geen kwaad kunnen — не завдавати шкоди.",
+        "en": "geen kwaad kunnen — do no harm."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het gevolg'?",
+      "options": [
+        "door de wind verdwijnen",
+        "verschillende dingen door elkaar mengen",
+        "wat door iets anders ontstaat"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "het gevolg: wat door iets anders ontstaat.",
+        "ru": "het gevolg — последствие.",
+        "uk": "het gevolg — наслідок.",
+        "en": "het gevolg — consequence."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'besluiten om'?",
+      "options": [
+        "plastic afval dat zich in zee verspreidt en ophoopt",
+        "een keuze maken om iets te doen",
+        "met het water mee bewegen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "besluiten om: een keuze maken om iets te doen.",
+        "ru": "besluiten om — решить сделать.",
+        "uk": "besluiten om — вирішити зробити.",
+        "en": "besluiten om — decide to."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: plek waar de zon niet direct schijnt.",
+      "answers": [
+        "de schaduw",
+        "schaduw"
+      ],
+      "explanation": {
+        "nl": "de schaduw: plek waar de zon niet direct schijnt.",
+        "ru": "de schaduw — тень.",
+        "uk": "de schaduw — тінь.",
+        "en": "de schaduw — shade."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: bak voor afval.",
+      "answers": [
+        "de prullenbak",
+        "prullenbak"
+      ],
+      "explanation": {
+        "nl": "de prullenbak: bak voor afval.",
+        "ru": "de prullenbak — мусорная корзина.",
+        "uk": "de prullenbak — смітник.",
+        "en": "de prullenbak — bin."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de verpakking'?",
+      "options": [
+        "plotseling bang of geschokt worden door iets",
+        "materiaal om een product heen",
+        "iets bij het afval doen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de verpakking: materiaal om een product heen.",
+        "ru": "de verpakking — упаковка.",
+        "uk": "de verpakking — паковання.",
+        "en": "de verpakking — packaging."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'smullen van'?",
+      "options": [
+        "met veel plezier eten",
+        "bewegende verhoging van water",
+        "iets doen om een probleem aan te pakken"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "smullen van: met veel plezier eten.",
+        "ru": "smullen van — лакомиться.",
+        "uk": "smullen van — ласувати.",
+        "en": "smullen van — enjoy eating."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de sloot'?",
+      "options": [
+        "verschillende dingen door elkaar mengen",
+        "onschadelijk zijn",
+        "smalle watergang"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "de sloot: smalle watergang.",
+        "ru": "de sloot — канава.",
+        "uk": "de sloot — канава.",
+        "en": "de sloot — ditch."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: door de wind verdwijnen.",
+      "answers": [
+        "wegwaaien"
+      ],
+      "explanation": {
+        "nl": "wegwaaien: door de wind verdwijnen.",
+        "ru": "wegwaaien — улетать от ветра.",
+        "uk": "wegwaaien — відлітати від вітру.",
+        "en": "wegwaaien — blow away."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: met het water mee bewegen.",
+      "answers": [
+        "meedrijven"
+      ],
+      "explanation": {
+        "nl": "meedrijven: met het water mee bewegen.",
+        "ru": "meedrijven — плыть по течению.",
+        "uk": "meedrijven — пливти за течією.",
+        "en": "meedrijven — float along."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de stroming'?",
+      "options": [
+        "voedsel in het lichaam afbreken",
+        "plek waar de zon niet direct schijnt",
+        "beweging van water in een richting"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "de stroming: beweging van water in een richting.",
+        "ru": "de stroming — течение.",
+        "uk": "de stroming — течія.",
+        "en": "de stroming — current."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'terechtkomen'?",
+      "options": [
+        "bak voor afval",
+        "uiteindelijk ergens belanden",
+        "plotseling bang of geschokt worden door iets"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "terechtkomen: uiteindelijk ergens belanden.",
+        "ru": "terechtkomen — оказываться.",
+        "uk": "terechtkomen — опинятися.",
+        "en": "terechtkomen — end up."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'weggooien'?",
+      "options": [
+        "iets bij het afval doen",
+        "iets doen om een probleem aan te pakken",
+        "materiaal om een product heen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "weggooien: iets bij het afval doen.",
+        "ru": "weggooien — выбрасывать.",
+        "uk": "weggooien — викидати.",
+        "en": "weggooien — throw away."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: bewegende verhoging van water.",
+      "answers": [
+        "de golf",
+        "golf"
+      ],
+      "explanation": {
+        "nl": "de golf: bewegende verhoging van water.",
+        "ru": "de golf — волна.",
+        "uk": "de golf — хвиля.",
+        "en": "de golf — wave."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: verschillende dingen door elkaar mengen.",
+      "answers": [
+        "vermengen"
+      ],
+      "explanation": {
+        "nl": "vermengen: verschillende dingen door elkaar mengen.",
+        "ru": "vermengen — смешивать.",
+        "uk": "vermengen — змішувати.",
+        "en": "vermengen — mix together."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de plasticsoep'?",
+      "options": [
+        "plastic afval dat zich in zee verspreidt en ophoopt",
+        "een keuze maken om iets te doen",
+        "door de wind verdwijnen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "de plasticsoep: plastic afval dat zich in zee verspreidt en ophoopt.",
+        "ru": "de plasticsoep — скопление пластикового мусора в океане.",
+        "uk": "de plasticsoep — скупчення пластикового сміття в океані.",
+        "en": "de plasticsoep — plastic pollution in the ocean."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het voedsel'?",
+      "options": [
+        "plek waar de zon niet direct schijnt",
+        "met het water mee bewegen",
+        "wat mensen of dieren eten"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "het voedsel: wat mensen of dieren eten.",
+        "ru": "het voedsel — пища.",
+        "uk": "het voedsel — їжа.",
+        "en": "het voedsel — food."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'verteren'?",
+      "options": [
+        "beweging van water in een richting",
+        "voedsel in het lichaam afbreken",
+        "bak voor afval"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "verteren: voedsel in het lichaam afbreken.",
+        "ru": "verteren — переваривать.",
+        "uk": "verteren — перетравлювати.",
+        "en": "verteren — digest."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: plotseling bang of geschokt worden door iets.",
+      "answers": [
+        "schrikken van"
+      ],
+      "explanation": {
+        "nl": "schrikken van: plotseling bang of geschokt worden door iets.",
+        "ru": "schrikken van — пугаться, быть потрясённым.",
+        "uk": "schrikken van — лякатися, бути враженим.",
+        "en": "schrikken van — be shocked by."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: iets doen om een probleem aan te pakken.",
+      "answers": [
+        "actie ondernemen"
+      ],
+      "explanation": {
+        "nl": "actie ondernemen: iets doen om een probleem aan te pakken.",
+        "ru": "actie ondernemen — предпринимать действия.",
+        "uk": "actie ondernemen — вживати заходів.",
+        "en": "actie ondernemen — take action."
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Het is erg heet. ___ willen ze niet naar de prullenbak lopen.",
+      "options": [
+        "Daarom",
+        "Terwijl",
+        "Hoewel"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Daarom geeft een gevolg van een reden aan.",
+        "ru": "Daarom вводит следствие причины.",
+        "uk": "Daarom вводить наслідок причини.",
+        "en": "Daarom introduces a consequence of a reason."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De wind blaast de verpakking weg. ___ belandt die in de sloot.",
+      "options": [
+        "Hoewel",
+        "Daardoor",
+        "Terwijl"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Daardoor verwijst naar een oorzaak.",
+        "ru": "Daardoor указывает на причину результата.",
+        "uk": "Daardoor вказує на причину результату.",
+        "en": "Daardoor refers to a cause."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De dieren kunnen plastic niet verteren, ___ hun maag steeds voller raakt.",
+      "options": [
+        "want",
+        "daarom",
+        "waardoor"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Waardoor leidt een gevolgzin in.",
+        "ru": "Waardoor вводит придаточное следствия.",
+        "uk": "Waardoor вводить підрядне наслідку.",
+        "en": "Waardoor introduces a result clause."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ de kinderen eten, waait het afval weg.",
+      "options": [
+        "Terwijl",
+        "Daarom",
+        "Daardoor"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Terwijl verbindt gelijktijdige gebeurtenissen.",
+        "ru": "Terwijl связывает одновременные события.",
+        "uk": "Terwijl поєднує одночасні події.",
+        "en": "Terwijl links simultaneous events."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Het afval komt in zee terecht doordat ___.",
+      "options": [
+        "het drijft met de stroming mee",
+        "het met de stroming meedrijft",
+        "drijft het met de stroming mee"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "In de bijzin staat meedrijft achteraan.",
+        "ru": "В придаточном meedrijft стоит в конце.",
+        "uk": "У підрядному meedrijft стоїть у кінці.",
+        "en": "Meedrijft goes at the end of the subordinate clause."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ze besluiten ___ het schoolplein schoon te maken.",
+      "options": [
+        "voor",
+        "aan",
+        "om"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Besluiten om iets te doen is een vaste constructie.",
+        "ru": "Besluiten om iets te doen — устойчивая конструкция.",
+        "uk": "Besluiten om iets te doen — стала конструкція.",
+        "en": "Besluiten om iets te doen is a fixed construction."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul het gevolgwoord in: De verpakking waait weg, ___ die in het water belandt.",
+      "answers": [
+        "waardoor"
+      ],
+      "explanation": {
+        "nl": "Waardoor verbindt oorzaak en gevolg in één zin.",
+        "ru": "Waardoor связывает причину и следствие в одном предложении.",
+        "uk": "Waardoor поєднує причину й наслідок в одному реченні.",
+        "en": "Waardoor links cause and result in one sentence."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Het afval is in zee ___ (terechtkomen).",
+      "answers": [
+        "terechtgekomen"
+      ],
+      "explanation": {
+        "nl": "Terechtkomen krijgt zijn en terechtgekomen.",
+        "ru": "Terechtkomen образует перфект с zijn и terechtgekomen.",
+        "uk": "Terechtkomen утворює перфект із zijn та terechtgekomen.",
+        "en": "Terechtkomen takes zijn and terechtgekomen."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: De kinderen schrikken ___ het nieuws.",
+      "answers": [
+        "van"
+      ],
+      "explanation": {
+        "nl": "De vaste combinatie is schrikken van.",
+        "ru": "Устойчивое сочетание — schrikken van.",
+        "uk": "Стале сполучення — schrikken van.",
+        "en": "The fixed expression is schrikken van."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Plastic blijft liggen doordat mensen het niet ___ (opruimen).",
+      "answers": [
+        "opruimen"
+      ],
+      "explanation": {
+        "nl": "In de bijzin blijft het scheidbare werkwoord bij elkaar.",
+        "ru": "В придаточном разделяемый глагол не разделяется.",
+        "uk": "У підрядному відокремлюване дієслово не розділяється.",
+        "en": "The separable verb stays together in the subordinate clause."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "Verbind met doordat: Het afval komt in de sloot. De wind blaast het weg.",
+      "answers": [
+        "Het afval komt in de sloot doordat de wind het wegblaast."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik daardoor om een gevolg te beschrijven.",
+      "answers": [
+        "Mensen laten afval liggen. Daardoor raakt de omgeving vervuild."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Verbind met terwijl: De kinderen eten. Het plastic waait weg.",
+      "answers": [
+        "Terwijl de kinderen eten, waait het plastic weg."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik waardoor om het gevaar voor dieren uit te leggen.",
+      "answers": [
+        "Dieren eten plastic, waardoor hun maag vol kan raken."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Formuleer een oplossing met besluiten om.",
+      "answers": [
+        "We besluiten om elke week het plein schoon te maken."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Beschrijf in het perfectum wat er met de verpakking is gebeurd.",
+      "answers": [
+        "De verpakking is via de rivier in zee terechtgekomen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Geef een advies met daarom.",
+      "answers": [
+        "Plastic kan dieren schaden. Daarom moeten we afval goed opruimen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Leg in je eigen woorden uit hoe afval van een schoolplein in zee kan belanden.",
+    "Welke gevolgen heeft plasticvervuiling voor dieren? Leg de oorzaak en het gevolg uit.",
+    "Vind je dat Daisy en Koen verantwoordelijk zijn voor hun afval? Waarom?",
+    "Wat kunnen scholen doen om zwerfafval te verminderen? Noem twee maatregelen.",
+    "Moeten winkels minder plastic verpakkingen gebruiken? Geef een argument voor en tegen.",
+    "Bedenk samen een actieplan voor een schonere buurt. Wie doet wat?",
+    "Welke verandering in jouw dagelijks leven zou het meeste verschil kunnen maken?",
+    "Schrijf 80–100 woorden aan de gemeente met een voorstel tegen zwerfafval. Gebruik minstens drie oorzaak-gevolgverbindingen."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:33 — De animatie laat zien dat een kleine, schijnbaar onschuldige handeling ernstige gevolgen kan hebben. Op een warme zomerdag krijgen leerlingen uit groep acht een ijsje. Daisy en Koen zoeken een koele plek onder een boom. De afvalbak staat ver weg op het schoolplein en door de hitte hebben ze geen zin om erheen te lopen. Ze laten hun plastic verpakkingen daarom in het gras liggen.\n\n0:33–0:55 — Terwijl de kinderen eten, merken ze niet dat de wind hun afval naar een sloot blaast. Het plastic blijft op het water drijven. De stroming voert het via sloten en rivieren uiteindelijk naar zee. Zo kan afval dat ver van de kust wordt achtergelaten toch in de oceaan belanden.\n\n0:55–1:14 — De video legt uit dat afval van veel mensen uit verschillende delen van de wereld in zee terechtkomt. Zonlicht en golven zorgen ervoor dat plastic in steeds kleinere deeltjes uiteenvalt. In de animatie worden vijf grote zeestromen genoemd die het plastic bij elkaar brengen en vermengen. Dit verschijnsel wordt plasticsoep genoemd.\n\n1:14–1:31 — Schildpadden, zeehonden en andere dieren kunnen plastic aanzien voor voedsel. Sommige vogels geven het zelfs aan hun jongen. Omdat dieren het plastic niet kunnen verteren, kan het zich in hun maag ophopen. Daardoor kunnen ze uiteindelijk sterven.\n\n1:31–1:57 — Daisy en Koen zien in het Jeugdjournaal beelden van gestorven dieren. Ze begrijpen dat ook hun eigen weggewaaide verpakking aan het probleem kan bijdragen. Ze zijn geschrokken en willen voorkomen dat dit opnieuw gebeurt. Samen met andere kinderen willen ze actie ondernemen. De video eindigt met een vraag aan de kijkers: welke oplossingen kunnen zij bedenken?"
+});
