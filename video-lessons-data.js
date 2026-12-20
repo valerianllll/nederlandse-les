@@ -3104,3 +3104,1016 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:24 — De leerkracht arriveert ruim voor de leerlingen. Ze controleert haar planning, maakt het lokaal klaar en overlegt met collega's.\n\n0:24–1:18 — Na een gezamenlijk gesprek volgen lessen. Tijdens de ochtendpauze houdt ze toezicht buiten. Voor rekenen past ze haar uitleg aan verschillende leerlingen aan.\n\n1:18–2:05 — Tijdens de lunch bespreken collega's hun lessen. Bij gym krijgt de juf een grotere groep dan verwacht. Daarna oefenen de kinderen voor een musical.\n\n2:05–2:45 — Na het vertrek van de leerlingen controleert de juf hun werk, bekijkt toetsresultaten en moet ze een ouder bellen. Ze blijft nog ongeveer drie uur werken en is om zes uur 's avonds meer dan tien uur op school geweest."
 });
+
+VIDEO_LESSONS.push({
+  "id": "goedkoop-boodschappen-doen",
+  "published": true,
+  "level": "A2",
+  "topic": "food",
+  "grammar": [
+    "present",
+    "past",
+    "order",
+    "separable",
+    "other"
+  ],
+  "start": 0,
+  "end": 122,
+  "youtube": "lxNUKr6-Pfk",
+  "title": "Goedkoop boodschappen doen – Hoe kun je besparen?",
+  "description": {
+    "nl": "40–60 minuten oefenen · Prijzen vergelijken en besparen.",
+    "ru": "40–60 минут практики · Сравнение цен и экономия.",
+    "uk": "40–60 хвилин практики · Порівняння цін та економія.",
+    "en": "40–60 minutes of practice · Comparing prices and saving money."
+  },
+  "publisher": "Consumentenbond",
+  "sourceUrl": "https://youtu.be/lxNUKr6-Pfk",
+  "background": {
+    "nl": "De cijfers komen uit het onderzoek in de video en zijn geen actuele supermarktprijzen. Bekijk de video en luister opnieuw naar de fragmenten bij de vragen.",
+    "ru": "Цифры относятся к исследованию в видео, а не к текущим ценам. Посмотри видео и переслушай фрагменты к вопросам.",
+    "uk": "Цифри стосуються дослідження у відео, а не поточних цін. Переглянь відео та переслухай фрагменти до запитань.",
+    "en": "Figures are from the study in the video, not current prices. Watch and revisit the sections for the questions."
+  },
+  "warmup": [
+    "Waar doe jij meestal boodschappen?",
+    "Hoe vaak ga je naar de supermarkt?",
+    "Welke producten koop je elke week?",
+    "Vergelijk je prijzen voordat je iets koopt?",
+    "Koop je liever bekende merken of goedkopere alternatieven?"
+  ],
+  "vocabulary": [
+    {
+      "term": "besparen",
+      "meanings": {
+        "nl": "minder geld uitgeven",
+        "ru": "экономить",
+        "uk": "заощаджувати",
+        "en": "save money"
+      },
+      "example": "Ik bespaar op boodschappen."
+    },
+    {
+      "term": "geld kwijt zijn aan",
+      "meanings": {
+        "nl": "geld uitgeven aan iets",
+        "ru": "тратить деньги на",
+        "uk": "витрачати гроші на",
+        "en": "spend money on"
+      },
+      "example": "Ik ben veel geld kwijt aan eten."
+    },
+    {
+      "term": "steeds duurder worden",
+      "meanings": {
+        "nl": "in prijs blijven toenemen",
+        "ru": "становиться всё дороже",
+        "uk": "ставати дедалі дорожчим",
+        "en": "keep getting more expensive"
+      },
+      "example": "Groente wordt steeds duurder."
+    },
+    {
+      "term": "het broodbeleg",
+      "meanings": {
+        "nl": "eten dat je op brood doet",
+        "ru": "начинка для бутербродов",
+        "uk": "начинка для бутербродів",
+        "en": "sandwich topping"
+      },
+      "example": "Ik koop broodbeleg voor de lunch."
+    },
+    {
+      "term": "de basisboodschappen",
+      "meanings": {
+        "nl": "gewone noodzakelijke boodschappen",
+        "ru": "основные покупки",
+        "uk": "основні покупки",
+        "en": "basic groceries"
+      },
+      "example": "Melk hoort bij mijn basisboodschappen."
+    },
+    {
+      "term": "flink",
+      "meanings": {
+        "nl": "behoorlijk veel",
+        "ru": "значительно",
+        "uk": "значно",
+        "en": "considerably"
+      },
+      "example": "De prijs is flink gestegen."
+    },
+    {
+      "term": "het prijsverschil",
+      "meanings": {
+        "nl": "het verschil tussen twee prijzen",
+        "ru": "разница в цене",
+        "uk": "різниця в ціні",
+        "en": "price difference"
+      },
+      "example": "Het prijsverschil is groot."
+    },
+    {
+      "term": "vergeleken met",
+      "meanings": {
+        "nl": "als je iets naast iets anders zet",
+        "ru": "по сравнению с",
+        "uk": "порівняно з",
+        "en": "compared with"
+      },
+      "example": "Dit is goedkoop vergeleken met vorig jaar."
+    },
+    {
+      "term": "het afwasmiddel",
+      "meanings": {
+        "nl": "middel om de vaat schoon te maken",
+        "ru": "средство для мытья посуды",
+        "uk": "засіб для миття посуду",
+        "en": "dishwashing liquid"
+      },
+      "example": "Het afwasmiddel is op."
+    },
+    {
+      "term": "stijgen",
+      "meanings": {
+        "nl": "hoger worden",
+        "ru": "расти, повышаться",
+        "uk": "зростати",
+        "en": "rise"
+      },
+      "example": "De prijzen stijgen."
+    },
+    {
+      "term": "ongemerkt",
+      "meanings": {
+        "nl": "zonder dat je het merkt",
+        "ru": "незаметно",
+        "uk": "непомітно",
+        "en": "unnoticed"
+      },
+      "example": "De kosten stijgen ongemerkt."
+    },
+    {
+      "term": "meevallen",
+      "meanings": {
+        "nl": "beter zijn dan verwacht",
+        "ru": "оказаться лучше ожидаемого",
+        "uk": "виявитися кращим за очікуване",
+        "en": "be better than expected"
+      },
+      "example": "De prijs valt mee."
+    },
+    {
+      "term": "last hebben van",
+      "meanings": {
+        "nl": "hinder ondervinden door iets",
+        "ru": "испытывать неудобства из-за",
+        "uk": "мати проблеми через",
+        "en": "be affected by"
+      },
+      "example": "Ik heb last van de hoge prijzen."
+    },
+    {
+      "term": "er nu eenmaal bij horen",
+      "meanings": {
+        "nl": "iets zijn wat je moet accepteren",
+        "ru": "быть неизбежной частью чего-либо",
+        "uk": "бути неминучою частиною чогось",
+        "en": "be part of life"
+      },
+      "example": "Soms gaat iets mis; dat hoort er nu eenmaal bij."
+    },
+    {
+      "term": "het A-merk",
+      "meanings": {
+        "nl": "een bekend merk",
+        "ru": "известный бренд",
+        "uk": "відомий бренд",
+        "en": "major brand"
+      },
+      "example": "Dit A-merk is duur."
+    },
+    {
+      "term": "het alternatief",
+      "meanings": {
+        "nl": "een andere mogelijkheid",
+        "ru": "альтернатива",
+        "uk": "альтернатива",
+        "en": "alternative"
+      },
+      "example": "Ik zoek een goedkoper alternatief."
+    },
+    {
+      "term": "duurder uit zijn",
+      "meanings": {
+        "nl": "uiteindelijk meer betalen",
+        "ru": "в итоге платить дороже",
+        "uk": "зрештою платити дорожче",
+        "en": "end up paying more"
+      },
+      "example": "In deze winkel ben ik duurder uit."
+    },
+    {
+      "term": "het maakt niet uit",
+      "meanings": {
+        "nl": "het is niet belangrijk welke keuze",
+        "ru": "не имеет значения",
+        "uk": "не має значення",
+        "en": "it does not matter"
+      },
+      "example": "Het maakt niet uit welke winkel we kiezen."
+    },
+    {
+      "term": "in de buurt",
+      "meanings": {
+        "nl": "niet ver weg",
+        "ru": "поблизости",
+        "uk": "поблизу",
+        "en": "nearby"
+      },
+      "example": "Er is een supermarkt in de buurt."
+    },
+    {
+      "term": "de uitslag",
+      "meanings": {
+        "nl": "het resultaat van een onderzoek of test",
+        "ru": "результат",
+        "uk": "результат",
+        "en": "result"
+      },
+      "example": "De uitslag van het onderzoek is bekend."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "0:00–0:19 · Wat is het hoofdonderwerp?",
+      "options": [
+        "Gezond koken",
+        "Geld besparen op boodschappen",
+        "Werken in een supermarkt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het gaat over boodschappenprijzen.",
+        "ru": "Речь о ценах на покупки.",
+        "uk": "Йдеться про ціни на покупки.",
+        "en": "It is about grocery prices."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:00–0:19 · Welke producten noemen de klanten?",
+      "options": [
+        "Broodbeleg en aardappelen",
+        "Vis en rijst",
+        "Appels en bananen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Een klant noemt broodbeleg en aardappelen.",
+        "ru": "Покупатель упоминает начинку для бутербродов и картофель.",
+        "uk": "Покупець згадує начинку для бутербродів і картоплю.",
+        "en": "A customer mentions sandwich toppings and potatoes."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:19–0:28 · Welke basisproducten worden als voorbeeld genoemd?",
+      "options": [
+        "Pasta en vlees",
+        "Melk en koffie",
+        "Eieren en rijst"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Melk en koffie zijn voorbeelden.",
+        "ru": "Молоко и кофе приведены в пример.",
+        "uk": "Молоко й кава наведені як приклади.",
+        "en": "Milk and coffee are examples."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:28–0:44 · Hoeveel duurder waren basisproducten in oktober volgens het onderzoek?",
+      "options": [
+        "10%",
+        "36%",
+        "30%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De reportage noemt 30% ten opzichte van twee jaar eerder.",
+        "ru": "В репортаже указано 30% по сравнению с двумя годами ранее.",
+        "uk": "У репортажі зазначено 30% порівняно з двома роками раніше.",
+        "en": "The report says 30% compared with two years earlier."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:36–0:50 · Welk product was 101% duurder geworden?",
+      "options": [
+        "Afwasmiddel",
+        "Koffie",
+        "Boter"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Het voorbeeld is een fles afwasmiddel.",
+        "ru": "Пример — бутылка средства для посуды.",
+        "uk": "Приклад — пляшка засобу для посуду.",
+        "en": "The example is a bottle of dishwashing liquid."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "0:50–1:10 · Welke producten vindt een klant erg duur?",
+      "options": [
+        "Thee en brood",
+        "Kaas, boter en olie",
+        "Paprika en melk"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De klant noemt kaas, boter en olie.",
+        "ru": "Покупатель называет сыр, масло и растительное масло.",
+        "uk": "Покупець називає сир, масло й олію.",
+        "en": "The customer mentions cheese, butter and oil."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:10–1:26 · Hoeveel duurder waren A-merken dan goedkopere alternatieven volgens dit onderzoek?",
+      "options": [
+        "40%",
+        "30%",
+        "53%"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "In het onderzoek was het verschil 53%.",
+        "ru": "В исследовании разница составляла 53%.",
+        "uk": "У дослідженні різниця становила 53%.",
+        "en": "The study reported a 53% difference."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:10–1:26 · Wat vindt de geïnterviewde belangrijk bij de keuze van een winkel?",
+      "options": [
+        "Dat de winkel dichtbij is",
+        "Dat de winkel groot is",
+        "Dat er alleen A-merken zijn"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De afstand is belangrijk voor deze klant.",
+        "ru": "Для покупателя важно расстояние.",
+        "uk": "Для покупця важлива відстань.",
+        "en": "Distance matters to this customer."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:26–1:34 · Welke supermarkt was volgens dit onderzoek het goedkoopst?",
+      "options": [
+        "Spar",
+        "Dirk",
+        "Albert Heijn"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Dirk was toen het goedkoopst volgens dit onderzoek.",
+        "ru": "По этому исследованию тогда дешевле всего был Dirk.",
+        "uk": "За цим дослідженням тоді найдешевшим був Dirk.",
+        "en": "Dirk was cheapest in that study."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "1:34–1:42 · Welke supermarkt was volgens dit onderzoek het duurst?",
+      "options": [
+        "Lidl",
+        "Dirk",
+        "Spar"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Spar was in dit onderzoek het duurst.",
+        "ru": "В этом исследовании самым дорогим был Spar.",
+        "uk": "У цьому дослідженні найдорожчим був Spar.",
+        "en": "Spar was most expensive in that study."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Ik wil geld … door minder te kopen.",
+      "options": [
+        "stijgen",
+        "besparen",
+        "merken"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "minder geld uitgeven",
+        "ru": "экономить",
+        "uk": "заощаджувати",
+        "en": "save money"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik ben veel geld kwijt … boodschappen.",
+      "answers": [
+        "aan"
+      ],
+      "explanation": {
+        "nl": "geld uitgeven aan iets",
+        "ru": "тратить деньги на",
+        "uk": "витрачати гроші на",
+        "en": "spend money on"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De producten kosten elke maand meer. Ze worden … .",
+      "options": [
+        "steeds goedkoper",
+        "steeds duurder",
+        "even duur"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "in prijs blijven toenemen",
+        "ru": "становиться всё дороже",
+        "uk": "ставати дедалі дорожчим",
+        "en": "keep getting more expensive"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Kaas en ham voor op brood zijn … .",
+      "options": [
+        "afwasmiddel",
+        "broodbeleg",
+        "alternatieven"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "eten dat je op brood doet",
+        "ru": "начинка для бутербродов",
+        "uk": "начинка для бутербродів",
+        "en": "sandwich topping"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Melk en brood zijn voorbeelden van … .",
+      "options": [
+        "basisboodschappen",
+        "uitslagen",
+        "prijsverschillen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "gewone noodzakelijke boodschappen",
+        "ru": "основные покупки",
+        "uk": "основні покупки",
+        "en": "basic groceries"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De prijs is behoorlijk gestegen. De prijs is … gestegen.",
+      "answers": [
+        "flink"
+      ],
+      "explanation": {
+        "nl": "behoorlijk veel",
+        "ru": "значительно",
+        "uk": "значно",
+        "en": "considerably"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De ene winkel vraagt €2 en de andere €3. Het … is €1.",
+      "options": [
+        "prijsverschil",
+        "A-merk",
+        "alternatief"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het verschil tussen twee prijzen",
+        "ru": "разница в цене",
+        "uk": "різниця в ціні",
+        "en": "price difference"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Dit is duur vergeleken … vorig jaar.",
+      "answers": [
+        "met"
+      ],
+      "explanation": {
+        "nl": "als je iets naast iets anders zet",
+        "ru": "по сравнению с",
+        "uk": "порівняно з",
+        "en": "compared with"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik was de borden met … .",
+      "options": [
+        "broodbeleg",
+        "afwasmiddel",
+        "olie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "middel om de vaat schoon te maken",
+        "ru": "средство для мытья посуды",
+        "uk": "засіб для миття посуду",
+        "en": "dishwashing liquid"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De prijzen worden hoger. Ze … .",
+      "options": [
+        "dalen",
+        "stijgen",
+        "besparen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "hoger worden",
+        "ru": "расти, повышаться",
+        "uk": "зростати",
+        "en": "rise"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik merkte de verandering niet. Het gebeurde … .",
+      "answers": [
+        "ongemerkt"
+      ],
+      "explanation": {
+        "nl": "zonder dat je het merkt",
+        "ru": "незаметно",
+        "uk": "непомітно",
+        "en": "unnoticed"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik dacht dat het €10 kostte, maar het kost €5. De prijs … .",
+      "options": [
+        "valt tegen",
+        "valt mee",
+        "stijgt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "beter zijn dan verwacht",
+        "ru": "оказаться лучше ожидаемого",
+        "uk": "виявитися кращим за очікуване",
+        "en": "be better than expected"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik heb last … de hoge prijzen.",
+      "answers": [
+        "van"
+      ],
+      "explanation": {
+        "nl": "hinder ondervinden door iets",
+        "ru": "испытывать неудобства из-за",
+        "uk": "мати проблеми через",
+        "en": "be affected by"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Soms moet je wachten. Dat hoort er nu eenmaal … .",
+      "answers": [
+        "bij"
+      ],
+      "explanation": {
+        "nl": "iets zijn wat je moet accepteren",
+        "ru": "быть неизбежной частью чего-либо",
+        "uk": "бути неминучою частиною чогось",
+        "en": "be part of life"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Een bekend merk noemen we een … .",
+      "options": [
+        "alternatief",
+        "A-merk",
+        "uitslag"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "een bekend merk",
+        "ru": "известный бренд",
+        "uk": "відомий бренд",
+        "en": "major brand"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Dit product is te duur. Ik zoek een goedkoper … .",
+      "options": [
+        "prijsverschil",
+        "alternatief",
+        "afwasmiddel"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "een andere mogelijkheid",
+        "ru": "альтернатива",
+        "uk": "альтернатива",
+        "en": "alternative"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hier betaal ik meer. Ik ben hier … uit.",
+      "options": [
+        "goedkoper",
+        "duurder",
+        "dichterbij"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "uiteindelijk meer betalen",
+        "ru": "в итоге платить дороже",
+        "uk": "зрештою платити дорожче",
+        "en": "end up paying more"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Beide winkels zijn prima. Het maakt niet … .",
+      "answers": [
+        "uit"
+      ],
+      "explanation": {
+        "nl": "het is niet belangrijk welke keuze",
+        "ru": "не имеет значения",
+        "uk": "не має значення",
+        "en": "it does not matter"
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De winkel is dichtbij. Hij is in de … .",
+      "answers": [
+        "buurt"
+      ],
+      "explanation": {
+        "nl": "niet ver weg",
+        "ru": "поблизости",
+        "uk": "поблизу",
+        "en": "nearby"
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik wil het resultaat van het onderzoek zien. Ik wil de … zien.",
+      "options": [
+        "uitslag",
+        "prijs",
+        "boodschappen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het resultaat van een onderzoek of test",
+        "ru": "результат",
+        "uk": "результат",
+        "en": "result"
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Deze melk kost €1. Die melk kost €2. Deze melk is … .",
+      "options": [
+        "goedkoper",
+        "goedkoopst",
+        "duurder"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Vergelijk twee producten met goedkoper.",
+        "ru": "Для сравнения используется goedkoper.",
+        "uk": "Для порівняння вживаємо goedkoper.",
+        "en": "Use goedkoper to compare two products."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Van alle drie winkels heeft A de laagste prijzen. A is het … .",
+      "options": [
+        "goedkoop",
+        "goedkoper",
+        "goedkoopst"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De overtreffende trap is goedkoopst.",
+        "ru": "Превосходная степень — goedkoopst.",
+        "uk": "Найвищий ступінь — goedkoopst.",
+        "en": "The superlative is goedkoopst."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Koffie is duurder … thee.",
+      "options": [
+        "als",
+        "dan",
+        "van"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Na een vergrotende trap gebruik je dan.",
+        "ru": "После сравнительной степени — dan.",
+        "uk": "Після вищого ступеня — dan.",
+        "en": "Use dan after a comparative."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Beide producten kosten €2. Ze zijn even duur … elkaar.",
+      "options": [
+        "als",
+        "dan",
+        "met"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Bij gelijkheid gebruik je even ... als.",
+        "ru": "При равенстве — even ... als.",
+        "uk": "При рівності — even ... als.",
+        "en": "Use even ... als for equality."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "De prijzen … elke maand. (stijgen)",
+      "options": [
+        "stijgt",
+        "stijgen",
+        "gestegen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Prijzen is meervoud.",
+        "ru": "Prijzen — множественное число.",
+        "uk": "Prijzen — множина.",
+        "en": "Prijzen is plural."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De prijs is gisteren … . (stijgen)",
+      "answers": [
+        "gestegen"
+      ],
+      "explanation": {
+        "nl": "Het perfectum is is gestegen.",
+        "ru": "Перфект: is gestegen.",
+        "uk": "Перфект: is gestegen.",
+        "en": "The perfect is is gestegen."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "De prijs valt gelukkig … .",
+      "answers": [
+        "mee"
+      ],
+      "explanation": {
+        "nl": "Meevallen is scheidbaar.",
+        "ru": "Meevallen — разделяемый глагол.",
+        "uk": "Meevallen — відокремлюване дієслово.",
+        "en": "Meevallen is separable."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Ik wil minder geld … . (uitgeven)",
+      "answers": [
+        "uitgeven"
+      ],
+      "explanation": {
+        "nl": "Na willen staat de infinitief.",
+        "ru": "После willen — инфинитив.",
+        "uk": "Після willen — інфінітив.",
+        "en": "Use the infinitive after willen."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vandaag … ik boodschappen. (doen)",
+      "answers": [
+        "doe"
+      ],
+      "explanation": {
+        "nl": "Na vandaag komt de persoonsvorm.",
+        "ru": "После vandaag — спрягаемый глагол.",
+        "uk": "Після vandaag — дієслово.",
+        "en": "The finite verb follows vandaag."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik koop dit merk, omdat het goedkoper … .",
+      "options": [
+        "is",
+        "zijn",
+        "ben"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "In de bijzin staat het werkwoord achteraan.",
+        "ru": "В придаточном глагол в конце.",
+        "uk": "У підрядному реченні дієслово в кінці.",
+        "en": "The verb goes at the end of the subordinate clause."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "ik / veel geld / kwijt zijn aan / boodschappen",
+      "answers": [
+        "Ik ben veel geld kwijt aan boodschappen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "deze winkel / goedkoper / zijn / dan / die winkel",
+      "answers": [
+        "Deze winkel is goedkoper dan die winkel."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "de prijzen / vorig jaar / stijgen (perfectum)",
+      "answers": [
+        "De prijzen zijn vorig jaar gestegen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "gelukkig / de prijs / meevallen",
+      "answers": [
+        "Gelukkig valt de prijs mee."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "ik / een goedkoper alternatief / zoeken",
+      "answers": [
+        "Ik zoek een goedkoper alternatief."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf twee zinnen waarin je twee winkels vergelijkt.",
+      "answers": [
+        "Winkel A is goedkoper dan winkel B. Winkel B is dichterbij."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Schrijf drie tips om minder geld uit te geven aan boodschappen.",
+      "answers": [
+        "Maak een lijstje. Vergelijk prijzen. Koop alleen wat je nodig hebt."
+      ],
+      "explanation": {
+        "nl": "Vergelijk je antwoord met het voorbeeld.",
+        "ru": "Сравни ответ с примером.",
+        "uk": "Порівняй відповідь із прикладом.",
+        "en": "Compare your answer with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Welke boodschappen vind jij tegenwoordig duur?",
+    "Wat doe je als een product te duur is?",
+    "Vertel over een aankoop waarvan de prijs meeviel.",
+    "Wat is belangrijker voor jou: afstand, prijs of kwaliteit? Waarom?",
+    "Speel een gesprek: twee vrienden kiezen een supermarkt.",
+    "Je hebt €25 voor boodschappen voor twee dagen. Maak samen een lijst.",
+    "Vergelijk twee denkbeeldige winkels: melk kost €1,20 bij A en €1,50 bij B; brood kost €2 bij A en €1,80 bij B.",
+    "Vertel in vijf zinnen wat je uit de reportage hebt geleerd."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:28 — De reportage gaat over hogere kosten voor dagelijkse boodschappen. Klanten vertellen wat ze hebben gekocht en de onderzoeker noemt prijsverschillen bij gewone producten.\n\n0:28–1:10 — De Consumentenbond vergelijkt prijzen met eerdere jaren. Afwasmiddel is een opvallend voorbeeld van een grote prijsstijging. Een klant noemt onder andere kaas en boter als dure producten.\n\n1:10–1:42 — De reportage vergelijkt bekende merken met goedkopere alternatieven en bespreekt de resultaten van een supermarktvergelijking. De genoemde rangorde en percentages horen bij het onderzoek van toen. De laatste seconden zijn niet opgenomen in de aangeleverde transcriptie."
+});
