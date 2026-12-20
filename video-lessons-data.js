@@ -6161,3 +6161,1021 @@ VIDEO_LESSONS.push({
   "transcriptAllowed": false,
   "transcriptSummary": "0:00–0:37 — Roosmarijn werkt bij Ludens en legt uit wat kinderen gedurende de dag in de opvang doen. Het kinderdagverblijf opent om half acht (7:30). Bij het brengen geven ouders de pedagogisch medewerkers belangrijke informatie over hun kind. Kinderen kunnen meteen in een speelhoek spelen of nog even samen met hun ouder lezen of een spelletje doen. Daarna nemen ze afscheid.\n\n0:37–1:05 — Zodra iedereen er is, begint de groep gezamenlijk aan de dag. Vervolgens kiezen de kinderen zelf waarmee en waar ze willen spelen. De medewerkers volgen hun interesses of organiseren een gezamenlijke activiteit. Ze gebruiken onder andere dozen met materiaal waarmee kinderen op verschillende manieren kunnen spelen. Vaak gaat de groep daarna naar buiten om te rennen, te fietsen en te klauteren.\n\n1:05–1:15 — Aan het begin van de middag lunchen de kinderen samen. Wie al zelfstandig een boterham kan smeren, mag dat zelf doen. Bij Ludens vinden ze gezond eten belangrijk. Daarom serveren ze biologisch eten.\n\n1:15–1:36 — Na de lunch is het tijd voor een middagslaapje. Ieder kind heeft een eigen bed. Kinderen die niet meer hoeven te slapen, blijven samen op de groep spelen. Na het slapen krijgen de andere kinderen tijd om rustig wakker te worden. Ze kleden zich aan en kunnen daarna alleen of met vriendjes spelen.\n\n1:36–1:53 — Later op de middag zitten de kinderen opnieuw aan tafel. Ze krijgen water of thee en rauwkost. Tegen het einde van de middag komen de ouders hun kinderen ophalen. De medewerkers vertellen met wie en waarmee het kind heeft gespeeld en wat het heeft ontdekt. Ook bespreken ze hoe het kind zich voelde: bijvoorbeeld boos, verdrietig of blij, en wat de reden daarvoor was.\n\n1:53–2:10 — De dag eindigt met een afscheid en een knuffel. Roosmarijn verwijst geïnteresseerde ouders naar de website en andere video's van Ludens."
 });
+
+VIDEO_LESSONS.push({
+  "id": "de-gemeente-leiden",
+  "published": true,
+  "level": "A2",
+  "topic": "society",
+  "grammar": [
+    "present",
+    "past",
+    "order",
+    "prepositions",
+    "articles",
+    "separable"
+  ],
+  "minutes": 50,
+  "start": 0,
+  "end": 115,
+  "youtube": "xTBS6U3hw5k",
+  "title": "De gemeente – Paspoort, rijbewijs en geboorte",
+  "description": {
+    "nl": "Leer praten over documenten en gemeentelijke diensten.",
+    "ru": "Учитесь говорить о документах и муниципальных услугах.",
+    "uk": "Навчіться говорити про документи й муніципальні послуги.",
+    "en": "Learn to discuss documents and municipal services."
+  },
+  "publisher": "Kleef & Koop",
+  "sourceUrl": "https://youtu.be/xTBS6U3hw5k",
+  "background": {
+    "nl": "Deze video is een historische aankondiging van een verhuizing in 2020. Gebruik de actuele website van je eigen gemeente voor afspraken, adressen en regels.",
+    "ru": "Это историческое объявление о переезде в 2020 году. Актуальные адреса, правила и запись проверяйте на сайте своего муниципалитета.",
+    "uk": "Це історичне оголошення про переїзд у 2020 році. Актуальні адреси, правила й запис перевіряйте на сайті своєї громади.",
+    "en": "This is a historical announcement of a move in 2020. Check your municipality's current website for appointments, addresses and rules."
+  },
+  "warmup": [
+    "In welke gemeente woon je?",
+    "Ben je wel eens bij de gemeente geweest?",
+    "Welke documenten gebruik je vaak?",
+    "Hoe maak je meestal een afspraak?",
+    "Hoe kom je bij het gemeentehuis?"
+  ],
+  "vocabulary": [
+    {
+      "term": "de gemeente",
+      "meanings": {
+        "nl": "lokaal bestuur",
+        "ru": "муниципалитет",
+        "uk": "муніципалітет",
+        "en": "municipality"
+      },
+      "example": "Ik bel de gemeente."
+    },
+    {
+      "term": "het stadskantoor",
+      "meanings": {
+        "nl": "kantoor van de gemeente",
+        "ru": "муниципальный офис",
+        "uk": "муніципальний офіс",
+        "en": "municipal office"
+      },
+      "example": "Ik ga naar het stadskantoor."
+    },
+    {
+      "term": "het paspoort",
+      "meanings": {
+        "nl": "officieel reisdocument",
+        "ru": "паспорт",
+        "uk": "паспорт",
+        "en": "passport"
+      },
+      "example": "Mijn paspoort is geldig."
+    },
+    {
+      "term": "verlengen",
+      "meanings": {
+        "nl": "langer geldig maken",
+        "ru": "продлевать",
+        "uk": "продовжувати",
+        "en": "renew, extend"
+      },
+      "example": "Ik wil mijn paspoort verlengen."
+    },
+    {
+      "term": "het rijbewijs",
+      "meanings": {
+        "nl": "document waarmee je mag autorijden",
+        "ru": "водительские права",
+        "uk": "водійське посвідчення",
+        "en": "driving licence"
+      },
+      "example": "Ik haal mijn rijbewijs op."
+    },
+    {
+      "term": "slagen voor",
+      "meanings": {
+        "nl": "een examen met succes afleggen",
+        "ru": "сдать экзамен",
+        "uk": "скласти іспит",
+        "en": "pass an exam"
+      },
+      "example": "Zij is geslaagd voor haar rijexamen."
+    },
+    {
+      "term": "ophalen",
+      "meanings": {
+        "nl": "iets of iemand ergens komen halen",
+        "ru": "забирать",
+        "uk": "забирати",
+        "en": "pick up"
+      },
+      "example": "Morgen haal ik mijn document op."
+    },
+    {
+      "term": "de geboorte",
+      "meanings": {
+        "nl": "het geboren worden",
+        "ru": "рождение",
+        "uk": "народження",
+        "en": "birth"
+      },
+      "example": "Ze vieren de geboorte van hun kind."
+    },
+    {
+      "term": "aangifte doen van",
+      "meanings": {
+        "nl": "iets officieel melden",
+        "ru": "официально заявлять, регистрировать",
+        "uk": "офіційно повідомляти, реєструвати",
+        "en": "officially report, register"
+      },
+      "example": "Ze doen aangifte van de geboorte."
+    },
+    {
+      "term": "terechtkunnen",
+      "meanings": {
+        "nl": "ergens hulp of een dienst kunnen krijgen",
+        "ru": "иметь возможность обратиться",
+        "uk": "мати можливість звернутися",
+        "en": "be able to go somewhere for help"
+      },
+      "example": "Waar kan ik terecht voor informatie?"
+    },
+    {
+      "term": "de balie",
+      "meanings": {
+        "nl": "plek waar een medewerker bezoekers helpt",
+        "ru": "стойка обслуживания",
+        "uk": "стійка обслуговування",
+        "en": "service desk"
+      },
+      "example": "Meld u bij de balie."
+    },
+    {
+      "term": "de dienstverlening",
+      "meanings": {
+        "nl": "het aanbieden van diensten",
+        "ru": "предоставление услуг",
+        "uk": "надання послуг",
+        "en": "service provision"
+      },
+      "example": "De gemeente verbetert haar dienstverlening."
+    },
+    {
+      "term": "bereikbaar",
+      "meanings": {
+        "nl": "gemakkelijk te bereiken",
+        "ru": "доступный, до которого легко добраться",
+        "uk": "доступний",
+        "en": "accessible"
+      },
+      "example": "Het kantoor is goed bereikbaar."
+    },
+    {
+      "term": "de locatie",
+      "meanings": {
+        "nl": "de plek waar iets is",
+        "ru": "местоположение",
+        "uk": "місце розташування",
+        "en": "location"
+      },
+      "example": "Wat is de nieuwe locatie?"
+    },
+    {
+      "term": "het gebouw",
+      "meanings": {
+        "nl": "bouwwerk met muren en een dak",
+        "ru": "здание",
+        "uk": "будівля",
+        "en": "building"
+      },
+      "example": "Het gebouw staat naast het station."
+    },
+    {
+      "term": "het inkomen",
+      "meanings": {
+        "nl": "geld dat iemand ontvangt",
+        "ru": "доход",
+        "uk": "дохід",
+        "en": "income"
+      },
+      "example": "Mijn inkomen is veranderd."
+    },
+    {
+      "term": "gelden voor",
+      "meanings": {
+        "nl": "van toepassing zijn op",
+        "ru": "распространяться на",
+        "uk": "поширюватися на",
+        "en": "apply to"
+      },
+      "example": "Deze regel geldt voor iedereen."
+    },
+    {
+      "term": "vanaf",
+      "meanings": {
+        "nl": "met ingang van een bepaald moment",
+        "ru": "начиная с",
+        "uk": "починаючи з",
+        "en": "from, starting on"
+      },
+      "example": "Vanaf maandag ben ik vrij."
+    },
+    {
+      "term": "van harte welkom",
+      "meanings": {
+        "nl": "heel welkom",
+        "ru": "сердечно рады видеть",
+        "uk": "щиро раді бачити",
+        "en": "very welcome"
+      },
+      "example": "U bent van harte welkom."
+    },
+    {
+      "term": "onthouden",
+      "meanings": {
+        "nl": "niet vergeten",
+        "ru": "запоминать",
+        "uk": "запам’ятовувати",
+        "en": "remember"
+      },
+      "example": "Ik onthoud het adres."
+    }
+  ],
+  "questions": [
+    {
+      "type": "choice",
+      "prompt": "Over welke gemeente gaat de video?",
+      "options": [
+        "Utrecht",
+        "Leiden",
+        "Rotterdam"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het gaat over Leiden.",
+        "ru": "Речь о Лейдене.",
+        "uk": "Йдеться про Лейден.",
+        "en": "It is about Leiden."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat verandert er volgens de video?",
+      "options": [
+        "De gemeente krijgt een nieuw stadskantoor",
+        "Het station sluit",
+        "De rijexamens stoppen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De gemeentelijke balies verhuizen.",
+        "ru": "Муниципальные стойки обслуживания переезжают.",
+        "uk": "Муніципальні стійки обслуговування переїжджають.",
+        "en": "The municipal service desks move."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welk document noemen ze bij de vakantie?",
+      "options": [
+        "Een diploma",
+        "Een huurcontract",
+        "Een paspoort"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De reizigers hebben paspoorten nodig.",
+        "ru": "Путешественникам нужны паспорта.",
+        "uk": "Мандрівникам потрібні паспорти.",
+        "en": "The travellers need passports."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat kun je na het slagen voor je rijexamen ophalen?",
+      "options": [
+        "Een rijbewijs",
+        "Een treinkaartje",
+        "Een schoolboek"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Je kunt je rijbewijs ophalen.",
+        "ru": "Можно забрать водительские права.",
+        "uk": "Можна забрати водійське посвідчення.",
+        "en": "You can collect your driving licence."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waarvoor kunnen ouders van een pasgeboren kind terecht?",
+      "options": [
+        "Een rijles",
+        "Aangifte van geboorte",
+        "Een vakantie boeken"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "De gemeente verzorgt de geboorteaangifte.",
+        "ru": "В муниципалитете регистрируют рождение.",
+        "uk": "У муніципалітеті реєструють народження.",
+        "en": "The municipality handles birth registration."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Hoe heet het gebouw van het nieuwe stadskantoor in de video?",
+      "options": [
+        "Centrum",
+        "Ludens",
+        "Level"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Het gebouw heet Level.",
+        "ru": "Здание называется Level.",
+        "uk": "Будівля називається Level.",
+        "en": "The building is called Level."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waar ligt het gebouw volgens de video?",
+      "options": [
+        "Naast het centraal station",
+        "Naast een zwembad",
+        "Buiten de stad"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Het ligt bij het centraal station.",
+        "ru": "Оно рядом с центральным вокзалом.",
+        "uk": "Воно поруч із центральним вокзалом.",
+        "en": "It is next to the central station."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke andere dienstverlening wordt genoemd?",
+      "options": [
+        "Sport en muziek",
+        "Werk en inkomen",
+        "Reizen en hotels"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Werk en inkomen worden ook genoemd.",
+        "ru": "Также упоминаются работа и доход.",
+        "uk": "Також згадуються робота й дохід.",
+        "en": "Work and income services are also mentioned."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Welke bank wordt genoemd?",
+      "options": [
+        "Een voedselbank",
+        "Een commerciële bank",
+        "De stadsbank"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "De stadsbank hoort bij de genoemde diensten.",
+        "ru": "Среди услуг упоминается городской банк.",
+        "uk": "Серед послуг згадується міський банк.",
+        "en": "The municipal bank is mentioned."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Vanaf welke datum was het nieuwe kantoor volgens de aankondiging open?",
+      "options": [
+        "6 januari 2020",
+        "6 juni 2020",
+        "1 januari 2021"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "De aangekondigde datum is 6 januari 2020.",
+        "ru": "Объявленная дата — 6 января 2020 года.",
+        "uk": "Оголошена дата — 6 січня 2020 року.",
+        "en": "The announced date is 6 January 2020."
+      }
+    }
+  ],
+  "review": [
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de gemeente'?",
+      "options": [
+        "lokaal bestuur",
+        "het geboren worden",
+        "de plek waar iets is"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "de gemeente: lokaal bestuur.",
+        "ru": "de gemeente — муниципалитет.",
+        "uk": "de gemeente — муніципалітет.",
+        "en": "de gemeente — municipality."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het stadskantoor'?",
+      "options": [
+        "iets officieel melden",
+        "bouwwerk met muren en een dak",
+        "kantoor van de gemeente"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "het stadskantoor: kantoor van de gemeente.",
+        "ru": "het stadskantoor — муниципальный офис.",
+        "uk": "het stadskantoor — муніципальний офіс.",
+        "en": "het stadskantoor — municipal office."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het paspoort'?",
+      "options": [
+        "geld dat iemand ontvangt",
+        "officieel reisdocument",
+        "ergens hulp of een dienst kunnen krijgen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "het paspoort: officieel reisdocument.",
+        "ru": "het paspoort — паспорт.",
+        "uk": "het paspoort — паспорт.",
+        "en": "het paspoort — passport."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: langer geldig maken.",
+      "answers": [
+        "verlengen"
+      ],
+      "explanation": {
+        "nl": "verlengen: langer geldig maken.",
+        "ru": "verlengen — продлевать.",
+        "uk": "verlengen — продовжувати.",
+        "en": "verlengen — renew, extend."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: document waarmee je mag autorijden.",
+      "answers": [
+        "het rijbewijs",
+        "rijbewijs"
+      ],
+      "explanation": {
+        "nl": "het rijbewijs: document waarmee je mag autorijden.",
+        "ru": "het rijbewijs — водительские права.",
+        "uk": "het rijbewijs — водійське посвідчення.",
+        "en": "het rijbewijs — driving licence."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'slagen voor'?",
+      "options": [
+        "heel welkom",
+        "een examen met succes afleggen",
+        "gemakkelijk te bereiken"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "slagen voor: een examen met succes afleggen.",
+        "ru": "slagen voor — сдать экзамен.",
+        "uk": "slagen voor — скласти іспит.",
+        "en": "slagen voor — pass an exam."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'ophalen'?",
+      "options": [
+        "iets of iemand ergens komen halen",
+        "de plek waar iets is",
+        "niet vergeten"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "ophalen: iets of iemand ergens komen halen.",
+        "ru": "ophalen — забирать.",
+        "uk": "ophalen — забирати.",
+        "en": "ophalen — pick up."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de geboorte'?",
+      "options": [
+        "bouwwerk met muren en een dak",
+        "lokaal bestuur",
+        "het geboren worden"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "de geboorte: het geboren worden.",
+        "ru": "de geboorte — рождение.",
+        "uk": "de geboorte — народження.",
+        "en": "de geboorte — birth."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: iets officieel melden.",
+      "answers": [
+        "aangifte doen van"
+      ],
+      "explanation": {
+        "nl": "aangifte doen van: iets officieel melden.",
+        "ru": "aangifte doen van — официально заявлять, регистрировать.",
+        "uk": "aangifte doen van — офіційно повідомляти, реєструвати.",
+        "en": "aangifte doen van — officially report, register."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: ergens hulp of een dienst kunnen krijgen.",
+      "answers": [
+        "terechtkunnen"
+      ],
+      "explanation": {
+        "nl": "terechtkunnen: ergens hulp of een dienst kunnen krijgen.",
+        "ru": "terechtkunnen — иметь возможность обратиться.",
+        "uk": "terechtkunnen — мати можливість звернутися.",
+        "en": "terechtkunnen — be able to go somewhere for help."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de balie'?",
+      "options": [
+        "met ingang van een bepaald moment",
+        "langer geldig maken",
+        "plek waar een medewerker bezoekers helpt"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "de balie: plek waar een medewerker bezoekers helpt.",
+        "ru": "de balie — стойка обслуживания.",
+        "uk": "de balie — стійка обслуговування.",
+        "en": "de balie — service desk."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'de dienstverlening'?",
+      "options": [
+        "document waarmee je mag autorijden",
+        "het aanbieden van diensten",
+        "heel welkom"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "de dienstverlening: het aanbieden van diensten.",
+        "ru": "de dienstverlening — предоставление услуг.",
+        "uk": "de dienstverlening — надання послуг.",
+        "en": "de dienstverlening — service provision."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'bereikbaar'?",
+      "options": [
+        "gemakkelijk te bereiken",
+        "niet vergeten",
+        "een examen met succes afleggen"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "bereikbaar: gemakkelijk te bereiken.",
+        "ru": "bereikbaar — доступный, до которого легко добраться.",
+        "uk": "bereikbaar — доступний.",
+        "en": "bereikbaar — accessible."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: de plek waar iets is.",
+      "answers": [
+        "de locatie",
+        "locatie"
+      ],
+      "explanation": {
+        "nl": "de locatie: de plek waar iets is.",
+        "ru": "de locatie — местоположение.",
+        "uk": "de locatie — місце розташування.",
+        "en": "de locatie — location."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: bouwwerk met muren en een dak.",
+      "answers": [
+        "het gebouw",
+        "gebouw"
+      ],
+      "explanation": {
+        "nl": "het gebouw: bouwwerk met muren en een dak.",
+        "ru": "het gebouw — здание.",
+        "uk": "het gebouw — будівля.",
+        "en": "het gebouw — building."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'het inkomen'?",
+      "options": [
+        "geld dat iemand ontvangt",
+        "officieel reisdocument",
+        "iets officieel melden"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "het inkomen: geld dat iemand ontvangt.",
+        "ru": "het inkomen — доход.",
+        "uk": "het inkomen — дохід.",
+        "en": "het inkomen — income."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'gelden voor'?",
+      "options": [
+        "langer geldig maken",
+        "ergens hulp of een dienst kunnen krijgen",
+        "van toepassing zijn op"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "gelden voor: van toepassing zijn op.",
+        "ru": "gelden voor — распространяться на.",
+        "uk": "gelden voor — поширюватися на.",
+        "en": "gelden voor — apply to."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Wat betekent 'vanaf'?",
+      "options": [
+        "plek waar een medewerker bezoekers helpt",
+        "met ingang van een bepaald moment",
+        "document waarmee je mag autorijden"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "vanaf: met ingang van een bepaald moment.",
+        "ru": "vanaf — начиная с.",
+        "uk": "vanaf — починаючи з.",
+        "en": "vanaf — from, starting on."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: heel welkom.",
+      "answers": [
+        "van harte welkom"
+      ],
+      "explanation": {
+        "nl": "van harte welkom: heel welkom.",
+        "ru": "van harte welkom — сердечно рады видеть.",
+        "uk": "van harte welkom — щиро раді бачити.",
+        "en": "van harte welkom — very welcome."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Schrijf het Nederlandse woord of de uitdrukking: niet vergeten.",
+      "answers": [
+        "onthouden"
+      ],
+      "explanation": {
+        "nl": "onthouden: niet vergeten.",
+        "ru": "onthouden — запоминать.",
+        "uk": "onthouden — запам’ятовувати.",
+        "en": "onthouden — remember."
+      }
+    }
+  ],
+  "grammarExercises": [
+    {
+      "type": "choice",
+      "prompt": "Ik ___ morgen mijn rijbewijs ___.",
+      "options": [
+        "haal / op",
+        "op / haal",
+        "halen / op"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Ophalen is scheidbaar.",
+        "ru": "Ophalen — разделяемый глагол.",
+        "uk": "Ophalen — відокремлюване дієслово.",
+        "en": "Ophalen is separable."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Waar ___ ik mijn paspoort verlengen?",
+      "options": [
+        "moeten",
+        "kan",
+        "kunnen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Bij ik gebruik je kan of kun.",
+        "ru": "С ik используется kan или kun.",
+        "uk": "З ik вживаємо kan або kun.",
+        "en": "Use kan or kun with ik."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Als ik geslaagd ben, ___",
+      "options": [
+        "ik haal mijn rijbewijs op.",
+        "mijn rijbewijs ik haal op.",
+        "haal ik mijn rijbewijs op."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Na de bijzin komt de persoonsvorm.",
+        "ru": "После придаточного идёт глагол.",
+        "uk": "Після підрядного речення йде дієслово.",
+        "en": "The finite verb follows the subordinate clause."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Het kantoor ligt ___ het station.",
+      "options": [
+        "naast",
+        "tijdens",
+        "vanaf"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": {
+        "nl": "Naast geeft een plaats aan.",
+        "ru": "Naast означает рядом с.",
+        "uk": "Naast означає поруч із.",
+        "en": "Naast means next to."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "Ik ben gisteren ___ voor mijn examen.",
+      "options": [
+        "slagen",
+        "geslaagd",
+        "geslagen"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": {
+        "nl": "Het voltooid deelwoord van slagen is geslaagd.",
+        "ru": "Причастие slagen — geslaagd.",
+        "uk": "Дієприкметник slagen — geslaagd.",
+        "en": "The participle of slagen is geslaagd."
+      }
+    },
+    {
+      "type": "choice",
+      "prompt": "___ maandag is het kantoor open.",
+      "options": [
+        "Naast",
+        "Onder",
+        "Vanaf"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": {
+        "nl": "Vanaf geeft het begin aan.",
+        "ru": "Vanaf обозначает начало периода.",
+        "uk": "Vanaf позначає початок періоду.",
+        "en": "Vanaf indicates a starting point."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Ik heb mijn rijbewijs ___ (ophalen).",
+      "answers": [
+        "opgehaald"
+      ],
+      "explanation": {
+        "nl": "Ophalen wordt opgehaald.",
+        "ru": "Причастие — opgehaald.",
+        "uk": "Дієприкметник — opgehaald.",
+        "en": "The participle is opgehaald."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Morgen ___ ik naar de gemeente. (gaan)",
+      "answers": [
+        "ga"
+      ],
+      "explanation": {
+        "nl": "Na morgen komt de persoonsvorm.",
+        "ru": "После morgen идёт глагол.",
+        "uk": "Після morgen йде дієслово.",
+        "en": "After morgen comes the finite verb."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul het lidwoord in: ___ paspoort.",
+      "answers": [
+        "het"
+      ],
+      "explanation": {
+        "nl": "Het is het paspoort.",
+        "ru": "Артикль het.",
+        "uk": "Артикль het.",
+        "en": "The article is het."
+      }
+    },
+    {
+      "type": "input",
+      "prompt": "Vul in: Deze regel geldt ___ iedereen.",
+      "answers": [
+        "voor"
+      ],
+      "explanation": {
+        "nl": "De vaste combinatie is gelden voor.",
+        "ru": "Устойчивое сочетание — gelden voor.",
+        "uk": "Стале сполучення — gelden voor.",
+        "en": "The fixed expression is gelden voor."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "type": "model",
+      "prompt": "Vraag beleefd waar je een paspoort kunt aanvragen.",
+      "answers": [
+        "Kunt u mij vertellen waar ik een paspoort kan aanvragen?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin met ophalen.",
+      "answers": [
+        "Ik haal morgen mijn rijbewijs op."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin met geslaagd voor.",
+      "answers": [
+        "Ik ben geslaagd voor mijn rijexamen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Vraag naar de locatie van het stadskantoor.",
+      "answers": [
+        "Waar is het stadskantoor?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Gebruik vanaf in een zin.",
+      "answers": [
+        "Vanaf maandag kan ik langskomen."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Maak een zin met terechtkunnen.",
+      "answers": [
+        "Waar kan ik terecht voor informatie?"
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    },
+    {
+      "type": "model",
+      "prompt": "Vertel in het perfectum wat je gisteren bij de gemeente hebt gedaan.",
+      "answers": [
+        "Ik heb gisteren mijn paspoort opgehaald."
+      ],
+      "explanation": {
+        "nl": "Vergelijk met het voorbeeld.",
+        "ru": "Сравните с примером.",
+        "uk": "Порівняйте з прикладом.",
+        "en": "Compare with the example."
+      }
+    }
+  ],
+  "repeat": [],
+  "discussion": [
+    "Je paspoort is bijna verlopen. Wat vraag je aan de gemeente?",
+    "Je wilt een afspraak maken. Speel een telefoongesprek met een medewerker.",
+    "Je hebt je rijexamen gehaald. Vraag hoe je je rijbewijs kunt aanvragen en ophalen.",
+    "Je zoekt het stadskantoor. Vraag iemand de weg.",
+    "Een vriend heeft een baby gekregen. Welke informatie zou hij bij de gemeente moeten vragen?",
+    "Welke diensten van de gemeente zijn voor jou belangrijk?",
+    "Je begrijpt de medewerker niet. Hoe vraag je om een eenvoudige uitleg?",
+    "Schrijf een kort bericht aan de gemeente waarin je vraagt welke documenten je moet meenemen naar je afspraak."
+  ],
+  "transcriptAllowed": false,
+  "transcriptSummary": "0:00–0:25 — In deze oude aankondiging vertelt de gemeente Leiden over een verandering in haar dienstverlening. In de eerste situatie staan mensen op het punt om op vakantie te gaan. Ze hebben hun paspoorten bij zich. Ze krijgen te horen dat ze voor het vernieuwen van hun paspoort in de toekomst naar het nieuwe stadskantoor kunnen gaan.\n\n0:29–0:46 — De tweede situatie gaat over een rijexamen. Iemand heeft het examen achter de rug en wacht op de uitslag. De boodschap is dat wie slaagt, het rijbewijs bij het nieuwe stadskantoor kan ophalen.\n\n0:50–1:13 — De derde situatie gaat over een pasgeboren kind. De ouders krijgen informatie over de geboorteaangifte. Ook voor het officieel registreren van de geboorte kunnen zij bij het nieuwe stadskantoor terecht.\n\n1:13–1:38 — De gemeente brengt haar balies samen op een locatie die gemakkelijk te bereiken is. Volgens de aankondiging komt het stadskantoor in gebouw Level, naast het centraal station van Leiden. De verhuizing betreft niet alleen paspoorten, rijbewijzen en geboorteaangiften, maar ook diensten voor werk en inkomen en de stadsbank.\n\n1:38–1:55 — De aangekondigde openingsdatum is 6 januari 2020. Vanaf die datum zijn bezoekers welkom in het nieuwe kantoor. Let op: dit is informatie uit een historische video, geen actuele bevestiging van het adres of de dienstverlening."
+});
