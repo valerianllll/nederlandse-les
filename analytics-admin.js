@@ -26,7 +26,7 @@ async function ensureToken(){if(!session)throw Error('Необходимо во�
   return session.access_token;
 }
 async function access(){const token=await ensureToken();return await api('/rest/v1/rpc/nl_analytics_access',{method:'POST',token,body:{}})===true}
-function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
+function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';by('traffic-data').innerHTML='';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
 function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false;by('logout').hidden=false;by('login-password').value='';status(loginStatus,'')}
 async function openDashboard(){if(await access()){showDashboard();await load()}else{storeSession(null);showLogin('У этого аккаунта нет доступа к аналитике. Войди с разрешённым email.');}}
 async function signIn(e){e?.preventDefault();if(!configured()){status(loginStatus,'База данных ещё не подключена.',true);return}
@@ -132,6 +132,39 @@ async function markVideoReviewed(id,btn){
  try{const token=await ensureToken();await api('/rest/v1/nl_video_submissions?submission_id=eq.'+encodeURIComponent(id),{method:'PATCH',token,body:{reviewed_at:reviewed}});if(seq===requestSeq){r.reviewed_at=reviewed;renderVideoReviews()}}
  catch{if(seq===requestSeq)status(by('video-review-status'),'Статус не сохранён. Попробуй ещё раз.',true);btn.disabled=false}
 }
+async function loadTraffic(token,seq){
+  const el=by('traffic-status');status(el,'Загрузка посещаемости…');
+  try{
+    const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const today=parts.year+'-'+parts.month+'-'+parts.day;
+    const p=new URLSearchParams({select:'id,day,page,source',order:'id.asc',limit:'500'});
+    if(currentRange==='custom'){
+      if(dateFrom)p.append('day','gte.'+dateFrom);
+      if(dateTo)p.append('day','lte.'+dateTo);
+    }else if(currentRange!=='all'){
+      const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-Number(currentRange)+1);
+      p.append('day','gte.'+d.toISOString().slice(0,10));
+    }
+    const pages=new Map(),sources=new Map(),days=new Map();let total=0,entries=0,last=null;
+    for(;;){
+      if(last!==null)p.set('id','gt.'+last);
+      const data=await api('/rest/v1/nl_page_views?'+p.toString(),{token});
+      if(seq!==requestSeq)return;
+      if(!Array.isArray(data))throw Error('Invalid traffic response');
+      for(const row of data){
+        total++;pages.set(row.page,(pages.get(row.page)||0)+1);days.set(row.day,(days.get(row.day)||0)+1);
+        if(!['internal','repeat'].includes(row.source)){entries++;sources.set(row.source,(sources.get(row.source)||0)+1);}
+      }
+      if(data.length<500)break;
+      last=data[data.length-1].id;
+    }
+    const names={direct:'Прямой / неизвестно',telegram:'Telegram',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',search:'Поиск',other:'Другие сайты'};
+    const listing=(m,max,limit,label)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,limit).map(([k,n])=>bar(label(k),max?100*n/max:0,fmt(n))).join('');
+    const recent=[...days].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14).reverse();
+    by('traffic-data').innerHTML='<div class="metrics-grid">'+metric('Просмотры страниц',fmt(total),'Включая повторные загрузки')+metric('Приблизительные входы',fmt(entries),'Не уникальные люди')+metric('Переходы из Telegram',fmt(sources.get('telegram')||0),'Только определяемые переходы')+metric('Просмотры сегодня',fmt(days.get(today)||0),'В пределах выбранного периода')+'</div>'+
+      (total?'<div class="analytics-grid"><section class="stack"><h3>Популярные страницы</h3>'+listing(pages,total,12,k=>k==='home'?'Главная':k)+'</section><section class="stack"><h3>Источники входов</h3>'+(entries?listing(sources,entries,9,k=>names[k]||k):empty('Нет определённых входов'))+'</section></div><section class="stack"><h3>Просмотры по дням</h3>'+recent.map(([k,n])=>bar(k,100*n/Math.max(...recent.map(x=>x[1])),fmt(n))).join('')+'</section>':empty('Пока нет зарегистрированных просмотров за этот период.'));
+    status(el,'Часть переходов скрывает источник; просмотры без JavaScript или с DNT/GPC не учитываются. Данные не защищены от искусственных запросов.');
+  }catch(e){if(seq===requestSeq){by('traffic-data').innerHTML='';status(el,'Не удалось загрузить посещаемость. Остальная аналитика работает отдельно.',true);}}
+}
 async function load(){
   const seq=++requestSeq;loading=true;by('refresh').disabled=true;by('export').disabled=true;status(dataStatus,'Загружаем результаты…');
   try{
@@ -146,7 +179,7 @@ async function load(){
     let collected=[],offset=0;
     for(;;){params.set('offset',String(offset));const page=await api('/rest/v1/nl_test_results?'+params.toString(),{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid response');collected.push(...page);if(page.length<500)break;offset+=page.length;}
     if(seq!==requestSeq)return;
-    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
+    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq),loadTraffic(token,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
   }catch(e){if(seq!==requestSeq)return;
     if(e.status===401||e.status===403){storeSession(null);showLogin('Сессия истекла или доступ ограничен. Войди снова.')}
     else {status(dataStatus,'Не удалось загрузить данные. Попробуй обновить страницу.',true);if(!loaded){rows=[];renderOverview();renderDetails()}}

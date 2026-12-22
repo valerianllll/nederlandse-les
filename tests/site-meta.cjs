@@ -18,7 +18,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('rel="image_src" href="'+site+'assets/share-v2-'+l+'.jpg"'));
     assert(html.includes('name="twitter:card" content="summary_large_image"'));
     for(const k of ['ru','nl','uk','en'])assert(html.includes('hreflang="'+k+'" href="'+site+route(k,a)+'"'));
-    assert(html.includes('styles.css?v=20'));
+    assert(html.includes('styles.css?v=21'));
     const ix=languages.indexOf(l);
     assert(html.includes(words.audienceTitle[ix]), 'missing localized audience '+l);
     for(const item of words.audience[ix])assert(html.includes(item), 'missing audience item '+l);
@@ -28,7 +28,7 @@ for(const l of ['ru','nl','uk','en']){
     assert(html.includes('<h1>'));assert(html.includes('Nederlandse Les'));assert(!html.includes('@gmail.com'));
     const base=html.match(/<base id="site-base" href="([^"]+)"/)[1];
     assert.equal(path.resolve(root,route(l,a),base),root);
-    if(a){assert(!html.includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('study-cards.js?v=2'));assert(html.includes('study.js?v=12'));assert(html.includes('study-links.css?v=5'));assert(!html.includes('study-lexicon.js?v=1'));assert(!html.includes('vocabulary-a1-b1-001.js?v=1'));assert(!html.includes('vocabulary-a1-b1-002.js?v=1'));assert(!html.includes('vocabulary-a1-b1-003.js?v=1'));assert(!html.includes('vocabulary-a1-b1-004.js?v=1'));assert(!html.includes('vocabulary-a1-b1-005.js?v=1'));assert(!html.includes('vocabulary-a1-b1-006.js?v=1'));assert(!html.includes('vocabulary-a1-b1-007.js?v=1'));assert(html.includes('choice-glossary.js?v=1'));assert(html.includes('demo.js?v=6'));assert(html.includes('app.js?v=27'));assert(html.includes('winter.css?v=1'));assert(html.includes('video-lessons.css?v=3'));assert(!/video-lessons-data\.js\?v=\d+/.test(html));assert(/video-lessons\.js\?v=\d+/.test(html));assert(html.includes('translations.js?v=12'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}
+    if(a){assert(!html.replace(/<script defer src="(?:analytics-config\.js\?v=5|traffic\.js\?v=1)"><\/script>/g,'').includes('<script'));assert(html.includes('demo=1'));}else{assert(html.includes('study-cards.js?v=2'));assert(html.includes('study.js?v=12'));assert(html.includes('study-links.css?v=5'));assert(!html.includes('study-lexicon.js?v=1'));assert(!html.includes('vocabulary-a1-b1-001.js?v=1'));assert(!html.includes('vocabulary-a1-b1-002.js?v=1'));assert(!html.includes('vocabulary-a1-b1-003.js?v=1'));assert(!html.includes('vocabulary-a1-b1-004.js?v=1'));assert(!html.includes('vocabulary-a1-b1-005.js?v=1'));assert(!html.includes('vocabulary-a1-b1-006.js?v=1'));assert(!html.includes('vocabulary-a1-b1-007.js?v=1'));assert(html.includes('choice-glossary.js?v=1'));assert(html.includes('demo.js?v=6'));assert(html.includes('app.js?v=27'));assert(html.includes('winter.css?v=1'));assert(html.includes('video-lessons.css?v=3'));assert(!/video-lessons-data\.js\?v=\d+/.test(html));assert(/video-lessons\.js\?v=\d+/.test(html));assert(html.includes('translations.js?v=12'));assert(html.includes('id="desktop-languages"'));for(const code of ['nl','ru','uk','en'])assert(html.includes('data-lang="'+code+'"'));assert(html.includes('id="lang"'));}
     for(const m of html.matchAll(/(?:src|href)="([^"]+)"/g)){
       const raw=m[1];if(raw.startsWith('http')||raw===base)continue;
       const clean=raw.split('?')[0];if(clean)assert(fs.existsSync(path.resolve(root,clean)),raw);
@@ -50,7 +50,7 @@ for(const l of languages){
    assert.equal(path.resolve(root,prefix,kind,base),root);
    if(kind==='dictionary/'||kind==='practice/'){
      assert(html.includes('<html lang="'+l+'">'));
-     assert(!html.includes('<script'));
+     assert(!html.replace(/<script defer src="(?:analytics-config\.js\?v=5|traffic\.js\?v=1)"><\/script>/g,'').includes('<script'));
      assert(html.includes('property="og:image" content="'+site+'assets/share-study.jpg"'));
      assert(html.includes('name="description" content="'));
      assert(html.includes('name="twitter:image" content="'+site+'assets/share-study.jpg"'));

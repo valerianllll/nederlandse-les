@@ -86,6 +86,7 @@ def build(root,site,D,route,link,head,header,footer):
         if app:
             home=(root/r(l)/'index.html').read_text(encoding='utf-8')
             scripts=''.join(re.findall(r'<(?:script defer src="[^"]+"></script>|link rel="stylesheet" href="(?:study-links|video-lessons|winter)\.css[^"]*">)',home))
+            scripts=re.sub(r'<script defer src="(?:analytics-config\.js|traffic\.js)[^"]*"></script>','',scripts)
             html=meta(l,k,t,desc)+scripts+'</head><body data-route-lang="'+l+'" '+attr+'>'+header(l,False)+'<main id="app" tabindex="-1"><section class="panel stack static-entry">'+content+'</section></main>'+footer(l,False)+'<div id="toast" role="status" aria-live="polite" hidden></div></body></html>'
         else:
             html=meta(l,k,t,desc)+'</head><body class="about-page learn-page">'+header(l,k)+'<main class="methodology"><div class="stack">'+nav(l)+content+'</div></main>'+footer(l,k)+'</body></html>'
