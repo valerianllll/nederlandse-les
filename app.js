@@ -9,7 +9,7 @@ const runKey=singleLevel===null?KEY:KEY+'-single-'+['A1','A2','B1','B2'][singleL
 const rotationKey=singleLevel===null?FORM_KEY:FORM_KEY+'-single-'+singleLevel;
 let lang='ru', storageOK=true, restoreFailed=false, state=null, rotation=[-1,-1,-1,-1], view='home', tickAt=null, toastTimer;
 let analyticsPreference=false, mapOpen=null;
-const analyticsBusy=new Set(),analyticsErrors=new Set(),feedbackBusy=new Set();
+const flowFinalBusy=new Set(),analyticsBusy=new Set(),analyticsErrors=new Set(),feedbackBusy=new Set();
 const tr=(key)=>WORDS[key]?.[LANGS.indexOf(lang)]??key;
 const esc=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const count=(a)=>a.filter(x=>x!==null).length;
@@ -28,7 +28,7 @@ function decision(correct,attempt,level){
   return 'result';
 }
 function nextVariant(level){const v=(rotation[level]+1)%3;rotation[level]=v;return v}
-function fresh(){const level=singleLevel??0;return {version:4,variant:nextVariant(level),level,pos:0,attempt:1,answers:newAnswers(),history:[],remaining:MAX_TIME,screen:'test',reason:null,analytics:singleLevel===null?NLAnalytics.newRun(analyticsPreference):null}}
+function fresh(){const level=singleLevel??0;return {version:4,variant:nextVariant(level),level,pos:0,attempt:1,answers:newAnswers(),history:[],remaining:MAX_TIME,screen:'test',reason:null,analytics:NLAnalytics.newRun(analyticsPreference)}}
 const validVariant=v=>Number.isInteger(v)&&v>=0&&v<3;
 function migrate(s){
   if(s?.version===3&&Array.isArray(s.history))return {...s,version:4,variant:0,history:s.history.map(h=>({...h,variant:0}))};
@@ -47,7 +47,7 @@ function load(){
     const raw=localStorage.getItem(runKey);if(raw){const parsed=migrate(JSON.parse(raw));if(valid(parsed)&&(singleLevel===null||parsed.level===singleLevel&&parsed.history.every(h=>h.level===singleLevel))){state=parsed;if(!state.analytics||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(state.analytics.id))||typeof state.analytics.consent!=='boolean'||typeof state.analytics.sent!=='boolean')delete state.analytics;for(const h of state.history)rotation[h.level]=h.variant;rotation[state.level]=state.variant}else restoreFailed=true}
   }catch(e){if(e instanceof SyntaxError)restoreFailed=true;else storageOK=false}
   const explicit=typeof location.search==='string'?new URLSearchParams(location.search).get('lang'):null;
-  const route=explicit||document.body?.dataset.routeLang;if(LANGS.includes(route))lang=route;
+  const route=explicit||document.body?.dataset.routeLang;if(LANGS.includes(route))lang=route;if(state?.screen!=='result')analyticsPreference=state?.analytics?.flowConsent===true;
 }
 const SEARCH_PAGES={
  nl:['Gratis niveautest Nederlands A1–B2 (NT2)','Nederlandse woordenlijst','Nederlandse woorden oefenen'],
@@ -70,7 +70,7 @@ function save(){
   const el=document.getElementById('save-status');if(el){el.textContent=tr(storageOK?'saved':'storageError');el.classList.toggle('warn',!storageOK)}
 }
 function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},3500)}
-function changeView(v){dismissStudyToast();view=v;if(typeof location.search==='string')syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
+function changeView(v,track=true){dismissStudyToast();view=v;if(typeof location.search==='string')syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false);else if(track&&(v==='test'||v==='retry'))trackFlow('progress')}
 function accountTime(){
   if(view==='test'&&state&&tickAt!==null){const now=Date.now();state.remaining=Math.max(0,state.remaining-Math.max(0,now-tickAt));tickAt=now}
 }
@@ -81,10 +81,10 @@ function tick(){
   save();
 }
 function updateClock(){clock.hidden=!(view==='test'||view==='retry');clock.textContent=state?timeString(state.remaining):'';clock.classList.toggle('clock-urgent',!clock.hidden&&!!state&&state.remaining<10*60*1000);clock.title=tr('timeLeft');clock.setAttribute('aria-label',tr('timeLeft')+' '+clock.textContent)}
-function start(){if(state&&!confirm(tr('restartConfirm')))return;state=fresh();mapOpen=null;analyticsPreference=false;restoreFailed=false;changeView('test')}
-function resume(){if(!state)return;changeView(state.screen);if(state.screen==='test'&&state.remaining<=0)finishTest('time')}
+function start(){if(state&&!confirm(tr('restartConfirm')))return;if(state&&state.screen!=='result'&&analyticsPreference)trackFlow('restart');state=fresh();trackFlow('start');mapOpen=null;analyticsPreference=false;restoreFailed=false;changeView('test',false)}
+function resume(){if(!state)return;if(state.screen!=='result'){if(analyticsPreference&&!state.analytics)state.analytics=NLAnalytics.newRun(true);if(state.analytics){if(analyticsPreference){state.analytics.consent=true;state.analytics.flowConsent=true}else if(state.analytics.flowConsent){state.analytics.consent=false;state.analytics.flowConsent=false}save()}analyticsPreference=false}changeView(state.screen);if(state.screen==='test'&&state.remaining<=0)finishTest('time')}
 function showDemo(){accountTime();changeView('demo');syncLocaleUrl()}
-function pause(){accountTime();tickAt=null;save();changeView('home')}
+function pause(){accountTime();tickAt=null;save();trackFlow('pause');analyticsPreference=state?.analytics?.flowConsent===true;changeView('home')}
 function setLanguage(l){
   if(!LANGS.includes(l)||lang===l)return;
   const filter=document.querySelector('#error-filter')?.value;
@@ -104,7 +104,7 @@ function choose(j,k){
   const next=document.querySelector('#next-btn');if(next)next.disabled=!pageAnswered();
 }
 function pageAnswered(){return state.answers.slice(state.pos,state.pos+(state.pos>=12?2:1)).every(x=>x!==null)}
-function goto(j){if(view!=='test')return;accountTime();state.pos=pageFor(j);save();render(true)}
+function goto(j){if(view!=='test')return;accountTime();state.pos=pageFor(j);save();trackFlow('progress');render(true)}
 function previous(){const i=PAGES.indexOf(state.pos);if(i>0)goto(PAGES[i-1])}
 function next(){
   if(!pageAnswered()){notify(tr('missing'));return}
@@ -180,9 +180,10 @@ const singlePath=i=>localizedPath(lang)+'test/'+L[i].toLowerCase()+'/';
 const mainPath=()=>localizedPath(lang)+(lang==='ru'?'?lang=ru':'');
 function levelLinks(){return '<section class="panel stack level-choice"><h2>'+esc(ui().choose)+'</h2><p>'+esc(ui().desc)+'</p><div class="level-choice-grid">'+L.map((l,i)=>'<a class="level-choice-card" href="'+singlePath(i)+'"><strong>'+l+'</strong><span>'+esc(ui().select)+'</span></a>').join('')+'</div></section>'}
 function learningLinks(){return '<nav class="actions learning-links"><a class="link-button" href="'+localizedPath(lang)+'grammar/">'+esc(ui().grammar)+'</a><a class="link-button" href="'+localizedPath(lang)+'videos/">'+esc(ui().video)+'</a></nav>'}
+function consentMarkup(){return NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':'';}
 function singleHome(){
  const l=L[singleLevel],resumeLabel=state?.screen==='result'?'view':'resume';
- return '<div class="stack"><nav><a href="'+mainPath()+'">← '+esc(ui().back)+'</a></nav><section class="hero"><div><p class="eyebrow">NT2 · '+l+'</p><h1>'+esc(ui().single)+' '+l+'</h1><p>'+esc(ui().desc)+'</p><p>'+esc(levelDetails[lang][singleLevel])+'</p><p>'+esc(ui().note)+'</p><p>'+esc(ui().limit)+'</p><div class="hero-cta">'+(state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary'))+'</div><p class="hero-micro">'+esc(tr('disclaimer'))+'</p></div>'+demoFeedback()+'</section>'+levelLinks()+learningLinks()+'</div>';
+ return '<div class="stack"><nav><a href="'+mainPath()+'">← '+esc(ui().back)+'</a></nav><section class="hero"><div><p class="eyebrow">NT2 · '+l+'</p><h1>'+esc(ui().single)+' '+l+'</h1><p>'+esc(ui().desc)+'</p><p>'+esc(levelDetails[lang][singleLevel])+'</p><p>'+esc(ui().note)+'</p><p>'+esc(ui().limit)+'</p>'+consentMarkup()+'<div class="hero-cta">'+(state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary'))+'</div><p class="hero-micro">'+esc(tr('disclaimer'))+'</p></div>'+demoFeedback()+'</section>'+levelLinks()+learningLinks()+'</div>';
 }
 function home(){
   if(singleLevel!==null)return singleHome();
@@ -191,8 +192,7 @@ function home(){
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
   ${winterGreeting()}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
-  <p class="hint"><strong>${esc(ui().full)}</strong></p><ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }${button(tr('studyDictionary'),'studyDictionary','hero-demo')}${button(tr('videoLibrary'),'videoLibrary','hero-demo')}<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
-  ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}
+  <p class="hint"><strong>${esc(ui().full)}</strong></p><ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul>${consentMarkup()}<div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }${button(tr('studyDictionary'),'studyDictionary','hero-demo')}${button(tr('videoLibrary'),'videoLibrary','hero-demo')}<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
   ${demoFeedback()}</section>
   ${levelLinks()}${learningLinks()}
@@ -242,19 +242,41 @@ function resultData(){
   return {hist,latest,best,assessed,label,sums};
 }
 function analyticsResult(){
-  const a=state?.analytics;if(!a||!NLAnalytics.available()||!state.history.length)return '';
-  if(a.sent)return '<p role="status" class="notice">'+esc(tr('analyticsSent'))+'</p>';
-  if(analyticsBusy.has(a.id))return '<p role="status" class="notice">'+esc(tr('analyticsSending'))+'</p>';
-  const err=analyticsErrors.has(a.id);
+  const a=state?.analytics;if(!NLAnalytics.available()||!state?.history.length)return '';
+  if(a?.sent)return '<p role="status" class="notice">'+esc(tr('analyticsSent'))+'</p>';
+  if(a&&analyticsBusy.has(a.id))return '<p role="status" class="notice">'+esc(tr('analyticsSending'))+'</p>';
+  const err=a&&analyticsErrors.has(a.id);
   return '<p class="hint">'+esc(tr(err?'analyticsError':'analyticsPrivacy'))+'</p>'+button(tr('analyticsSend'),'sendAnalytics');
 }
 function updateAnalyticsResult(){if(view!=='result')return;const el=document.getElementById('analytics-result');if(el)el.innerHTML=analyticsResult()}
+function trackFlow(stage,allowFinal=false){
+  const current=state,a=current?.analytics;
+  if(!a?.consent||(a.flowConsent!==true&&!allowFinal)||!NLAnalytics.available())return Promise.resolve(false);
+  const final=['finished','stopped','time','restart'].includes(stage);
+  if(final&&(a.flowDone||flowFinalBusy.has(a.id)))return Promise.resolve(!!a.flowDone);
+  a.flowSeq=(Number.isInteger(a.flowSeq)&&a.flowSeq>=0?a.flowSeq:0)+1;
+  if(a.flowSeq>100000)return Promise.resolve(false);
+  const body=NLAnalytics.flowPayload(current,singleLevel,stage,a.flowSeq);
+  if(final)flowFinalBusy.add(a.id);save();
+  return NLAnalytics.submitFlow(body).then(()=>{if(final){a.flowDone=true;if(state===current)save()}return true}).catch(()=>false).finally(()=>{if(final)flowFinalBusy.delete(a.id)});
+}
 async function sendAnalytics(manual=true){
-  const a=state?.analytics;if(!a||!NLAnalytics.available()||a.sent||analyticsBusy.has(a.id)||(!manual&&!a.consent))return;
-  const data=NLAnalytics.payload(state);if(!data)return;
-  a.consent=true;save();analyticsBusy.add(a.id);analyticsErrors.delete(a.id);updateAnalyticsResult();
-  try{await NLAnalytics.submit(data);if(state?.analytics?.id===a.id){state.analytics.sent=true;save()}}
-  catch{analyticsErrors.add(a.id)}
+  if(!state||!NLAnalytics.available()||!['finished','stopped','time'].includes(state.reason))return;
+  if(manual&&state.history.length&&!state.analytics)state.analytics=NLAnalytics.newRun(false);
+  const a=state.analytics;if(!a||analyticsBusy.has(a.id)||(!manual&&!a.consent))return;
+  if(manual&&!state.history.length)return;
+  if(manual){a.consent=true;save()}
+  if(singleLevel===null&&a.sent){await trackFlow(state.reason,manual);return}
+  if(singleLevel!==null&&a.sent)return;
+  const data=singleLevel===null?NLAnalytics.payload(state):null;
+  analyticsBusy.add(a.id);analyticsErrors.delete(a.id);updateAnalyticsResult();
+  try{
+    const flow=trackFlow(state.reason,manual);
+    if(singleLevel!==null){if(!await flow)throw Error('Flow submission failed')}
+    else if(data){await NLAnalytics.submit(data);await flow}
+    else {await flow;return}
+    if(state?.analytics?.id===a.id){a.sent=true;save()}
+  }catch{analyticsErrors.add(a.id)}
   finally{analyticsBusy.delete(a.id);if(state?.analytics?.id===a.id)updateAnalyticsResult()}
 }
 const langIndex=()=>LANGS.indexOf(lang);
@@ -342,7 +364,7 @@ function resultPage(){
   const resultHero=singleLevel===null?`<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>`:`<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${L[singleLevel]}</div><div><p class="eyebrow">${esc(ui().scope)} ${L[singleLevel]}</p><h2>${esc(label)}</h2><p>${esc(ui().limit)}</p><div class="actions no-print">${assessed&&best>=0&&singleLevel<3?'<a class="link-button primary" href="'+singlePath(singleLevel+1)+'">'+esc(ui().next)+'</a>':assessed&&best<0&&singleLevel>0?'<a class="link-button" href="'+singlePath(singleLevel-1)+'">'+esc(ui().lower)+'</a>':''}<a class="link-button" href="${mainPath()}">${esc(ui().back)}</a></div></div></section>`;
   let out=`<div class="stack">${printHeading()}${resultHero}
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
-  ${studySummary(sums)}${studyNextStep(hist)}${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
+  <div class="analytics-result no-print" id="analytics-result">${analyticsResult()}</div>${studySummary(sums)}${studyNextStep(hist)}${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
   for(let i=0;i<4;i++){if(singleLevel!==null&&i!==singleLevel)continue;const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
     for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+scoreBar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
     out+='</div>';
@@ -354,7 +376,7 @@ function resultPage(){
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
   else if(hist.length)out+='<p>'+esc(tr('strong'))+'</p>';
-  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section>'+studyPlan(topicBreakdown(latest).slice(0,3).map(t=>familyName(t.family)),sums.some(s=>s.total),assessed)+studyBatchSection(hist)+'<section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('copyResult'),'copyResult')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section><div class="analytics-result no-print" id="analytics-result">'+analyticsResult()+'</div></div>';
+  out+='<p>'+esc(tr('practiceUnassessed'))+'</p></div></section>'+studyPlan(topicBreakdown(latest).slice(0,3).map(t=>familyName(t.family)),sums.some(s=>s.total),assessed)+studyBatchSection(hist)+'<section class="panel stack no-print"><div class="result-tools">'+button(tr('pdf'),'pdf','primary')+button(tr('share'),'share')+button(tr('copyResult'),'copyResult')+button(tr('restart'),'start')+'</div><p class="hint">'+esc(tr('pdfHint'))+'</p><a href="https://t.me/nederlandseles">Nederlandse Les — Telegram</a></section></div>';
   return out;
 }
 function shareText(){

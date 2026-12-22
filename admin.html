@@ -15,7 +15,8 @@
   <script defer src="learning.js?v=1"></script>
   <script defer src="analytics-config.js?v=1"></script>
   <script defer src="analytics-model.js?v=1"></script>
-  <script defer src="analytics-admin.js?v=4"></script>
+  <script defer src="flow-model.js?v=1"></script>
+  <script defer src="analytics-admin.js?v=5"></script>
 </head>
 <body class="admin-body">
 <header class="header"><div class="topbar">
@@ -51,6 +52,11 @@
       <div class="section-head"><div><h2>Посещаемость сайта</h2><p class="hint">Просмотры страниц и приблизительные входы, не уникальные люди. Без cookies и идентификаторов. Даты — по Амстердаму.</p></div></div>
       <p class="hint" id="traffic-status" role="status">Загрузка посещаемости…</p>
       <div id="traffic-data"></div>
+    </section>
+    <section class="panel stack" id="flow-panel">
+      <div class="section-head"><div><h2>Прохождение тестов</h2><p class="hint">Только добровольно отправленные данные, по последней активности за выбранный период. Попытки, не уникальные люди. Новая статистика не восстанавливает прошлые посещения.</p></div></div>
+      <p class="hint" id="flow-status" role="status">Загрузка прохождений…</p>
+      <div id="flow-data"></div>
     </section>
     <section class="panel stack" id="video-review-panel">
       <div class="section-head"><div><h2>Видеоуроки · работы учеников <span id="video-review-count" class="tag">0</span></h2><p class="hint">Отправленные учеником ответы. Имя или псевдоним указывает сам ученик; это не подтверждённая личность.</p></div></div>

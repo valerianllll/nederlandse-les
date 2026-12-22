@@ -26,7 +26,7 @@ async function ensureToken(){if(!session)throw Error('Необходимо во�
   return session.access_token;
 }
 async function access(){const token=await ensureToken();return await api('/rest/v1/rpc/nl_analytics_access',{method:'POST',token,body:{}})===true}
-function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';by('traffic-data').innerHTML='';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
+function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';by('traffic-data').innerHTML='';by('flow-data').innerHTML='';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
 function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false;by('logout').hidden=false;by('login-password').value='';status(loginStatus,'')}
 async function openDashboard(){if(await access()){showDashboard();await load()}else{storeSession(null);showLogin('У этого аккаунта нет доступа к аналитике. Войди с разрешённым email.');}}
 async function signIn(e){e?.preventDefault();if(!configured()){status(loginStatus,'База данных ещё не подключена.',true);return}
@@ -165,6 +165,23 @@ async function loadTraffic(token,seq){
     status(el,'Часть переходов скрывает источник; просмотры без JavaScript или с DNT/GPC не учитываются. Данные не защищены от искусственных запросов.');
   }catch(e){if(seq===requestSeq){by('traffic-data').innerHTML='';status(el,'Не удалось загрузить посещаемость. Остальная аналитика работает отдельно.',true);}}
 }
+async function loadFlow(token,lo,hi,seq){
+  const el=by('flow-status');status(el,'Загрузка прохождений…');
+  try{
+    const p=new URLSearchParams({select:'run_id,seq,mode,stage,level,variant,question,answered,marks,submitted_at',order:'run_id.asc,seq.asc',limit:'500'});
+    let events=[],offset=0;
+    for(;;){p.set('offset',String(offset));const page=await api('/rest/v1/nl_test_flow?'+p,{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid flow response');events.push(...page);if(page.length<500)break;offset+=page.length;}
+    const m=NLFlowModel.aggregate(events,lo,hi),sum=k=>m.reduce((n,x)=>n+x[k],0);
+    const top=(map)=>[...map].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>esc(k)+' ('+fmt(n)+')').join(' · ')||'—';
+    const rows=m.map(x=>'<tr><th scope="row">'+esc(x.name)+'</th><td>'+fmt(x.started)+'</td><td>'+fmt(x.finished)+'</td><td>'+fmt(x.stopped)+'</td><td>'+fmt(x.active+x.paused)+'</td><td>'+fmt(x.inactive)+'</td><td>'+ (x.mode<0?'см. общий отчёт':x.scored?fmt(x.scoreSum/x.scored)+'/20':'—')+'</td><td>'+(x.mode<0?'—':x.scored?fmt(x.passed)+'/'+fmt(x.scored):'—')+'</td></tr>').join('');
+    by('flow-data').innerHTML='<div class="metrics-grid">'+metric('Начали тест',fmt(sum('started')),'Зафиксирован старт')+metric('Завершили',fmt(sum('finished')),'Получено завершение')+metric('Остановили',fmt(sum('stopped')),'Выход, тайм-аут, новый тест')+metric('Не завершили',fmt(sum('active')+sum('paused')+sum('inactive')),'Могут вернуться')+'</div>'+
+      '<div class="table-wrap" style="overflow-x:auto"><table class="analytics-table"><thead><tr><th>Тест</th><th>Начали</th><th>Завершили</th><th>Остановили</th><th>Недавние / пауза</th><th>Нет активности ≥24 ч</th><th>Средний балл</th><th>Прошли ≥15</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="hint">Завершения без зафиксированного старта: '+fmt(sum('sharedOnly'))+'. Средний балл отдельных тестов — только за полностью завершённые попытки, общий адаптивный отчёт ниже не смешивается с ними.</p>'+
+      '<h3>Последний вопрос незавершённых тестов</h3><div class="stack">'+m.map(x=>'<p><b>'+esc(x.name)+'</b>: '+top(x.last)+'</p>').join('')+'</div><p class="hint">Последняя зарегистрированная страница, не доказательство ошибки. Учтены остановленные и неактивные ≥24 ч.</p>'+
+      '<h3>Частые ошибки в отдельных тестах</h3><div class="stack">'+m.slice(1).map(x=>'<p><b>'+esc(x.name)+'</b>: '+top(x.errors)+'</p>').join('')+'</div>';
+    status(el,sum('total')?'':'Пока нет новых добровольно отправленных данных.');
+  }catch(e){if(seq===requestSeq){by('flow-data').innerHTML='';status(el,'Не удалось загрузить прохождения. Остальная аналитика работает отдельно.',true)}}
+}
 async function load(){
   const seq=++requestSeq;loading=true;by('refresh').disabled=true;by('export').disabled=true;status(dataStatus,'Загружаем результаты…');
   try{
@@ -179,7 +196,7 @@ async function load(){
     let collected=[],offset=0;
     for(;;){params.set('offset',String(offset));const page=await api('/rest/v1/nl_test_results?'+params.toString(),{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid response');collected.push(...page);if(page.length<500)break;offset+=page.length;}
     if(seq!==requestSeq)return;
-    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq),loadTraffic(token,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
+    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq),loadTraffic(token,seq),loadFlow(token,lo,hi,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
   }catch(e){if(seq!==requestSeq)return;
     if(e.status===401||e.status===403){storeSession(null);showLogin('Сессия истекла или доступ ограничен. Войди снова.')}
     else {status(dataStatus,'Не удалось загрузить данные. Попробуй обновить страницу.',true);if(!loaded){rows=[];renderOverview();renderDetails()}}

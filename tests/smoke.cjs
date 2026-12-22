@@ -138,23 +138,23 @@ let legacy=makeContext(new Map([['nederlandse-les-v3',JSON.stringify(original)]]
 console.log('PASS: 240 questions, variant keys/explanations, rotation, v3 migration,  all threshold branches, retry, B2, storage/reload, incomplete and expired results, unanswered validation, localized explanations, result and sharing, audio markup, corrupt state recovery.');
 
 async function checkAnalytics(){
- const requests=[];const a=makeContext(new Map(),async(url,options)=>{requests.push({url,options});return {ok:true}},true);
+ const requests=[],flow=[];const a=makeContext(new Map(),async(url,options)=>{(url.endsWith('/nl_test_flow')?flow:requests).push({url,options});return {ok:true}},true);
  const r=a.run;
  assert(a.el('app').innerHTML.includes('data-analytics-consent'));
  r('start();state.answers=bank(0,state.variant).map((q,i)=>i<9?q.k:i===9?4:(q.k+1)%4);submitLevel()');
- assert.equal(requests.length,0);
+ assert.equal(requests.length,0);assert.equal(flow.length,0);
  assert.equal(r('state.analytics.consent'),false);
  const p=JSON.parse(JSON.stringify(r('NLAnalytics.payload(state)')));
  assert.deepEqual(Object.keys(p).sort(),['attempts','elapsed_seconds','end_reason','run_id']);
  assert.deepEqual(p.attempts[0].marks,[...Array(9).fill(1),2,...Array(10).fill(0)]);
  assert.equal(p.attempts[0].variant,0);
  await r('sendAnalytics(true)');
- assert.equal(requests.length,1);assert(r('state.analytics.sent'));
+ assert.equal(requests.length,1);assert.equal(flow.length,1);assert.equal(JSON.parse(flow[0].options.body).stage,'finished');assert(r('state.analytics.sent'));
  assert.equal(JSON.parse(requests[0].options.body).run_id,p.run_id);
  await r('sendAnalytics(true)');assert.equal(requests.length,1);
  r('start();choose(0,4);finishTest("stopped")');assert.equal(requests.length,1);
  r('analyticsPreference=true;start();state.answers=bank(0,state.variant).map((q,i)=>i<15?q.k:4);submitLevel();state.answers=bank(1,state.variant).map((q,i)=>i<9?q.k:4);submitLevel()');
- await new Promise(resolve=>setImmediate(resolve));assert.equal(requests.length,2);assert(r('state.analytics.sent'));
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(requests.length,2);assert(r('state.analytics.sent'));assert.deepEqual(flow.slice(1).map(x=>JSON.parse(x.options.body).stage),['start','progress','finished']);
  const p2=JSON.parse(requests[1].options.body);
  const rows=[p,p2];const m=JSON.parse(JSON.stringify(r('NLAnalyticsModel.aggregate('+JSON.stringify(rows)+')')));
  assert.equal(m.counts.runs,2);assert.equal(m.counts.assessed,2);
@@ -168,6 +168,17 @@ async function checkAnalytics(){
  await r('NLAnalytics.submitFeedback('+JSON.stringify(issue)+')');
  assert.equal(requests.length,3);assert(requests[2].url.endsWith('/rest/v1/nl_question_feedback'));
  assert.deepEqual(JSON.parse(requests[2].options.body),issue);
+ const solitary=[];const t=makeContext(new Map(),async(url,opt)=>{solitary.push({url,body:JSON.parse(opt.body)});return {ok:true}},true,{routeLevel:'A2'});
+ assert(t.el('app').innerHTML.includes('data-analytics-consent'));
+ t.run('analyticsPreference=true;start();goto(16);pause();resume();state.answers=bank(state.level,state.variant).map(q=>q.k);submitLevel()');
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.deepEqual(solitary.map(x=>x.body.stage),['start','progress','pause','progress','finished']);
+ assert(solitary.every(x=>x.url.endsWith('/nl_test_flow')&&x.body.mode===1));
+ assert.equal(solitary[1].body.question,17);
+ assert.equal(solitary.at(-1).body.marks.filter(x=>x===1).length,20);assert(t.run('state.analytics.sent'));
+ const noOpt=[];const n=makeContext(new Map(),async(url,opt)=>{noOpt.push(JSON.parse(opt.body));return {ok:true}},true,{routeLevel:'B1'});
+ n.run('start();goto(16);state.answers=bank(state.level,state.variant).map(q=>q.k);submitLevel()');
+ assert.equal(noOpt.length,0);await n.run('sendAnalytics(true)');assert.equal(noOpt.length,1);assert.equal(noOpt[0].stage,'finished');
  console.log('PASS: opt-in, voluntary manual submission, retry/reload ID semantics, no direct learner identifiers, correctness marks, duplicate prevention, aggregation, partial results, and anonymous feedback endpoint.');
 }
 checkAnalytics().catch(e=>{console.error(e);process.exitCode=1});

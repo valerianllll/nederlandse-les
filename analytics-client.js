@@ -5,7 +5,7 @@ const NLAnalytics = (() => {
   const available=()=>NL_ANALYTICS_CONFIG.url.startsWith('https://')&&NL_ANALYTICS_CONFIG.key.startsWith('sb_publishable_');
   function newRun(consent){
     if(!available()||typeof crypto==='undefined'||typeof crypto.randomUUID!=='function')return null;
-    return {id:crypto.randomUUID(),consent:consent===true,sent:false};
+    return {id:crypto.randomUUID(),consent:consent===true,flowConsent:consent===true,sent:false};
   }
   function payload(state) {
     if(!state?.analytics?.id||!state.history.length||!['finished','stopped','time'].includes(state.reason))return null;
@@ -25,9 +25,18 @@ const NLAnalytics = (() => {
     if(r.status===409&&body.code==='23505')return; // exact run already recorded
     throw Error('Analytics submission failed ('+r.status+')');
   }
+  function flowPayload(state,mode,stage,seq){
+    const h=state.history.at(-1),final=['finished','stopped','time'].includes(stage);
+    const marks=mode!==null&&final?bank(state.level,state.variant).map((q,j)=>{
+      const a=(h?.level===state.level&&h.variant===state.variant?h.answers:state.answers)[j];
+      return a===null?null:a===q.k?1:a===4?2:0;
+    }):null;
+    return {run_id:state.analytics.id,seq,mode:mode??-1,stage,level:state.level,variant:state.variant,question:state.pos+1,answered:state.answers.filter(a=>a!==null).length,marks};
+  }
+  const submitFlow=data=>submitTo('nl_test_flow',data);
   const submit=data=>submitTo('nl_test_results',data);
   const submitFeedback=data=>submitTo('nl_question_feedback',data);
   const submitVideo=data=>submitTo('nl_video_submissions',data,false);
-  return {available,newRun,payload,submit,submitFeedback,submitVideo};
+  return {available,newRun,payload,submit,submitFlow,flowPayload,submitFeedback,submitVideo};
 })();
 
