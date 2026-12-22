@@ -88,6 +88,7 @@ const WORDS={
  audio:['Audio-opname','Аудиозапись','Аудіозапис','Audio recording'],
  replay:['Vanaf het begin','С начала','З початку','From the beginning'],
  audioError:['Audio kan niet worden geladen. Probeer opnieuw; je antwoorden blijven bewaard.','Не удалось загрузить аудио. Повторите попытку; ответы сохранены.','Не вдалося завантажити аудіо. Спробуйте ще раз; відповіді збережено.','Audio could not be loaded. Try again; your answers are preserved.'],
+ audioSeparate:['Audio apart openen (nieuw tabblad)','Открыть аудио отдельно (новая вкладка)','Відкрити аудіо окремо (нова вкладка)','Open audio separately (new tab)'],
  reloadAudio:['Audio opnieuw laden','Повторить загрузку аудио','Повторити завантаження аудіо','Reload audio'],
  missing:['Niet alle vragen zijn beantwoord. Kies een antwoord of “Ik weet het niet”.','Не на все вопросы дан ответ. Выберите вариант или «Ik weet het niet».','Не на всі запитання надано відповідь. Оберіть варіант або «Ik weet het niet».','Some questions are unanswered. Choose an option or “Ik weet het niet”.'],
  saved:['Voortgang automatisch opgeslagen','Прогресс сохранён автоматически','Прогрес збережено автоматично','Progress saved automatically'],

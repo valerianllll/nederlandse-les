@@ -65,3 +65,5 @@ Run dependency-free logic and rendering smoke tests with `node tests/smoke.cjs`.
 
 ## Site traffic
 Separate cookie-free traffic measurement for public HTML routes. No unique visitors, persistent or session IDs, full referrers, IP fields or user profiles. The traffic dashboard counts document page loads and approximate external/direct entrances; reloads and same-site referrals are not new entrances. Native apps may suppress referral data; use `?utm_source=telegram` on published links. Honors DNT/GPC, skips hidden documents. Server network logs may exist independently. Apply `analytics/traffic.sql` before publishing. The same admin authorization protects the separate traffic table; client inserts only page and source. Views can be undercounted or artificially inflated. The existing test result submission stays unchanged.
+
+- Listening tests and audio review include an always-visible direct MP3 link in a new tab; learners can return to their unchanged test if embedded playback fails.

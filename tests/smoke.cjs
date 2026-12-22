@@ -110,12 +110,12 @@ run('start()');level(9);assert.equal(run('resultData().best'),-1);assert(run('re
 run('start()');for(let i=0;i<4;i++)level(20);assert.equal(run('resultData().label'),'B2');
 run('start();choose(0,1);finishTest("stopped")');assert.equal(run('state.history[0].complete'),false);assert.equal(run('resultData().sums[0].total'),1);assert(!run('resultData().assessed'));
 run('start();state.remaining=50;tickAt=Date.now()-100;tick()');assert.equal(run('state.reason'),'time');
-run('start();goto(16)');assert(el('app').innerHTML.includes('preload="none"'));assert(el('app').innerHTML.includes('audio/a1-1.mp3'));run('goto(12)');assert(!el('app').innerHTML.includes('<audio'));
+run('start();goto(16)');assert(el('app').innerHTML.includes('preload="none"'));assert(el('app').innerHTML.includes('audio/a1-1.mp3'));assert(el('app').innerHTML.includes('href="audio/a1-1.mp3" target="_blank" rel="noopener noreferrer"'));run('goto(18)');assert(el('app').innerHTML.includes('href="audio/a1-2.mp3" target="_blank"'));run('goto(12)');assert(!el('app').innerHTML.includes('<audio'));
 let compact=makeContext(new Map());let cr=compact.run;
 cr('start();goto(12);choose(12,4)');assert(!cr('pageAnswered()'));assert(compact.el('app').innerHTML.includes('Задания 13–14/20'));assert.equal(compact.el('mobile-answer-count').textContent,'1/20 отвечено');
 cr('choose(13,4)');assert(cr('pageAnswered()'));cr('next()');assert.equal(cr('state.pos'),14);
 cr('goto(16)');assert(compact.el('app').innerHTML.includes('data-action="toggleAudio"'));
-for(const l of ['ru','uk','nl','en']){cr('setLanguage("'+l+'")');assert(compact.el('app').innerHTML.includes(cr('tr("testMenu")')));assert(compact.el('app').innerHTML.includes(cr('tr("audioPlay")')));}
+for(const l of ['ru','uk','nl','en']){cr('setLanguage("'+l+'")');assert(compact.el('app').innerHTML.includes(cr('tr("testMenu")')));assert(compact.el('app').innerHTML.includes(cr('tr("audioPlay")')));assert(compact.el('app').innerHTML.includes(cr('tr("audioSeparate")')));}
 cr(`let playCount=0,pauseCount=0;const media={paused:true,play(){playCount++;this.paused=false;return Promise.resolve()},pause(){pauseCount++;this.paused=true}};
   const originalQuery=document.querySelector;document.querySelector=s=>s==='audio'?media:originalQuery(s);
   toggleAudio();syncAudioControl(media);`);

@@ -333,7 +333,8 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
   .audio-box .audio-play{display:block;min-height:48px;line-height:1.25;font-size:.93rem;font-weight:750;padding:9px 10px;overflow-wrap:anywhere}
   .audio-box .audio-replay{min-height:48px;width:100%;line-height:1.25;font-size:.82rem;padding:9px 7px;overflow-wrap:anywhere}
   .question-panel .audio-box audio{grid-row:3;min-height:48px;width:100%;max-width:100%}
-  .question-panel .audio-box #audio-error{grid-row:4}
+  .question-panel .audio-box .audio-fallback{grid-row:4}
+  .question-panel .audio-box #audio-error{grid-row:5}
   .question-panel .question-nav{position:fixed;z-index:11;bottom:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin:0;padding:9px max(12px,env(safe-area-inset-right,0px)) calc(9px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));border-top:1px solid #cdded1;background:#fff;box-shadow:0 -4px 20px #153f3314}
   .question-panel .question-nav button{min-height:56px;max-width:100%;padding:10px 12px;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
   .question-panel .question-nav button.primary{font-size:1.05rem;font-weight:800;background:var(--green);border-color:var(--green);color:white;box-shadow:0 3px 8px #24654f20}
@@ -640,3 +641,6 @@ main{width:min(1120px,100%);flex:1;margin:0 auto;padding:32px 24px 54px;outline:
 @media(max-width:390px){.seo-material-list{grid-template-columns:1fr}}
 
 .traffic-notice{display:block;flex-basis:100%;max-width:780px;margin:6px auto 0;font-size:.73rem;line-height:1.45;opacity:.85;text-align:center}
+
+.audio-fallback{justify-self:start;max-width:100%;min-height:44px;font-size:.86rem;padding:8px 12px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.source-review .audio-fallback{margin-top:8px}

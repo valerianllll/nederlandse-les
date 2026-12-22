@@ -214,12 +214,13 @@ function updateProgress(){
   const tip=document.getElementById('answer-tip');if(tip)tip.hidden=n>0;
   document.querySelectorAll('[data-goto]').forEach(b=>b.classList.toggle('answered',state.answers[+b.dataset.goto]!==null));
 }
+function audioFallback(src){return '<a class="link-button audio-fallback" href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">'+esc(tr('audioSeparate'))+' ↗</a>';}
 function test(){
   const {level,pos,attempt,answers,variant}=state, g=group(pos),end=pos+(pos>=12?2:1),passed=passedLevels(),n=count(answers);
   const mapExpanded=mapOpen??!(window.matchMedia?.('(max-width: 850px)').matches);
   let source='';
   if(g===2)source='<div class="source"><p class="hint">'+esc(tr('read'))+'</p><div class="passage" lang="nl">'+esc(TEXT[level][(pos-12)/2])+'</div></div>';
-  if(g===3){const i=level*2+(pos-16)/2;source=`<div class="source"><p class="hint">${esc(tr('listen'))}</p><div class="passage"><strong>${esc(tr('situation'))}</strong><p lang="nl">${esc(INTRO[i])}</p></div><div class="audio-box"><strong>${esc(tr('audio'))} ${i%2+1}/2</strong><audio aria-label="${esc(tr('audio'))}" controls preload="none" src="${AUDIO[i]}"></audio><div class="audio-actions">${button('▶ '+tr('audioPlay'),'toggleAudio','primary audio-play','id="play-audio"')}${button('↺ '+tr('replay'),'replay','audio-replay')}</div><div id="audio-error" role="alert" class="notice warn" hidden>${esc(tr('audioError'))} ${button(tr('reloadAudio'),'reloadAudio')}</div></div></div>`}
+  if(g===3){const i=level*2+(pos-16)/2;source=`<div class="source"><p class="hint">${esc(tr('listen'))}</p><div class="passage"><strong>${esc(tr('situation'))}</strong><p lang="nl">${esc(INTRO[i])}</p></div><div class="audio-box"><strong>${esc(tr('audio'))} ${i%2+1}/2</strong><audio aria-label="${esc(tr('audio'))}" controls preload="none" src="${AUDIO[i]}"></audio><div class="audio-actions">${button('▶ '+tr('audioPlay'),'toggleAudio','primary audio-play','id="play-audio"')}${button('↺ '+tr('replay'),'replay','audio-replay')}</div>${audioFallback(AUDIO[i])}<div id="audio-error" role="alert" class="notice warn" hidden>${esc(tr('audioError'))} ${button(tr('reloadAudio'),'reloadAudio')}</div></div></div>`}
   let questions='';
   for(let j=pos;j<end;j++){
     const q=bank(level,variant)[j];
@@ -327,7 +328,7 @@ function errorReview(hist){
         const reason=explanationFor(h.level,j,h.variant)[langIndex()];
         let extraSource='';
         if(j>=12&&j<16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceText'))+'</summary><div class="passage" lang="nl">'+esc(TEXT[h.level][Math.floor((j-12)/2)])+'</div></details>';
-        if(j>=16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceAudio'))+'</summary><audio controls preload="none" src="'+esc(AUDIO[h.level*2+Math.floor((j-16)/2)])+'"></audio></details>';
+        if(j>=16)extraSource='<details class="source-review no-print"><summary>'+esc(tr('sourceAudio'))+'</summary><audio controls preload="none" src="'+esc(AUDIO[h.level*2+Math.floor((j-16)/2)])+'"></audio>'+audioFallback(AUDIO[h.level*2+Math.floor((j-16)/2)])+'</details>';
         out+='<details class="error-item"><summary><span class="error-item-meta">'+L[h.level]+' · '+esc(tr('formLabel'))+' '+(h.variant+1)+' · '+esc(tr('attempt'))+' '+h.attempt+' · '+(j+1)+'/20</span><span lang="nl">'+esc(q.t)+'</span></summary><div class="error-body"><p class="error-question" lang="nl">'+esc(q.q)+'</p><div class="answer-comparison"><div class="answer-wrong"><small>'+esc(tr('your'))+'</small><b class="incorrect" lang="nl">× '+esc(q.o[a]??'Ik weet het niet')+'</b></div><div class="answer-right"><small>'+esc(tr('correct'))+'</small><b class="correct" lang="nl">✓ '+esc(q.o[q.k])+'</b></div></div><div class="explain"><b>'+esc(tr('explanation'))+'</b><p>'+esc(reason)+'</p><b>'+esc(tr('ruleLabel'))+'</b><p>'+esc(info.rule[langIndex()])+'</p><b>'+esc(tr('exampleLabel'))+'</b>'+info.examples.map(x=>'<p class="practice-example" lang="nl">'+esc(x)+'</p>').join('')+'</div>'+(skill===1?choiceReview(q):'')+extraSource+studySuggestion(studyFromTest(h,j),reportKey(h.level,h.variant,j)+'-'+h.attempt)+feedbackMarkup(h,j)+'</div></details>';
       }
       out+='</div></div>';
