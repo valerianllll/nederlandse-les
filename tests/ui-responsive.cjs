@@ -44,6 +44,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
    });assert.equal(bad.length,0,width+' '+phase+' has clipped content: '+JSON.stringify(bad))};
    await noOverflow('home');
    await page.locator('[data-action=videoLibrary]').click();
+   await page.locator('.video-card').first().waitFor();
    assert(await page.locator('.video-card').first().isVisible());
    assert.equal(await page.locator('[data-video-filter]').count(),4);
    await page.locator('[data-video-filter=level]').selectOption('A2');
@@ -80,7 +81,7 @@ const screenshots=process.env.TEST_SCREENSHOTS;
      await noOverflow('home '+l);
    }
    // Empty vocabulary, manual entry with editing/search, and both recall directions.
-   await page.locator('.hero-links [data-action=studyDictionary]').click();
+   await page.locator('.hero-links [data-action=studyDictionary]').click();await page.locator('.study-dictionary-head').waitFor();
    assert(await page.locator('.study-empty').isVisible());assert(await page.locator('[data-action=studyManual].primary').isVisible());assert.equal(await page.locator('.vocab-stat-total strong').innerText(),'0');assert(await page.locator('[data-action=studyExport]').isDisabled());await noOverflow('empty vocabulary');
    await page.locator('[data-action=studyPractice]').click();assert(await page.locator('.study-shell h2').isVisible());
    await page.locator('[data-action=studyBackDictionary]').first().click();

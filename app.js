@@ -3,6 +3,10 @@ const KEY='nederlandse-les-v3', LANG_KEY='nederlandse-les-language', FORM_KEY='n
 const LIMITS=[6,6,4,4], PAGES=[0,1,2,3,4,5,6,7,8,9,10,11,12,14,16,18];
 const app=document.getElementById('app'), clock=document.getElementById('clock'), langEl=document.getElementById('lang');
 const newAnswers=()=>Array(20).fill(null);
+const requestedLevel=(typeof location.search==='string'?new URLSearchParams(location.search).get('level'):null)||document.body?.dataset.routeLevel||null;
+const singleLevel=['A1','A2','B1','B2'].includes(requestedLevel)?['A1','A2','B1','B2'].indexOf(requestedLevel):null;
+const runKey=singleLevel===null?KEY:KEY+'-single-'+['A1','A2','B1','B2'][singleLevel];
+const rotationKey=singleLevel===null?FORM_KEY:FORM_KEY+'-single-'+singleLevel;
 let lang='ru', storageOK=true, restoreFailed=false, state=null, rotation=[-1,-1,-1,-1], view='home', tickAt=null, toastTimer;
 let analyticsPreference=false, mapOpen=null;
 const analyticsBusy=new Set(),analyticsErrors=new Set(),feedbackBusy=new Set();
@@ -24,7 +28,7 @@ function decision(correct,attempt,level){
   return 'result';
 }
 function nextVariant(level){const v=(rotation[level]+1)%3;rotation[level]=v;return v}
-function fresh(){return {version:4,variant:nextVariant(0),level:0,pos:0,attempt:1,answers:newAnswers(),history:[],remaining:MAX_TIME,screen:'test',reason:null,analytics:NLAnalytics.newRun(analyticsPreference)}}
+function fresh(){const level=singleLevel??0;return {version:4,variant:nextVariant(level),level,pos:0,attempt:1,answers:newAnswers(),history:[],remaining:MAX_TIME,screen:'test',reason:null,analytics:singleLevel===null?NLAnalytics.newRun(analyticsPreference):null}}
 const validVariant=v=>Number.isInteger(v)&&v>=0&&v<3;
 function migrate(s){
   if(s?.version===3&&Array.isArray(s.history))return {...s,version:4,variant:0,history:s.history.map(h=>({...h,variant:0}))};
@@ -38,9 +42,9 @@ function valid(s){
 }
 function load(){
   try{const l=localStorage.getItem(LANG_KEY);if(LANGS.includes(l))lang=l;
-    const savedForms=localStorage.getItem(FORM_KEY);
+    const savedForms=localStorage.getItem(rotationKey);
     if(savedForms){try{const forms=JSON.parse(savedForms);if(Array.isArray(forms)&&forms.length===4&&forms.every(v=>v===-1||validVariant(v)))rotation=forms}catch{}}
-    const raw=localStorage.getItem(KEY);if(raw){const parsed=migrate(JSON.parse(raw));if(valid(parsed)){state=parsed;if(!state.analytics||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(state.analytics.id))||typeof state.analytics.consent!=='boolean'||typeof state.analytics.sent!=='boolean')delete state.analytics;for(const h of state.history)rotation[h.level]=h.variant;rotation[state.level]=state.variant}else restoreFailed=true}
+    const raw=localStorage.getItem(runKey);if(raw){const parsed=migrate(JSON.parse(raw));if(valid(parsed)&&(singleLevel===null||parsed.level===singleLevel&&parsed.history.every(h=>h.level===singleLevel))){state=parsed;if(!state.analytics||!(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(state.analytics.id))||typeof state.analytics.consent!=='boolean'||typeof state.analytics.sent!=='boolean')delete state.analytics;for(const h of state.history)rotation[h.level]=h.variant;rotation[state.level]=state.variant}else restoreFailed=true}
   }catch(e){if(e instanceof SyntaxError)restoreFailed=true;else storageOK=false}
   const explicit=typeof location.search==='string'?new URLSearchParams(location.search).get('lang'):null;
   const route=explicit||document.body?.dataset.routeLang;if(LANGS.includes(route))lang=route;
@@ -56,15 +60,17 @@ function siteURL(l){return 'https://valerianllll.github.io/nederlandse-les/'+(l=
 function syncLocaleUrl(){
   if(location.origin!=='https://valerianllll.github.io'||typeof history==='undefined')return;
   const base=document.getElementById('site-base');if(base&&document.baseURI)base.href=document.baseURI;
-  const url=siteURL(lang);try{history.replaceState(null,'',url+(view==='demo'?'?demo=1':view==='dictionary'?'?dictionary=1':view==='practice'?'?practice=1':view==='videos'?'?videos='+encodeURIComponent(videoActive||'1'):''));}catch{}
+  let url=siteURL(lang);const params=new URLSearchParams();if(singleLevel!==null)url+='test/'+L[singleLevel].toLowerCase()+'/';
+  if(view==='demo')params.set('demo','1');else if(view==='dictionary')params.set('dictionary','1');else if(view==='practice')params.set('practice','1');else if(view==='videos'){if(singleLevel!==null||videoActive==='preview')params.set('videos',videoActive||'1');else url+='videos/'+(videoActive?videoActive+'/':'');}
+  try{history.replaceState(null,'',url+(params.toString()?'?'+params.toString():''));}catch{}
 }
 function save(){
-  try{localStorage.setItem(LANG_KEY,lang);localStorage.setItem(FORM_KEY,JSON.stringify(rotation));if(state)localStorage.setItem(KEY,JSON.stringify(state));else localStorage.removeItem(KEY);storageOK=true}
+  try{localStorage.setItem(LANG_KEY,lang);localStorage.setItem(rotationKey,JSON.stringify(rotation));if(state)localStorage.setItem(runKey,JSON.stringify(state));else localStorage.removeItem(runKey);storageOK=true}
   catch(e){storageOK=false}
   const el=document.getElementById('save-status');if(el){el.textContent=tr(storageOK?'saved':'storageError');el.classList.toggle('warn',!storageOK)}
 }
 function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},3500)}
-function changeView(v){dismissStudyToast();view=v;if(typeof location.search==='string'&&(['demo','dictionary','practice','videos'].includes(v)||/(?:demo|dictionary|practice|videos)=/.test(location.search)))syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
+function changeView(v){dismissStudyToast();view=v;if(typeof location.search==='string')syncLocaleUrl();tickAt=null;render(true);if(v==='test'&&!document.hidden)tickAt=Date.now();save();if(v==='result')sendAnalytics(false)}
 function accountTime(){
   if(view==='test'&&state&&tickAt!==null){const now=Date.now();state.remaining=Math.max(0,state.remaining-Math.max(0,now-tickAt));tickAt=now}
 }
@@ -112,7 +118,7 @@ function submitLevel(){
   accountTime();if(state.remaining<=0){finishTest('time');return}
   const h={level:state.level,variant:state.variant,attempt:state.attempt,complete:true,answers:[...state.answers]};
   state.history.push(h);
-  const d=decision(stats(h.level,h.answers,h.complete,h.variant).correct,h.attempt,h.level);
+  const d=singleLevel===null?decision(stats(h.level,h.answers,h.complete,h.variant).correct,h.attempt,h.level):'result';
   if(d==='advance'){
     state.level++;mapOpen=null;state.variant=nextVariant(state.level);state.pos=0;state.attempt=1;state.answers=newAnswers();state.screen='test';changeView('test');notify(tr('advanced'));
   }else if(d==='retry'){state.screen='retry';changeView('retry')}
@@ -157,16 +163,39 @@ function winterGreeting(now=new Date()){
   };
   return `<aside class="winter-greeting"><span class="winter-art" aria-hidden="true"><i class="winter-tree winter-tree-small"></i><i class="winter-tree winter-tree-main"></i><i class="winter-star">✦</i><i class="winter-flake">❄</i></span><div class="winter-wishes"><strong lang="nl">Fijne feestdagen!</strong><p>${esc(wishes[lang]||wishes.nl)}</p></div><span class="winter-sparkles" aria-hidden="true">✧&nbsp; ❄ &nbsp;✦</span></aside>`;
 }
+const levelUI={
+ nl:{heading:'Kies je test',full:'Volledige adaptieve niveautest A1–B2',choose:'Weet je ongeveer je niveau? Test één niveau',desc:'20 vragen · grammatica, woordenschat, lezen en luisteren',select:'Test dit niveau',back:'Volledige niveautest',single:'Niveautest',note:'Je toetst alleen dit niveau. Je hoeft A1 niet eerst te maken. Dit is geen officiële ERK-beoordeling.',passed:'Doelniveau behaald in deze oefentest',failed:'Doelniveau nog niet behaald',partial:'Onvolledige oefentest',next:'Probeer het volgende niveau',lower:'Oefen een lager niveau',scope:'Resultaat voor',limit:'15 van 20 juiste antwoorden is de oefengrens. Spreken en schrijven worden niet getoetst.',grammar:'Grammatica oefenen',video:'Videolessen met oefeningen'},
+ ru:{heading:'Выберите формат теста',full:'Полный адаптивный тест A1–B2',choose:'Примерно знаете свой уровень? Проверьте один уровень',desc:'20 заданий · грамматика, лексика, чтение и аудирование',select:'Проверить уровень',back:'Полный тест уровня',single:'Тест уровня',note:'Вы проверяете только выбранный уровень. Не нужно сначала проходить A1. Это не официальная оценка CEFR.',passed:'Порог выбранного уровня достигнут в учебном тесте',failed:'Порог выбранного уровня пока не достигнут',partial:'Тест не завершён',next:'Попробовать следующий уровень',lower:'Проверить предыдущий уровень',scope:'Результат уровня',limit:'Порог учебного теста — 15 из 20 верных ответов. Говорение и письмо не оцениваются.',grammar:'Упражнения по грамматике',video:'Видеоуроки с заданиями'},
+ uk:{heading:'Оберіть формат тесту',full:'Повний адаптивний тест A1–B2',choose:'Приблизно знаєте свій рівень? Перевірте один рівень',desc:'20 завдань · граматика, лексика, читання й аудіювання',select:'Перевірити рівень',back:'Повний тест рівня',single:'Тест рівня',note:'Ви перевіряєте лише обраний рівень. Не потрібно спочатку проходити A1. Це не офіційна оцінка CEFR.',passed:'Поріг обраного рівня досягнуто в навчальному тесті',failed:'Поріг обраного рівня ще не досягнуто',partial:'Тест не завершено',next:'Спробувати наступний рівень',lower:'Перевірити попередній рівень',scope:'Результат рівня',limit:'Поріг навчального тесту — 15 із 20 правильних відповідей. Говоріння й письмо не оцінюються.',grammar:'Граматичні вправи',video:'Відеоуроки із завданнями'},
+ en:{heading:'Choose your test',full:'Full adaptive A1–B2 placement test',choose:'Already know your approximate level? Test one level',desc:'20 questions · grammar, vocabulary, reading and listening',select:'Test this level',back:'Full placement test',single:'Level test',note:'This tests only your selected level. You do not need to start at A1. It is not an official CEFR assessment.',passed:'Target threshold reached in this practice test',failed:'Target threshold not reached yet',partial:'Incomplete practice test',next:'Try the next level',lower:'Try the previous level',scope:'Result for',limit:'15 of 20 correct is the practice threshold. Speaking and writing are not assessed.',grammar:'Grammar exercises',video:'Video lessons with exercises'}
+};
+const ui=()=>levelUI[lang];
+const levelDetails={
+ ru:['Повседневные фразы, простые вопросы, базовые глаголы и короткие сообщения.','Бытовые ситуации, прошедшее время, повседневная лексика и короткие тексты.','Связная речь, грамматические конструкции, тексты и разговоры на знакомые темы.','Более сложные конструкции, нюансы словоупотребления и понимание развёрнутых текстов.'],
+ uk:['Повсякденні фрази, прості запитання, базові дієслова й короткі повідомлення.','Побутові ситуації, минулий час, повсякденна лексика та короткі тексти.','Зв’язне мовлення, граматичні конструкції, тексти й розмови на знайомі теми.','Складніші конструкції, нюанси слововживання та розуміння розгорнутих текстів.'],
+ nl:['Dagelijkse frases, eenvoudige vragen, basiswerkwoorden en korte berichten.','Dagelijkse situaties, verleden tijd, woordenschat en korte teksten.','Samenhangende taal, grammaticale constructies, teksten en gesprekken over bekende onderwerpen.','Complexere constructies, nuances in woordgebruik en langere teksten.'],
+ en:['Everyday phrases, simple questions, basic verbs and short messages.','Everyday situations, past tenses, vocabulary and short texts.','Connected language, grammar, texts and conversations about familiar subjects.','More complex structures, nuances of vocabulary and longer texts.']
+};
+const singlePath=i=>localizedPath(lang)+'test/'+L[i].toLowerCase()+'/';
+const mainPath=()=>localizedPath(lang)+(lang==='ru'?'?lang=ru':'');
+function levelLinks(){return '<section class="panel stack level-choice"><h2>'+esc(ui().choose)+'</h2><p>'+esc(ui().desc)+'</p><div class="level-choice-grid">'+L.map((l,i)=>'<a class="level-choice-card" href="'+singlePath(i)+'"><strong>'+l+'</strong><span>'+esc(ui().select)+'</span></a>').join('')+'</div></section>'}
+function learningLinks(){return '<nav class="actions learning-links"><a class="link-button" href="'+localizedPath(lang)+'grammar/">'+esc(ui().grammar)+'</a><a class="link-button" href="'+localizedPath(lang)+'videos/">'+esc(ui().video)+'</a></nav>'}
+function singleHome(){
+ const l=L[singleLevel],resumeLabel=state?.screen==='result'?'view':'resume';
+ return '<div class="stack"><nav><a href="'+mainPath()+'">← '+esc(ui().back)+'</a></nav><section class="hero"><div><p class="eyebrow">NT2 · '+l+'</p><h1>'+esc(ui().single)+' '+l+'</h1><p>'+esc(ui().desc)+'</p><p>'+esc(levelDetails[lang][singleLevel])+'</p><p>'+esc(ui().note)+'</p><p>'+esc(ui().limit)+'</p><div class="hero-cta">'+(state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary'))+'</div><p class="hero-micro">'+esc(tr('disclaimer'))+'</p></div>'+demoFeedback()+'</section>'+levelLinks()+learningLinks()+'</div>';
+}
 function home(){
+  if(singleLevel!==null)return singleHome();
   const resumeLabel=state?.screen==='result'?'view':'resume';
   return `<div class="stack">
   ${restoreFailed?'<p role="alert" class="notice warn">'+esc(tr('restoreError'))+'</p>':''}
   ${winterGreeting()}
   <section class="hero"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>${esc(tr('title'))}</h1><p>${esc(tr('subtitle'))}</p>
-  <ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }${button(tr('studyDictionary'),'studyDictionary','hero-demo')}${button(tr('videoLibrary'),'videoLibrary','hero-demo')}<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
+  <p class="hint"><strong>${esc(ui().full)}</strong></p><ul class="hero-facts"><li>${esc(tr('fourSkills'))}</li><li>${esc(tr('personalReview'))}</li></ul><div class="hero-cta ${state?'two':''}">${state?button(tr(resumeLabel),'resume','primary')+button(tr('restart'),'start','secondary'):button(tr('start'),'start','primary')}</div><p class="hero-micro">${esc(tr('ctaHint'))}</p><div class="hero-links">${button(tr('demoOpen'),'demo','hero-demo') }${button(tr('studyDictionary'),'studyDictionary','hero-demo')}${button(tr('videoLibrary'),'videoLibrary','hero-demo')}<a href="${localizedPath(lang,true)}">${esc(tr('aboutNav'))} →</a></div>
   ${NLAnalytics.available()?'<label class="analytics-consent"><input type="checkbox" data-analytics-consent '+(analyticsPreference?'checked':'')+'><span>'+esc(tr('analyticsConsent'))+'<small>'+esc(tr('analyticsPrivacy'))+'</small></span></label>':''}
   ${state&&state.screen!=='result'?'<p class="hint" style="margin-top:12px">'+esc(tr('savedAttempt'))+' · '+L[state.level]+' · '+timeString(state.remaining)+'</p>':''}</div>
   ${demoFeedback()}</section>
+  ${levelLinks()}${learningLinks()}
   <div class="meta-grid"><div class="metric"><strong>240</strong><small>${esc(tr('questions'))}</small></div><div class="metric"><strong>60</strong><small>${esc(tr('minutes'))}</small></div><div class="metric"><strong>4</strong><small>${esc(tr('levels'))}</small></div></div>
   <section class="panel stack"><h2>${esc(tr('competencies'))}</h2><div class="skills-grid">${tr('skills').map((s,i)=>'<article class="skill-card">'+skillIcon(i)+'<b>'+esc(s)+'</b><small>'+esc(tr('skillDesc')[i])+'</small></article>').join('')}</div></section>
   <section class="panel stack audience"><h2>${esc(tr('audienceTitle'))}</h2><ul class="rules">${tr('audience').map(s=>'<li>'+esc(s)+'</li>').join('')}</ul></section>
@@ -197,7 +226,7 @@ function test(){
     questions+='<fieldset class="qblock" lang="nl"><legend><span class="qnumber">'+(j+1)+'.</span> '+esc(q.q)+'</legend>'+[...q.o,'Ik weet het niet'].map((o,k)=>'<label class="option '+(k===4?'unknown':'')+'"><input type="radio" name="q'+j+'" value="'+k+'" data-question="'+j+'" '+(answers[j]===k?'checked':'')+'><span>'+esc(o)+'</span></label>').join('')+'</fieldset>';
   }
   return `<div class="test-layout"><aside class="sidebar stack"><section class="panel stack level-panel"><div class="section-head level-heading"><h3>${esc(tr('current'))}</h3><span class="tag">${L[level]}</span></div>
-  <div class="level-list" aria-label="${esc(tr('levels'))}">${L.map((l,i)=>'<div class="level-row '+(i===level?'current':passed.has(i)?'complete':'')+'"'+(i===level?' aria-current="step"':'')+'><b>'+l+'</b><span aria-hidden="true">'+esc(i===level?'●':passed.has(i)?'✓':'—')+'</span><span class="sr-only">'+esc(tr(i===level?'current':passed.has(i)?'completed':'pending'))+'</span></div>').join('')}</div><div class="level-actions"><small>${esc(tr('attempt'))} ${attempt}/2</small><div class="test-actions">${button('Ⅱ '+tr('pause'),'pause','pause-btn')}${button(tr('end'),'end','ghost')}</div></div><details class="test-menu" id="test-menu"><summary aria-label="${esc(tr('testMenu'))}" title="${esc(tr('testMenu'))}"><span aria-hidden="true">⋯</span></summary><div class="test-menu-popover"><small>${esc(tr('attempt'))} ${attempt}/2</small>${button('Ⅱ '+tr('pause'),'pause','mobile-pause-btn')}${button(tr('end'),'end','mobile-end-btn')}</div></details></section>
+  <div class="level-list" aria-label="${esc(tr('levels'))}">${L.map((l,i)=>singleLevel!==null&&i!==singleLevel?'':'<div class="level-row '+(i===level?'current':passed.has(i)?'complete':'')+'"'+(i===level?' aria-current="step"':'')+'><b>'+l+'</b><span aria-hidden="true">'+esc(i===level?'●':passed.has(i)?'✓':'—')+'</span><span class="sr-only">'+esc(tr(i===level?'current':passed.has(i)?'completed':'pending'))+'</span></div>').join('')}</div><div class="level-actions"><small>${esc(tr('attempt'))} ${attempt}/${singleLevel===null?2:1}</small><div class="test-actions">${button('Ⅱ '+tr('pause'),'pause','pause-btn')}${button(tr('end'),'end','ghost')}</div></div><details class="test-menu" id="test-menu"><summary aria-label="${esc(tr('testMenu'))}" title="${esc(tr('testMenu'))}"><span aria-hidden="true">⋯</span></summary><div class="test-menu-popover"><small>${esc(tr('attempt'))} ${attempt}/${singleLevel===null?2:1}</small>${button('Ⅱ '+tr('pause'),'pause','mobile-pause-btn')}${button(tr('end'),'end','mobile-end-btn')}</div></details></section>
   <details id="question-map-panel" class="panel map-panel" ${mapExpanded?'open':''}><summary><h3>${esc(tr('map'))}</h3><span class="mobile-map-skill" aria-hidden="true">${esc(tr('skills')[g])}</span><span class="map-count" id="map-count" aria-label="${n}/20 ${esc(tr('answeredCount'))}">${n}/20</span></summary><div class="map-content"><div class="question-map">${bank(level,variant).map((_,j)=>'<button type="button" aria-label="'+(j+1)+'" '+(j>=pos&&j<end?'aria-current="step"':'')+' class="'+(answers[j]!==null?'answered ':'')+(j>=pos&&j<end?'active':'')+'" data-goto="'+j+'">'+(j+1)+'</button>').join('')}</div><p class="map-legend">${esc(tr('mapHint'))}</p></div></details></aside>
   <div class="stack question-column"><section class="panel question-panel"><div class="test-top"><div class="section-head test-heading"><div class="test-heading-title"><h2>${esc(tr('skills')[g])}</h2><span class="tag">${L[level]}</span></div><small>${pos+1}${end>pos+1?'–'+end:''}/20</small></div>
   <div class="bar-header"><span>${esc(tr('progressLevel'))}</span><span id="progress-label">${n}/20 · ${pct(n,20)}%</span></div><div id="progress-bar">${bar(n,20,tr('progressLevel'))}</div><p id="answer-tip" class="hint answer-tip" ${n?'hidden':''}>${esc(tr('answerTip'))}</p></div>
@@ -207,7 +236,7 @@ function retryPage(){const h=state.history.at(-1),s=stats(h.level,h.answers,h.co
 function resultData(){
   const hist=state.history,latest=new Map();hist.forEach(h=>latest.set(h.level,h));
   const passed=[...passedLevels()],best=passed.length?Math.max(...passed):-1,assessed=hist.some(h=>h.complete);
-  const label=best>=0?L[best]:assessed?tr('below'):tr('undetermined');
+  const label=singleLevel!==null?(assessed?(best>=0?ui().passed:ui().failed):ui().partial):best>=0?L[best]:assessed?tr('below'):tr('undetermined');
   const sums=LIMITS.map(()=>({correct:0,total:0}));latest.forEach(h=>stats(h.level,h.answers,h.complete,h.variant).sections.forEach((s,i)=>{sums[i].correct+=s.correct;sums[i].total+=s.total}));
   return {hist,latest,best,assessed,label,sums};
 }
@@ -309,17 +338,18 @@ function errorReview(hist){
 function resultPage(){
   const {hist,latest,best,assessed,label,sums}=resultData();
   const retryUsed=hist.some(h=>h.attempt===2);
-  let out=`<div class="stack">${printHeading()}<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>
+  const resultHero=singleLevel===null?`<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${best>=0?label:assessed?'&lt;A1':'—'}</div><div><p class="eyebrow">${esc(tr('estimated'))}</p><h2>${esc(label)}</h2><p>${esc(assessed?tr('levelDetails')[best+1]:tr('incomplete'))}</p></div></section>`:`<section class="result-hero"><div class="result-badge ${best>=0?'badge-assessed':'badge-neutral'}">${L[singleLevel]}</div><div><p class="eyebrow">${esc(ui().scope)} ${L[singleLevel]}</p><h2>${esc(label)}</h2><p>${esc(ui().limit)}</p><div class="actions no-print">${assessed&&best>=0&&singleLevel<3?'<a class="link-button primary" href="'+singlePath(singleLevel+1)+'">'+esc(ui().next)+'</a>':assessed&&best<0&&singleLevel>0?'<a class="link-button" href="'+singlePath(singleLevel-1)+'">'+esc(ui().lower)+'</a>':''}<a class="link-button" href="${mainPath()}">${esc(ui().back)}</a></div></div></section>`;
+  let out=`<div class="stack">${printHeading()}${resultHero}
   ${state.reason==='time'?'<p class="notice warn">'+esc(tr('timeUp'))+'</p>':''}<p class="notice">${esc(tr('disclaimer'))}${retryUsed?' '+esc(tr('attemptFull')):''}</p>
   ${studySummary(sums)}${studyNextStep(hist)}${priorityTopics(latest)}<section class="panel stack"><h2>${esc(tr('summary'))}</h2>`;
-  for(let i=0;i<4;i++){const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
+  for(let i=0;i<4;i++){if(singleLevel!==null&&i!==singleLevel)continue;const rows=hist.filter(h=>h.level===i);out+='<div class="level-report"><div class="section-head"><h3>'+L[i]+'</h3><span class="tag">'+esc(rows.length?(passedLevels().has(i)?tr('completed'):rows.at(-1).complete?tr('failed'):tr('partial')):tr('pending'))+'</span></div>';
     for(const h of rows){const s=stats(i,h.answers,h.complete,h.variant);out+='<div class="bar-header"><span>'+esc(tr('attempt'))+' '+h.attempt+(h.complete?'':' · '+esc(tr('partial')))+'</span><b>'+s.correct+'/'+s.total+' · '+pct(s.correct,s.total)+'%</b></div>'+scoreBar(s.correct,s.total,L[i]+' '+tr('attempt')+' '+h.attempt)}
     out+='</div>';
   }
   out+=`</section><section class="panel stack"><h2>${esc(tr('competencies'))}</h2><p class="hint">${esc(tr('chartNote'))}</p><div class="chart-grid">${sums.map((s,i)=>'<article class="chart-card score-'+scoreTone(s.correct,s.total)+'">'+chartLabel(i)+'<strong>'+(s.total?pct(s.correct,s.total)+'%':'—')+'</strong>'+scoreBar(s.correct,s.total,tr('skills')[i])+'<small>'+ (s.total?s.correct+'/'+s.total+' '+esc(tr('trueScore')):esc(tr('noData')))+'</small></article>').join('')}</div>`;
   // Show each assessed level's four competency scores with fixed denominators for complete attempts.
   for(const [i,h] of latest){let z=stats(i,h.answers,h.complete,h.variant);out+='<div class="level-report"><h3>'+L[i]+'</h3>'+z.sections.map((s,j)=>'<div class="score-line"><span>'+esc(tr('skills')[j])+'</span>'+scoreBar(s.correct,s.total,tr('skills')[j])+'<span>'+(s.total?s.correct+'/'+s.total:'—')+'</span></div>').join('')+'</div>'}
-  out+='</section>'+errorReview(hist)+'<section class="panel stack"><h2>'+esc(tr('recommendations'))+'</h2><p>'+esc(tr('practiceLevel'))+': <b>'+L[Math.min(best+1,3)]+'</b></p><div class="recommend">';
+  out+='</section>'+errorReview(hist)+'<section class="panel stack"><h2>'+esc(tr('recommendations'))+'</h2><p>'+esc(tr('practiceLevel'))+': <b>'+L[singleLevel===null?Math.min(best+1,3):Math.min(singleLevel+(best>=0?1:0),3)]+'</b></p><div class="recommend">';
   const weak=sums.map((s,i)=>({...s,i})).filter(s=>s.total&&s.correct<s.total).sort((a,b)=>a.correct/a.total-b.correct/b.total);
   if(weak.length){weak.forEach((s,k)=>{const topics=new Set();latest.forEach(h=>bank(h.level,h.variant).forEach((q,j)=>{if(group(j)===s.i&&h.answers[j]!==null&&h.answers[j]!==q.k)topics.add(q.t)}));out+='<div class="notice"><b>'+esc(tr('skills')[s.i])+(k===0?' · '+esc(tr('focus')):'')+'</b><p>'+esc(tr('recommendSkills')[s.i])+'</p><small lang="nl">'+esc([...topics].join(' · '))+'</small></div>'})}
   else if(hist.length)out+='<p>'+esc(tr('strong'))+'</p>';
@@ -328,7 +358,7 @@ function resultPage(){
 }
 function shareText(){
   const {label,sums}=resultData();
-  return tr('reportTitle')+'\n'+tr('estimated')+': '+label+'\n'+sums.filter(s=>s.total).map(s=>{const i=sums.indexOf(s);return tr('skills')[i]+': '+pct(s.correct,s.total)+'% ('+s.correct+'/'+s.total+')'}).join('\n')+'\n'+tr('disclaimer')+'\n'+siteURL(lang);
+  return tr('reportTitle')+'\n'+(singleLevel===null?tr('estimated'):ui().scope+' '+L[singleLevel])+': '+label+'\n'+sums.filter(s=>s.total).map(s=>{const i=sums.indexOf(s);return tr('skills')[i]+': '+pct(s.correct,s.total)+'% ('+s.correct+'/'+s.total+')'}).join('\n')+'\n'+tr('disclaimer')+'\n'+siteURL(lang);
 }
 async function share(){
   const text=shareText();
@@ -394,7 +424,7 @@ function bindQuestionNav(){
   if(typeof window.ResizeObserver==='function'){navSizeObserver=new window.ResizeObserver(update);navSizeObserver.observe(nav)}
 }
 function render(scroll){
-  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=(view==='dictionary'?tr('studyDictionary'):view==='practice'?tr('studyPractice'):view==='videos'?tr('videoLibrary'):SEARCH_PAGES[lang][0])+' | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
+  document.documentElement.lang=lang;if(document.documentElement.dataset)document.documentElement.dataset.view=view;const label=document.getElementById('lang-label');if(label)label.textContent=tr('language');document.title=(view==='dictionary'?tr('studyDictionary'):view==='practice'?tr('studyPractice'):view==='videos'?(videoLesson()?.title||tr('videoLibrary')):singleLevel!==null?ui().single+' '+L[singleLevel]:SEARCH_PAGES[lang][0])+' | Nederlandse Les';langEl.value=lang;langEl.setAttribute('aria-label',tr('language'));
   const languageGroup=document.getElementById('desktop-languages');if(languageGroup)languageGroup.setAttribute('aria-label',tr('language'));
   document.querySelectorAll('button[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
   const about=document.getElementById('about-link'), footerAbout=document.getElementById('footer-about');
@@ -404,7 +434,7 @@ function render(scroll){
   for(const [id,kind,index] of [['footer-dictionary','dictionary',1],['footer-practice','practice',2]]){
     const a=document.getElementById(id);if(a){a.href=localizedPath(lang)+kind+'/';a.textContent=SEARCH_PAGES[lang][index];a.hidden=view==='test'||view==='retry'}
   }
-  const videoFooter=document.getElementById('footer-videos');if(videoFooter){videoFooter.href=localizedPath(lang)+'?videos=1'+(lang==='ru'?'&lang=ru':'');videoFooter.textContent=tr('videoLibrary');videoFooter.hidden=view==='test'||view==='retry'}
+  const videoFooter=document.getElementById('footer-videos');if(videoFooter){videoFooter.href=localizedPath(lang)+'videos/';videoFooter.textContent=tr('videoLibrary');videoFooter.hidden=view==='test'||view==='retry'}
   try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():view==='dictionary'?dictionaryPage():view==='practice'?studyPracticePage():view==='videos'?videoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
@@ -445,5 +475,29 @@ window.addEventListener('pageshow',()=>{if(view==='test'&&!document.hidden)tickA
 window.addEventListener('beforeprint',()=>{if(!printedDetails.length)openPrint()});
 window.addEventListener('afterprint',closePrint);
 window.addEventListener('error',e=>{if(e.error){console.error(e.error);notify(tr('technical'));save()}});
-load();setupVocabulary();videoLoad();if(typeof location.search==='string'){const route=new URLSearchParams(location.search);if(route.has('videos')){view='videos';const id=route.get('videos');videoActive=id==='preview'||videoCatalog().some(x=>x.id===id)?id:''}else if(route.get('demo')==='1')view='demo';else if(route.get('dictionary')==='1'){view='dictionary';studyReturn=state?.screen==='result'?'result':'home'}else if(route.get('practice')==='1'){view='practice';studyReturn=state?.screen==='result'?'result':'home'}}render(false);setInterval(tick,1000);setInterval(studyRefreshDay,60000);
-
+const lazyLoaded=new Set(),lazyJobs=new Map();
+function lazyScript(src){
+ if(lazyLoaded.has(src))return Promise.resolve();
+ if(lazyJobs.has(src))return lazyJobs.get(src);
+ const job=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.async=false;script.onload=()=>{lazyLoaded.add(src);resolve()};script.onerror=()=>{script.remove();reject(new Error(src))};document.head.append(script)});
+ lazyJobs.set(src,job);job.catch(()=>lazyJobs.delete(src));return job;
+}
+let vocabJob=null,videoJob=null;
+function vocabularyReady(){return typeof smartWords!=='undefined'&&(typeof document.createElement!=='function'||lazyLoaded.has('vocabulary-a1-b1-007.js?v=1'))}
+function loadVocabulary(){if(vocabularyReady())return Promise.resolve();if(vocabJob)return vocabJob;vocabJob=(async()=>{if(typeof smartWords==='undefined')await lazyScript('study-lexicon.js?v=1');for(let i=1;i<=7;i++)await lazyScript('vocabulary-a1-b1-'+String(i).padStart(3,'0')+'.js?v=1')})();vocabJob.catch(()=>{vocabJob=null});return vocabJob}
+function videoReady(){return typeof VIDEO_LESSONS!=='undefined'}
+function loadVideos(){if(videoReady())return Promise.resolve();if(videoJob)return videoJob;videoJob=lazyScript('video-lessons-data.js?v=15').then(()=>videoLoad());videoJob.catch(()=>{videoJob=null});return videoJob}
+function loadTool(promise,callback){promise.then(callback).catch(()=>notify(tr('technical')))}
+load();setupVocabulary();if(videoReady())videoLoad();
+const initialRoute=new URLSearchParams(typeof location.search==='string'?location.search:'');if(document.body?.dataset.routeVideo&&!initialRoute.has('videos'))initialRoute.set('videos',document.body.dataset.routeVideo);
+function boot(){
+ if(initialRoute?.has('videos')){view='videos';const id=initialRoute.get('videos');videoActive=id==='preview'||videoCatalog().some(x=>x.id===id)?id:''}
+ else if(initialRoute?.get('demo')==='1')view='demo';
+ else if(initialRoute?.get('dictionary')==='1'){view='dictionary';studyReturn=state?.screen==='result'?'result':'home'}
+ else if(initialRoute?.get('practice')==='1'){view='practice';studyReturn=state?.screen==='result'?'result':'home'}
+ render(false);
+}
+if(initialRoute?.has('videos')&&!videoReady())loadVideos().then(boot).catch(()=>{render(false);notify(tr('technical'))});
+else if((initialRoute?.get('dictionary')==='1'||initialRoute?.get('practice')==='1')&&!vocabularyReady())loadVocabulary().then(boot).catch(()=>{render(false);notify(tr('technical'))});
+else boot();
+setInterval(tick,1000);setInterval(studyRefreshDay,60000);

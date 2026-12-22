@@ -2,6 +2,13 @@
 
 Static multilingual (NL/RU/UA/EN) adaptive placement test, A1–B2, hosted on GitHub Pages.
 
+## Independent level tests and SEO pages
+- The original adaptive A1–B2 placement test is unchanged. Choose A1, A2, B1 or B2 directly at `test/<level>/` (all four languages) for exactly 20 questions from the same rotating bank. The report evaluates only that level; it does not infer a lower/higher overall CEFR level. Independent progress is saved separately and excluded from the existing adaptive-test analytics, avoiding incompatible or misleading aggregate results.
+- Stable localized routes: `videos/` and one route per published video; `grammar/` with six topics and answer reveals; `woorden/a1/` and `woorden/a2/` with examples and vocabulary practice. The original query-param dictionary, practice and video links still work.
+- The initial test page loads the vocabulary packs and video lesson dataset on demand instead of eagerly. Existing test questions, audio, reports, word storage and video learning progress are preserved.
+- Regenerate the 116 localized pages and sitemap with `python3 scripts/build_pages.py` (Node.js is needed to read the existing video/vocabulary datasets). This does not alter the question bank.
+- Run `node tests/smoke.cjs && node tests/site-meta.cjs && node tests/learning.cjs`. For optional browser checks use `node tests/seo-modes.cjs` with a local server and Playwright Chromium installed.
+
 ## Version 3.0
 - Original 80 questions, eight reading texts and eight original MP3 recordings preserved. Audio is loaded only as needed (`preload="none"`).
 - Each level has 20 questions: 15–20 correct advances automatically (or finishes B2), 10–14 correct allows one retry (now using a different parallel form), 0–9 ends the test. A retry must reach 15/20 to advance. No correct answers are revealed until the test finishes.

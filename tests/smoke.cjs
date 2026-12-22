@@ -1,9 +1,9 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
 const storage=new Map();
 const vocabularyPacks=fs.readdirSync(require('node:path').join(__dirname,'..')).filter(p=>/^vocabulary-a1-b1-\d+\.js$/.test(p)).sort();
-function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected request')},analytics=false){
+function makeContext(initial=storage,fetchFn=async()=>{throw Error('Unexpected request')},analytics=false,route={}){
  const elements={};const el=id=>elements[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},classes:new Set(),classList:{toggle(name,on){const x=elements[id].classes;if(on)x.add(name);else x.delete(name)}},addEventListener(){},setAttribute(){},focus(){}};
- const doc={hidden:false,getElementById:el,documentElement:{dataset:{}},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
+ const doc={body:{dataset:route},hidden:false,getElementById:el,documentElement:{dataset:{}},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){}};
  const window={scrollTo(){},addEventListener(){},print(){}};
  const localStorage={getItem:k=>initial.get(k)??null,setItem:(k,v)=>initial.set(k,v),removeItem:k=>initial.delete(k)};
  const ctx=vm.createContext({document:doc,window,localStorage,console,Date,URLSearchParams,confirm:()=>true,prompt(){},navigator:{},crypto:require('node:crypto').webcrypto,fetch:fetchFn,setInterval(){},setTimeout(){},clearTimeout(){},location:{reload(){}}});
@@ -596,3 +596,30 @@ const videoPayload=JSON.parse(vr('JSON.stringify(videoSubmissionDraft(sampleLess
 assert.equal(videoPayload.learner_name,'Testalias');assert.equal(videoPayload.answers.length,4);assert(videoPayload.answers.some(a=>a.key==='warm-0'&&a.auto_correct===null));assert(videoPayload.answers.some(a=>a.key==='0-0'&&a.auto_correct===true));assert(videoPayload.answers.some(a=>a.key==='3-0'&&a.kind==='model'));
 assert(vr('videoEmbedURL(sampleLesson).includes("autoplay=0")'));
 console.log('PASS: collapsible video library, sticky single player, grading, teacher submission snapshot, transcript permission and preserved test.');
+
+// Independent single-level tests share the original bank but never overwrite adaptive progress.
+const independentStorage=new Map();
+const adaptive=makeContext(independentStorage);
+adaptive.run('start();choose(0,0)');
+const fullSnapshot=independentStorage.get('nederlandse-les-v3');
+for(const [i,level] of ['A1','A2','B1','B2'].entries()){
+ const fixed=makeContext(independentStorage,undefined,false,{routeLang:'ru',routeLevel:level});
+ assert.equal(fixed.run('singleLevel'),i);
+ fixed.run('start()');
+ assert.equal(fixed.run('state.level'),i);
+ fixed.run('state.answers=bank(state.level,state.variant).map(q=>q.k);submitLevel()');
+ assert.equal(fixed.run('state.screen'),'result');
+ assert.equal(fixed.run('state.history.length'),1);
+ assert.equal(fixed.run('state.level'),i);
+ assert.equal(fixed.run('resultData().best'),i);
+ assert.equal(independentStorage.get('nederlandse-les-v3'),fullSnapshot);
+ const restored=makeContext(independentStorage,undefined,false,{routeLang:'uk',routeLevel:level});
+ assert.equal(restored.run('state.level'),i);
+ assert.equal(restored.run('lang'),'uk');
+ restored.run('start();state.answers=bank(state.level,state.variant).map(q=>(q.k+1)%4);submitLevel()');
+ assert.equal(restored.run('state.screen'),'result');
+ assert.equal(restored.run('resultData().best'),-1);
+ assert(!restored.el('app').innerHTML.includes('&lt;A1'));
+ assert.equal(independentStorage.get('nederlandse-les-v3'),fullSnapshot);
+}
+console.log('PASS: independent level tests, pass/fail, variant rotation, localized reports, saved full test and separate storage.');

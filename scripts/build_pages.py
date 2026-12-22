@@ -130,7 +130,7 @@ def head(lang,about):
     x=D[lang];learn=LEARN[lang].get(about) if isinstance(about,str) else None
     title=((learn['title'] if learn else x['about'] if about else SEARCH_TITLE[lang])+' | Nederlandse Les')
     desc=learn['desc'] if learn else x['sections'][0][1] if about else x['desc']
-    base='../'*(int(lang!='ru')+int(bool(about))) or './'
+    base='../'*(route(lang,about).count('/')) or './'
     image=SITE+('assets/share-study.jpg' if learn else 'assets/share-v2-'+lang+'.jpg')
     share_title=title if about else SOCIAL[lang][0]+' | Nederlandse Les'
     share_desc=desc if about else SOCIAL[lang][1]
@@ -141,7 +141,7 @@ def head(lang,about):
         token=verification.read_text(encoding='utf-8').strip()
         if token: metas['google-site-verification']=token
     og={'og:type':'website','og:site_name':'Nederlandse Les','og:title':share_title,'og:description':share_desc,'og:url':url(lang,about),'og:image':image,'og:image:secure_url':image,'og:image:type':'image/jpeg','og:image:width':'1200','og:image:height':'630','og:image:alt':image_alt,'og:locale':x['locale']}
-    return '\n'.join(['<!doctype html>',f'<html lang="{lang}">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',f'<base id="site-base" href="{base}">',f'<title>{e(title)}</title>']+[f'<meta name="{k}" content="{e(v)}">' for k,v in metas.items()]+[f'<meta property="{k}" content="{e(v)}">' for k,v in og.items()]+[f'<meta property="og:locale:alternate" content="{d["locale"]}">' for l,d in D.items() if l!=lang]+[f'<link rel="image_src" href="{image}">',f'<link rel="canonical" href="{url(lang,about)}">']+[f'<link rel="alternate" hreflang="{l}" href="{url(l,about)}">' for l in D]+[f'<link rel="alternate" hreflang="x-default" href="{url("ru",about)}">','<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">','<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">','<link rel="stylesheet" href="styles.css?v=19">'])
+    return '\n'.join(['<!doctype html>',f'<html lang="{lang}">','<head>','<meta charset="utf-8">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',f'<base id="site-base" href="{base}">',f'<title>{e(title)}</title>']+[f'<meta name="{k}" content="{e(v)}">' for k,v in metas.items()]+[f'<meta property="{k}" content="{e(v)}">' for k,v in og.items()]+[f'<meta property="og:locale:alternate" content="{d["locale"]}">' for l,d in D.items() if l!=lang]+[f'<link rel="image_src" href="{image}">',f'<link rel="canonical" href="{url(lang,about)}">']+[f'<link rel="alternate" hreflang="{l}" href="{url(l,about)}">' for l in D]+[f'<link rel="alternate" hreflang="x-default" href="{url("ru",about)}">','<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">','<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">','<link rel="stylesheet" href="styles.css?v=20">'])
 def entry(lang,demo=False):
     return link(lang)+('?demo=1' if demo else '?lang=ru' if lang=='ru' else '')+('&lang=ru' if demo and lang=='ru' else '')
 def header(lang,about):
@@ -163,7 +163,8 @@ def footer(lang,about):
     else:
         nav=f'<a id="footer-about" href="{link(lang,True)}">{e(x["about"])}</a>'
     nav+=f'<a id="footer-dictionary" href="{link(lang,"dictionary")}">{e(learn["dictionary"]["nav"])}</a><a id="footer-practice" href="{link(lang,"practice")}">{e(learn["practice"]["nav"])}</a>'
-    nav+=f'<a id="footer-videos" href="{e(app_link(lang,"videos"))}">{e(VIDEO_NAV[lang])}</a>'
+    nav+=f'<a id="footer-videos" href="{link(lang,"videos")}">{e(VIDEO_NAV[lang])}</a>'
+    nav+=f'<a href="{link(lang,"grammar")}">{e({"ru":"Грамматика","nl":"Grammatica","uk":"Граматика","en":"Grammar"}[lang])}</a>'
     return '<footer class="footer">Nederlandse Les <span>·</span><nav class="footer-nav">'+nav+'</nav></footer>'
 def learn_page(lang,kind):
     x=D[lang];item=LEARN[lang][kind];other='practice' if kind=='dictionary' else 'dictionary'
@@ -192,8 +193,8 @@ for lang,x in D.items():
             s+='\n<link rel="stylesheet" href="study-links.css?v=5">'
             s+='\n<link rel="stylesheet" href="video-lessons.css?v=3">'
             s+='\n<link rel="stylesheet" href="winter.css?v=1">'
-            for src in ['data.js','translations.js?v=12','explanations.js?v=6','variants.js?v=4','learning.js?v=1','choice-glossary.js?v=1','analytics-config.js?v=5','analytics-client.js?v=7','study-cards.js?v=2','study.js?v=11','study-lexicon.js?v=1','vocabulary-a1-b1-001.js?v=1','vocabulary-a1-b1-002.js?v=1','vocabulary-a1-b1-003.js?v=1','vocabulary-a1-b1-004.js?v=1','vocabulary-a1-b1-005.js?v=1','vocabulary-a1-b1-006.js?v=1','vocabulary-a1-b1-007.js?v=1','demo.js?v=6','video-lessons-data.js?v=15','video-lessons.js?v=10','app.js?v=26']:s+=f'\n<script defer src="{src}"></script>'
-            s+='\n</head><body'+(f' data-route-lang="{lang}"' if lang!='ru' else '')+'>'+header(lang,False)
+            for src in ['data.js','translations.js?v=12','explanations.js?v=6','variants.js?v=4','learning.js?v=1','choice-glossary.js?v=1','analytics-config.js?v=5','analytics-client.js?v=7','study-cards.js?v=2','study.js?v=12','demo.js?v=6','video-lessons.js?v=11','app.js?v=27']:s+=f'\n<script defer src="{src}"></script>'
+            s+='\n</head><body'+f' data-route-lang="{lang}"'+'>'+header(lang,False)
             s+=f'<main id="app" tabindex="-1"><section class="panel stack static-entry"><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>{e(x["title"])}</h1><p>{e(x["desc"])}</p><ul class="rules">'+''.join('<li>'+e(y)+'</li>' for y in x['facts'])+f'</ul><p>{e(x["cta"])}</p><h2>{e(x["audience_title"])}</h2><ul class="rules">'+''.join('<li>'+e(y)+'</li>' for y in x['audience'])+f'</ul><p><a href="{link(lang,True)}">{e(x["about"])}</a></p><p id="loading" role="status">{e(x["loading"])}</p><noscript><p>{e(x["js"])}</p></noscript></section></main>'+footer(lang,False)
             s+='<div id="toast" role="status" aria-live="polite" hidden></div><script>window.addEventListener("load",function(){setTimeout(function(){var el=document.getElementById("loading");if(el)el.textContent='+json.dumps(x['error'],ensure_ascii=False)+'},1200)});</script>'
         path.write_text(s+'\n</body>\n</html>\n',encoding='utf-8')
@@ -203,3 +204,6 @@ for lang in D:
         path.write_text(learn_page(lang,kind),encoding='utf-8')
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+url(l,a)+'</loc></url>\n' for l in D for a in (False,True,'dictionary','practice'))+'</urlset>\n',encoding='utf-8')
 
+
+from seo_pages import build
+build(ROOT,SITE,D,route,link,head,header,footer)

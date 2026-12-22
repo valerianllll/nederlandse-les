@@ -501,6 +501,7 @@ function saveStudyBatch(action){
  }else notifyStudySaved(r.added,r.ids,true);
 }
 function showDictionary(){
+ if(!vocabularyReady()){loadTool(loadVocabulary(),()=>showDictionary());return;}
  if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo','videos'].includes(view)?view:'home';studyDraft=null;studyQuery='';studySourceFilter='all';}
  accountTime();changeView('dictionary');syncLocaleUrl();
 }
@@ -510,6 +511,7 @@ function leaveDictionary(){
  changeView(target);syncLocaleUrl();
 }
 function showStudyPractice(topic='all'){
+ if(!vocabularyReady()){loadTool(loadVocabulary(),()=>showStudyPractice(topic));return;}
  if(!['dictionary','practice'].includes(view)){studyReturn=['result','demo','videos'].includes(view)?view:'home';studyQuery='';studySourceFilter='all';}
  if(topic!=='selection')studyPracticeIds=[];
  studyRound=null;studyDraft=null;studyPracticeMode='flashcards';studyPracticeTopic=topic==='all'||topic==='due'||topic==='selection'||studyScopeEntries(topic).length?topic:'all';
@@ -522,6 +524,7 @@ function startStudyDuePractice(){
  beginStudyRound('nl-meaning','due','flashcards');
 }
 function openStudySelection(ids){
+ if(!vocabularyReady()){loadTool(loadVocabulary(),()=>openStudySelection(ids));return;}
  studyPracticeIds=[...new Set(ids)];
  showStudyPractice('selection');
  if(studyScopeEntries('selection').length)beginStudyRound('nl-meaning','selection','flashcards');
