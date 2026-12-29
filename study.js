@@ -252,7 +252,7 @@ class LocalVocabulary{
   const found=this.match(card);if(found)return {duplicate:true,entry:found};
   const entry=studyCleanEntry({...card,id:crypto.randomUUID(),progress:studyDefaultProgress()});
   if(!entry)throw Error('Invalid vocabulary entry');
-  this.entries.unshift(entry);return {entry,saved:this.persist()}
+  this.entries.unshift(entry);const saved=this.persist();if(saved&&typeof NLStudyAnalytics!=='undefined')NLStudyAnalytics.word(entry);return {entry,saved}
  }
  update(id,card){
   const i=this.entries.findIndex(e=>e.id===id);if(i<0)return null;
@@ -453,17 +453,18 @@ function refreshReportStudy(){
  }
 }
 function saveReportCards(cards){
- const entries=[];let added=0;
+ const entries=[],newEntries=[];let added=0;
  for(const card of cards){
   let entry=studyReportMatch(card);
   if(!entry){
    entry=studyCleanEntry({...card,id:crypto.randomUUID(),progress:studyDefaultProgress()});
    if(!entry)continue;
-   vocabulary.entries.unshift(entry);added++;
+   vocabulary.entries.unshift(entry);newEntries.push(entry);added++;
   }
   if(!entries.some(e=>e.id===entry.id))entries.push(entry);
  }
  const saved=entries.length>0&&(!added&&vocabulary.status==='ok'||vocabulary.persist());
+ if(saved&&typeof NLStudyAnalytics!=='undefined')newEntries.forEach(e=>NLStudyAnalytics.word(e));
  refreshReportStudy();
  return {ids:entries.map(e=>e.id),saved,added};
 }
@@ -674,6 +675,7 @@ function beginStudyRound(direction,topic=studyPracticeTopic,mode=studyPracticeMo
  const entries=studyScopeEntries(topic);if(!entries.length)return;
  studyPracticeTopic=topic;studyPracticeMode=mode;
  const ids=studyRoundIds(entries,topic==='selection'||topic==='due');
+ if(typeof NLStudyAnalytics!=='undefined')NLStudyAnalytics.send('practice_start');
  studyRound={direction,topic,mode,ids,index:0,card:null,revealed:false,typed:'',unknown:false,choiceIndex:null,automatic:null,outcomes:[],repeated:[],recorded:false};render(true);
  if(mode==='typing')document.getElementById('study-answer')?.focus();
 }
@@ -681,6 +683,7 @@ function recordStudyOutcome(r,outcome){
  if(r.recorded)return;
  const result=vocabulary.record(r.ids[r.index],outcome);
  r.recorded=true;
+ if(result?.saved&&typeof NLStudyAnalytics!=='undefined'&&result.entry.source.kind!=='demo')NLStudyAnalytics.send('practice_'+outcome,result.entry.term);
  if(result&&!result.saved)notify(tr('studyStorageWarning'));
 }
 function showStudyReveal(r){
@@ -718,6 +721,7 @@ function nextStudyCard(outcome){
   r.repeated.push(id);r.ids.splice(Math.min(r.ids.length,r.index+4),0,id);
  }
  r.outcomes.push(outcome);r.index++;r.card=null;r.revealed=false;r.typed='';r.unknown=false;r.choiceIndex=null;r.automatic=null;r.recorded=false;
+ if(r.index>=r.ids.length&&typeof NLStudyAnalytics!=='undefined')NLStudyAnalytics.send('practice_complete');
  render(true);if(r.mode==='typing')document.getElementById('study-answer')?.focus();
 }
 function repeatStudyRound(){

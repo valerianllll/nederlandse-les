@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; base-uri 'self'; form-action 'self'; object-src 'none'">
   <title>Аналитика — Nederlandse Les</title>
   <link rel="stylesheet" href="styles.css?v=6">
-  <link rel="stylesheet" href="analytics-admin.css?v=2">
+  <link rel="stylesheet" href="analytics-admin.css?v=3">
   <script defer src="data.js"></script>
   <script defer src="explanations.js?v=6"></script>
   <script defer src="variants.js?v=4"></script>
@@ -16,7 +16,7 @@
   <script defer src="analytics-config.js?v=1"></script>
   <script defer src="analytics-model.js?v=1"></script>
   <script defer src="flow-model.js?v=1"></script>
-  <script defer src="analytics-admin.js?v=5"></script>
+  <script defer src="analytics-admin.js?v=6"></script>
 </head>
 <body class="admin-body">
 <header class="header"><div class="topbar">
@@ -41,28 +41,29 @@
   </section>
   <section id="dashboard" hidden class="stack">
     <div class="admin-heading"><div><p class="eyebrow">NT2 Niveautest · A1–B2</p><h1>Аналитика</h1><p class="hint" id="updated-at">Загрузка данных…</p></div>
-      <div class="actions"><button type="button" id="refresh">Обновить</button><button type="button" class="primary" id="export" disabled>Скачать CSV</button></div>
+      <div class="actions"><button type="button" id="refresh">Обновить</button><button type="button" class="primary" id="export" disabled>CSV тестов</button></div>
     </div>
     <section class="panel filters" aria-label="Фильтр периода">
       <label for="range">Период<select id="range"><option value="all">Всё время</option><option value="7">Последние 7 дней</option><option value="30">Последние 30 дней</option><option value="90">Последние 90 дней</option><option value="custom" hidden>Выбранные даты</option></select></label>
       <div class="date-fields"><label for="date-from">С даты<input type="date" id="date-from"></label><label for="date-to">По дату<input type="date" id="date-to"></label><button type="button" id="apply-dates">Применить</button></div>
     </section>
-    <div id="data-status" class="notice" role="status" hidden></div>
-    <section class="panel stack" id="traffic-panel">
+    <nav class="analytics-nav" aria-label="Разделы аналитики">
+<button type="button" data-admin-tab="overview" aria-pressed="true">Обзор <small>Посещения и активность</small></button>
+<button type="button" data-admin-tab="tests" aria-pressed="false">Тесты <small>Результаты и ошибки</small></button>
+<button type="button" data-admin-tab="dictionary" aria-pressed="false">Словарь <small>Слова и тренировки</small></button>
+<button type="button" data-admin-tab="grammar" aria-pressed="false">Грамматика <small>Темы и упражнения</small></button>
+<button type="button" data-admin-tab="videos" aria-pressed="false">Видеоуроки <small>Активность и работы</small></button>
+</nav>
+<div id="data-status" class="notice" role="status" hidden></div>
+    <div class="stack" data-admin-panel="overview"><section class="panel stack"><h2>Учебная активность</h2><p class="hint">Добровольные события, количество активных вкладок — не уникальные люди.</p><div id="study-overview"></div></section><section class="panel stack" id="traffic-panel">
       <div class="section-head"><div><h2>Посещаемость сайта</h2><p class="hint">Просмотры страниц и приблизительные входы, не уникальные люди. Без cookies и идентификаторов. Даты — по Амстердаму.</p></div></div>
       <p class="hint" id="traffic-status" role="status">Загрузка посещаемости…</p>
       <div id="traffic-data"></div>
     </section>
-    <section class="panel stack" id="flow-panel">
+    </div><div class="stack" data-admin-panel="tests" hidden><section class="panel stack" id="flow-panel">
       <div class="section-head"><div><h2>Прохождение тестов</h2><p class="hint">Только добровольно отправленные данные, по последней активности за выбранный период. Попытки, не уникальные люди. Новая статистика не восстанавливает прошлые посещения.</p></div></div>
       <p class="hint" id="flow-status" role="status">Загрузка прохождений…</p>
       <div id="flow-data"></div>
-    </section>
-    <section class="panel stack" id="video-review-panel">
-      <div class="section-head"><div><h2>Видеоуроки · работы учеников <span id="video-review-count" class="tag">0</span></h2><p class="hint">Отправленные учеником ответы. Имя или псевдоним указывает сам ученик; это не подтверждённая личность.</p></div></div>
-      <label for="video-review-filter">Показать<select id="video-review-filter"><option value="all">Все работы</option><option value="new">Ожидают проверки</option><option value="reviewed">Проверенные</option></select></label>
-      <p class="hint" id="video-review-status" role="status" hidden></p>
-      <div id="video-review-data"></div>
     </section>
     <div id="overview"></div>
     <section class="panel stack" id="feedback-panel">
@@ -79,6 +80,16 @@
       </div>
       <div id="details-data" class="stack"></div>
     </section>
+</div>
+<div class="stack" data-admin-panel="dictionary" hidden><section class="panel stack"><h2>Словарь и тренировки</h2><div id="study-dictionary"></div></section></div>
+<div class="stack" data-admin-panel="grammar" hidden><section class="panel stack"><h2>Грамматика</h2><div id="study-grammar"></div></section></div>
+<div class="stack" data-admin-panel="videos" hidden><section class="panel stack"><h2>Использование видеоуроков</h2><div id="study-videos"></div></section>    <section class="panel stack" id="video-review-panel">
+      <div class="section-head"><div><h2>Видеоуроки · работы учеников <span id="video-review-count" class="tag">0</span></h2><p class="hint">Отправленные учеником ответы. Имя или псевдоним указывает сам ученик; это не подтверждённая личность.</p></div></div>
+      <label for="video-review-filter">Показать<select id="video-review-filter"><option value="all">Все работы</option><option value="new">Ожидают проверки</option><option value="reviewed">Проверенные</option></select></label>
+      <p class="hint" id="video-review-status" role="status" hidden></p>
+      <div id="video-review-data"></div>
+    </section>
+</div>
   </section>
 </main>
 <footer class="footer">Nederlandse Les · Analytics</footer>

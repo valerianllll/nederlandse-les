@@ -20,7 +20,7 @@ const sitemap=fs.readFileSync('sitemap.xml','utf8');
 for(const [_,url] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)){
  const route=new URL(url).pathname.replace('/nederlandse-les/','');
  const html=fs.readFileSync(route+'index.html','utf8');
- assert.equal((html.match(/src="traffic\.js\?v=1"/g)||[]).length,1,route);
+ assert.equal((html.match(/src="traffic\.js\?v=2"/g)||[]).length,1,route);
  assert.equal((html.match(/src="analytics-config\.js\?v=5"/g)||[]).length,1,route);
 }
 assert(!fs.readFileSync('admin.html','utf8').includes('src="traffic.js'));

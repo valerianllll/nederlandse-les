@@ -26,7 +26,7 @@ async function ensureToken(){if(!session)throw Error('Необходимо во�
   return session.access_token;
 }
 async function access(){const token=await ensureToken();return await api('/rest/v1/rpc/nl_analytics_access',{method:'POST',token,body:{}})===true}
-function showLogin(msg=''){requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';by('traffic-data').innerHTML='';by('flow-data').innerHTML='';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
+function showLogin(msg=''){activityRows=[];activityOK=false;trafficPages=new Map();trafficOK=false;for(const id of studyPanels)by(id).innerHTML='';selectTab('overview');requestSeq++;loading=false;loaded=false;rows=[];feedbackRows=[];videoRows=[];by('video-review-data').innerHTML='';by('video-review-count').textContent='0';by('feedback-data').innerHTML='';by('feedback-count').textContent='0';by('traffic-data').innerHTML='';by('flow-data').innerHTML='';dashboard.hidden=true;by('overview').innerHTML='';by('details-data').innerHTML='';by('logout').hidden=true;loginPanel.hidden=false;status(loginStatus,msg,!!msg)}
 function showDashboard(){loginPanel.hidden=true;dashboard.hidden=false;by('logout').hidden=false;by('login-password').value='';status(loginStatus,'')}
 async function openDashboard(){if(await access()){showDashboard();await load()}else{storeSession(null);showLogin('У этого аккаунта нет доступа к аналитике. Войди с разрешённым email.');}}
 async function signIn(e){e?.preventDefault();if(!configured()){status(loginStatus,'База данных ещё не подключена.',true);return}
@@ -133,6 +133,7 @@ async function markVideoReviewed(id,btn){
  catch{if(seq===requestSeq)status(by('video-review-status'),'Статус не сохранён. Попробуй ещё раз.',true);btn.disabled=false}
 }
 async function loadTraffic(token,seq){
+  trafficOK=false;trafficPages=new Map();
   const el=by('traffic-status');status(el,'Загрузка посещаемости…');
   try{
     const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const today=parts.year+'-'+parts.month+'-'+parts.day;
@@ -157,6 +158,7 @@ async function loadTraffic(token,seq){
       if(data.length<500)break;
       last=data[data.length-1].id;
     }
+    trafficPages=pages;trafficOK=true;
     const names={direct:'Прямой / неизвестно',telegram:'Telegram',instagram:'Instagram',facebook:'Facebook',tiktok:'TikTok',search:'Поиск',other:'Другие сайты'};
     const listing=(m,max,limit,label)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,limit).map(([k,n])=>bar(label(k),max?100*n/max:0,fmt(n))).join('');
     const recent=[...days].sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14).reverse();
@@ -182,6 +184,43 @@ async function loadFlow(token,lo,hi,seq){
     status(el,sum('total')?'':'Пока нет новых добровольно отправленных данных.');
   }catch(e){if(seq===requestSeq){by('flow-data').innerHTML='';status(el,'Не удалось загрузить прохождения. Остальная аналитика работает отдельно.',true)}}
 }
+let activityRows=[],activityOK=false,trafficPages=new Map(),trafficOK=false,activeTab='overview';
+const studyPanels=['study-overview','study-dictionary','study-grammar','study-videos'];
+function selectTab(name){if(!['overview','tests','dictionary','grammar','videos'].includes(name))return;activeTab=name;document.querySelectorAll('[data-admin-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.adminTab===name)));document.querySelectorAll('[data-admin-panel]').forEach(p=>p.hidden=p.dataset.adminPanel!==name);by('export').hidden=name!=='tests';}
+document.querySelectorAll('[data-admin-tab]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.adminTab)));selectTab('overview');
+function activityCount(events,items=activityRows){return items.filter(r=>events.includes(r.event)).length}
+function activityTabs(events,items=activityRows){return new Set(items.filter(r=>events.includes(r.event)).map(r=>r.tab_id)).size}
+function pageCount(prefix){let n=0;for(const [raw,count] of trafficPages){const path=raw.replace(/^(nl|en|uk)\//,'');if(path===prefix||path.startsWith(prefix+'/'))n+=count}return trafficOK?fmt(n):'—'}
+function renderActivity(){
+ const d=activityRows.filter(r=>r.event.startsWith('word_')||r.event.startsWith('practice_')||r.event==='dictionary_open'),g=activityRows.filter(r=>r.event.startsWith('grammar_')),v=activityRows.filter(r=>r.event.startsWith('video_'));
+ const active=items=>new Set(items.filter(r=>!['_open'].some(s=>r.event.endsWith(s))).map(r=>r.tab_id)).size;
+ const saves=d.filter(r=>r.event.startsWith('word_')),count=(e,items)=>activityCount([e],items),m=(label,n,detail)=>metric(label,activityOK?fmt(n):'—',detail);
+ const warning=activityOK?'':'<p class="notice warn">Новая статистика пока недоступна. Просмотры страниц считаются отдельно.</p>';
+ const hint='<p class="hint">Только с согласия. Активная вкладка — хотя бы одно действие; это не уникальный человек. Исторические учебные действия не восстанавливаются.</p>';
+ by('study-overview').innerHTML=warning+'<div class="metrics-grid">'+m('Активные вкладки',active(activityRows),'Все учебные разделы')+m('Словарь: сохранения',saves.length)+m('Грамматика: ответы открыты',count('grammar_reveal',g))+m('Видео: задания проверены',activityCount(['video_correct','video_incorrect','video_reveal'],v))+'</div>'+hint;
+ const words=new Map();for(const r of saves)if(r.item)words.set(r.item,(words.get(r.item)||0)+1);
+ const difficult=new Map();for(const r of d)if(r.event==='practice_difficult'&&r.item)difficult.set(r.item,(difficult.get(r.item)||0)+1);
+ const top=(map,none)=>map.size?'<div class="charts">'+[...map].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,30).map(([k,n])=>bar(k,100*n/Math.max(...map.values()),fmt(n))).join('')+'</div>':empty(none);
+ by('study-dictionary').innerHTML=warning+'<div class="metrics-grid">'+metric('Просмотры страниц словаря',pageCount('dictionary'),'Включая прошлые просмотры')+m('Активные вкладки',active(d))+m('Сохранено слов',saves.length)+m('Тренировок начато',count('practice_start',d))+m('Тренировок завершено',count('practice_complete',d))+m('Уверенные ответы',count('practice_confident',d))+m('Сложные ответы',count('practice_difficult',d))+'</div>'+hint+'<h3>Откуда сохраняют слова</h3><div class="metrics-grid">'+m('Из словаря / вручную',count('word_manual',d))+m('Из ошибок теста',count('word_test',d))+m('Из видеоуроков',count('word_video',d))+m('Слова вне открытой базы',saves.filter(r=>!r.item).length,'Без текста')+'</div><h3>Популярные слова из базы</h3>'+top(words,'Пока нет сохранённых слов из открытой базы.')+'<h3>Сложные слова при тренировке</h3>'+top(difficult,'Пока нет отметок сложности слов из открытой базы.');
+ function lessonTable(items,type){
+  const prefix=type==='grammar'?'grammar':'videos',keys=new Set([...items.map(r=>r.item),...[...trafficPages.keys()].map(k=>k.replace(/^(nl|uk|en)\//,'')).filter(k=>k.startsWith(prefix+'/')).map(k=>k.slice(prefix.length+1))]);
+  const all=type==='grammar'?['de-het','perfectum','onregelmatige-werkwoorden','scheidbare-werkwoorden','woordvolgorde','al-nog-net-pas']:['studie-of-stage-in-het-buitenland','buren-en-kennismaken','bol-of-bbl','drukke-werkdag-juf','goedkoop-boodschappen-doen','tweedehands-kleding','dag-op-het-kinderdagverblijf','de-gemeente-leiden','plasticsoep-problemen-in-de-wereld','slaap-en-biologische-klok','solliciteren-goede-indruk'];all.forEach(k=>keys.add(k));
+  return '<div class="table-wrap"><table class="analytics-table"><thead><tr><th>Тема</th><th>Просмотры страницы</th><th>Открытия с согласием</th><th>Активные вкладки</th><th>'+ (type==='grammar'?'Открыто ответов':'Верно / неверно / подсказки')+'</th><th>Все задания просмотрены</th></tr></thead><tbody>'+[...keys].map(k=>{const rr=items.filter(r=>r.item===k),val=e=>activityOK?fmt(count(e,rr)):'—';return '<tr><td>'+esc(k.replace(/-/g,' '))+'</td><td>'+pageCount(prefix+'/'+k)+'</td><td>'+val(type+'_open')+'</td><td>'+(activityOK?fmt(active(rr)):'—')+'</td><td>'+(type==='grammar'?val('grammar_reveal'):[val('video_correct'),val('video_incorrect'),val('video_reveal')].join(' / '))+'</td><td>'+val(type+'_complete')+'</td></tr>'}).join('')+'</tbody></table></div>'
+ }
+ by('study-grammar').innerHTML=warning+'<div class="metrics-grid">'+metric('Просмотры страниц',pageCount('grammar'))+m('Активные вкладки',active(g))+m('Ответы открыты',count('grammar_reveal',g))+m('Просмотрены все ответы',count('grammar_complete',g))+'</div>'+hint+'<p class="hint">В грамматике сейчас самопроверка: открытие ответа не доказывает правильность.</p>'+lessonTable(g,'grammar');
+ by('study-videos').innerHTML=warning+'<div class="metrics-grid">'+metric('Просмотры страниц',pageCount('videos'))+m('Активные вкладки',active(v))+m('Проверено / открыто заданий',activityCount(['video_correct','video_incorrect','video_reveal'],v))+m('Все задания просмотрены',count('video_complete',v))+'</div>'+hint+'<p class="hint">Не измеряем просмотр YouTube. Завершение означает, что все проверяемые задания проверены или открыты, не отправку работы преподавателю.</p>'+lessonTable(v,'video');
+}
+async function loadActivity(token,seq){
+ activityOK=false;activityRows=[];for(const id of studyPanels)by(id).textContent='Загрузка…';
+ try{
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const today=parts.year+'-'+parts.month+'-'+parts.day;
+  const p=new URLSearchParams({select:'id,day,tab_id,event,item,language',order:'id.asc',limit:'500'});
+  if(currentRange==='custom'){if(dateFrom)p.append('day','gte.'+dateFrom);if(dateTo)p.append('day','lte.'+dateTo)}else if(currentRange!=='all'){const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-Number(currentRange)+1);p.append('day','gte.'+d.toISOString().slice(0,10))}
+  const collected=[];for(;;){const data=await api('/rest/v1/nl_study_activity?'+p,{token});if(seq!==requestSeq)return;if(!Array.isArray(data))throw Error('Invalid activity data');collected.push(...data);if(data.length<500)break;p.set('id','gt.'+data.at(-1).id)}
+  activityRows=collected;activityOK=true;
+ }catch(e){if(seq!==requestSeq)return;activityRows=[];activityOK=false;}
+}
+
 async function load(){
   const seq=++requestSeq;loading=true;by('refresh').disabled=true;by('export').disabled=true;status(dataStatus,'Загружаем результаты…');
   try{
@@ -196,7 +235,7 @@ async function load(){
     let collected=[],offset=0;
     for(;;){params.set('offset',String(offset));const page=await api('/rest/v1/nl_test_results?'+params.toString(),{token});if(seq!==requestSeq)return;if(!Array.isArray(page))throw Error('Invalid response');collected.push(...page);if(page.length<500)break;offset+=page.length;}
     if(seq!==requestSeq)return;
-    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq),loadTraffic(token,seq),loadFlow(token,lo,hi,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();by('export').disabled=!rows.length;
+    rows=collected;loaded=true;await Promise.all([loadFeedback(token,lo,hi,seq),loadVideoReviews(token,lo,hi,seq),loadTraffic(token,seq),loadFlow(token,lo,hi,seq),loadActivity(token,seq)]);if(seq!==requestSeq)return;by('updated-at').textContent='Обновлено: '+new Date().toLocaleString('ru-RU');status(dataStatus,'');renderOverview();renderDetails();renderActivity();by('export').disabled=!rows.length;
   }catch(e){if(seq!==requestSeq)return;
     if(e.status===401||e.status===403){storeSession(null);showLogin('Сессия истекла или доступ ограничен. Войди снова.')}
     else {status(dataStatus,'Не удалось загрузить данные. Попробуй обновить страницу.',true);if(!loaded){rows=[];renderOverview();renderDetails()}}

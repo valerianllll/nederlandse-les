@@ -458,7 +458,7 @@ function render(scroll){
     const a=document.getElementById(id);if(a){a.href=localizedPath(lang)+kind+'/';a.textContent=SEARCH_PAGES[lang][index];a.hidden=view==='test'||view==='retry'}
   }
   const videoFooter=document.getElementById('footer-videos');if(videoFooter){videoFooter.href=localizedPath(lang)+'videos/';videoFooter.textContent=tr('videoLibrary');videoFooter.hidden=view==='test'||view==='retry'}
-  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():view==='dictionary'?dictionaryPage():view==='practice'?studyPracticePage():view==='videos'?videoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();
+  try{app.innerHTML=view==='home'?home():view==='test'?test():view==='retry'?retryPage():view==='demo'?demoPage():view==='dictionary'?dictionaryPage():view==='practice'?studyPracticePage():view==='videos'?videoPage():resultPage();bindAudio();updateClock();updateExpandToggle();bindReportMotion();bindQuestionNav();if(typeof NLStudyAnalytics!=='undefined'){NLStudyAnalytics.consentUI();NLStudyAnalytics.view(view,view==='videos'?videoActive:'')}
     if(scroll){window.scrollTo(0,0);app.focus({preventScroll:true})}
   }catch(e){console.error(e);app.innerHTML='<section class="panel stack" role="alert"><p>'+esc(tr('technical'))+'</p><button data-action="refresh">↻</button></section>'}
 }

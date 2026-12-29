@@ -49,3 +49,12 @@
 @media(max-width:850px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}.admin-app{padding:24px 12px 48px}}
 @media(max-width:420px){.login-panel{padding:22px!important}.metrics-grid{gap:8px}.stat-card{padding:13px}.chart-row{grid-template-columns:88px 1fr 52px;font-size:.8rem}.date-fields{display:grid;grid-template-columns:1fr 1fr}.date-fields button{grid-column:1/-1}.date-fields label{min-width:0}.filters>label{max-width:none}.detail-filters>label{min-width:100px}}
 .feedback-admin-list{display:grid;gap:10px}.feedback-admin-item{border:1px solid #dce5db;border-radius:13px;background:#fff;padding:14px}.feedback-admin-item summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}.feedback-admin-item summary>div{display:grid;gap:4px;min-width:0}.feedback-admin-item summary b{overflow-wrap:anywhere;line-height:1.45}.feedback-admin-body{display:grid;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #dce5db}.report-reasons{display:grid;gap:5px}.report-reasons>div{padding:9px 10px;background:#f4f7f3;border-radius:9px;display:flex;justify-content:space-between;gap:12px}
+
+/* Section navigation stays separate from the learner-facing site. */
+.analytics-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.analytics-nav button{background:#fff;text-align:left;padding:14px 12px;border:1px solid #cbd9d0;border-radius:12px;color:#153f33;font-weight:700;min-height:70px}
+.analytics-nav button small{display:block;font-size:.78rem;font-weight:400;margin-top:5px;color:inherit;opacity:.85}
+.analytics-nav button[aria-pressed=true]{background:#153f33;color:#fff;border-color:#153f33}
+[data-admin-panel][hidden]{display:none!important}
+@media(max-width:850px){.analytics-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.analytics-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}

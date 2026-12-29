@@ -17,7 +17,7 @@ console.log('PASS: all 288 lexical answer options have contextual meanings in al
 // Admin dashboard rendering/permissions and feedback. Mock authenticated session, no real learner data.
 (async()=>{
  const els={};const el=id=>els[id]??={id,innerHTML:'',textContent:'',hidden:false,value:'all',disabled:false,classList:{toggle(){}},addEventListener(){}};
- const doc={getElementById:el,createElement(){return {click(){},remove(){}}}};
+ const doc={querySelectorAll:()=>[],getElementById:el,createElement(){return {click(){},remove(){}}}};
  const session={access_token:'test',refresh_token:'test',expires_at:Math.floor(Date.now()/1000)+3600};
  const requests=[];
  const context=vm.createContext({document:doc,console,Date,Intl,URLSearchParams,sessionStorage:{getItem:()=>JSON.stringify(session),setItem(){},removeItem(){}},
